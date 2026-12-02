@@ -107,6 +107,17 @@ describe('identifyProviders', () => {
         expect(findings.map((f) => f.provider.category)).toEqual(['gateway', 'mailbox']);
     });
 
+    test('recognises FortiMail Cloud customer MX hosts as a gateway', () => {
+        const findings = identifyProviders([
+            mx('example-com-1.fortimailcloud.com', 50),
+            mx('example-com-2.fortimailcloud.com', 50),
+        ]);
+        expect(findings).toHaveLength(1);
+        expect(findings[0]?.provider.name).toBe('FortiMail Cloud');
+        expect(findings[0]?.provider.category).toBe('gateway');
+        expect(findings[0]?.matchedMx).toHaveLength(2);
+    });
+
     test('is case- and trailing-dot-insensitive', () => {
         const [finding] = identifyProviders([mx('ASPMX.L.GOOGLE.COM.')]);
         expect(finding?.provider.name).toBe('Google Workspace');

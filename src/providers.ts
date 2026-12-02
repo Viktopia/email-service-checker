@@ -3,7 +3,7 @@
 //
 // The PROVIDERS table below is hand-aligned into columns so that name,
 // category, url and matchers each read down the page — which is how you
-// actually scan 161 entries looking for a duplicate or a missing matcher. The
+// actually scan 163 entries looking for a duplicate or a missing matcher. The
 // formatter reflows it by 774 lines and destroys that. Exempting this one file
 // is what makes it possible to enforce `bun run check` across everything else.
 //
@@ -162,6 +162,7 @@ export const PROVIDERS: readonly Provider[] = [
     { name: 'Barracuda Email Protection', category: 'gateway', url: 'https://www.barracuda.com', matchers: ['barracudanetworks.com'] },
     { name: 'Trend Micro Email Security', category: 'gateway', url: 'https://www.trendmicro.com/en_us/business/products/user-protection/sps/email-and-collaboration.html', matchers: ['tmes.trendmicro.com', 'tmes.trendmicro.eu'] },
     { name: 'Sophos Email',         category: 'gateway', url: 'https://www.sophos.com/en-us/products/sophos-email', matchers: ['reflexion.net', 'sophos.com'] },
+    { name: 'FortiMail Cloud',      category: 'gateway', url: 'https://fortimailcloud.com',    matchers: ['fortimailcloud.com'] },
     { name: 'Forcepoint',           category: 'gateway', url: 'https://www.forcepoint.com',    matchers: ['mailcontrol.com'] },
     { name: 'Symantec MessageLabs', category: 'gateway', url: 'https://www.broadcom.com/products/cybersecurity/email', matchers: ['messagelabs.com'] },
     { name: 'Vade Secure',          category: 'gateway', url: 'https://www.vadesecure.com',    matchers: ['vadesecure.com'] },

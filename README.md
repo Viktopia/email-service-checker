@@ -208,7 +208,7 @@ date, which is the meaningless signal this replaced.
 │   ├── render-checks.ts     – DOM rendering of checker reports
 │   ├── identify.ts          – provider matcher + consumer-domain check
 │   ├── render.ts            – DOM rendering of the report
-│   ├── providers.ts         – curated MX → provider mapping (161)
+│   ├── providers.ts         – curated MX → provider mapping (163)
 │   ├── consumer-shards.ts   – shard hash, shared by build and runtime
 │   ├── datasets.ts          – dataset sources, paths and normalisation
 │   ├── types.ts
