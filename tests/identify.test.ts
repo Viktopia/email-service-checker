@@ -118,6 +118,11 @@ describe('identifyProviders', () => {
         expect(findings[0]?.matchedMx).toHaveLength(2);
     });
 
+    test('recognises legacy FortiMail Cloud gwNNN.fortimail.com MX hosts', () => {
+        const [finding] = identifyProviders([mx('gw123.fortimail.com', 10)]);
+        expect(finding?.provider.name).toBe('FortiMail Cloud');
+    });
+
     test('is case- and trailing-dot-insensitive', () => {
         const [finding] = identifyProviders([mx('ASPMX.L.GOOGLE.COM.')]);
         expect(finding?.provider.name).toBe('Google Workspace');

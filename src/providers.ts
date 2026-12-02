@@ -162,7 +162,7 @@ export const PROVIDERS: readonly Provider[] = [
     { name: 'Barracuda Email Protection', category: 'gateway', url: 'https://www.barracuda.com', matchers: ['barracudanetworks.com'] },
     { name: 'Trend Micro Email Security', category: 'gateway', url: 'https://www.trendmicro.com/en_us/business/products/user-protection/sps/email-and-collaboration.html', matchers: ['tmes.trendmicro.com', 'tmes.trendmicro.eu'] },
     { name: 'Sophos Email',         category: 'gateway', url: 'https://www.sophos.com/en-us/products/sophos-email', matchers: ['reflexion.net', 'sophos.com'] },
-    { name: 'FortiMail Cloud',      category: 'gateway', url: 'https://fortimailcloud.com',    matchers: ['fortimailcloud.com'] },
+    { name: 'FortiMail Cloud',      category: 'gateway', url: 'https://fortimailcloud.com',    matchers: ['fortimailcloud.com', 'fortimail.com'] },
     { name: 'Forcepoint',           category: 'gateway', url: 'https://www.forcepoint.com',    matchers: ['mailcontrol.com'] },
     { name: 'Symantec MessageLabs', category: 'gateway', url: 'https://www.broadcom.com/products/cybersecurity/email', matchers: ['messagelabs.com'] },
     { name: 'Vade Secure',          category: 'gateway', url: 'https://www.vadesecure.com',    matchers: ['vadesecure.com'] },
