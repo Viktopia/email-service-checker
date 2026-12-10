@@ -79,7 +79,7 @@ export const CREATIVES: readonly AdCreative[] = [
         id: 'sbomify-sbom-hub',
         product: PRODUCTS.sbomify,
         headline: 'Every SBOM you ship, in one place',
-        body: 'Generate SBOMs in CI, check them against NTIA, CISA and EU CRA requirements, and share them with customers.',
+        body: 'Generate SBOMs in CI, check them against NTIA, CISA and BSI TR-03183 (EU CRA), and share them with customers.',
         cta: 'Try sbomify',
     },
     {
@@ -93,14 +93,14 @@ export const CREATIVES: readonly AdCreative[] = [
         id: 'sbomify-compliance',
         product: PRODUCTS.sbomify,
         headline: 'Supply-chain compliance, minus the busywork',
-        body: 'Upload CycloneDX or SPDX, scan for vulnerabilities, and share them publicly or privately.',
+        body: 'Upload CycloneDX or SPDX SBOMs, scan them for vulnerabilities, and share them publicly or privately.',
         cta: 'Try sbomify',
     },
     {
         id: 'notipus-new-customers',
         product: PRODUCTS.notipus,
         headline: 'Know every new customer the moment they sign up',
-        body: 'Give sales and CS instant context on each new sign-up: company, contact, role, and whether the email is disposable.',
+        body: 'Notipus gives sales and CS instant context on each new sign-up: company, contact, role, and disposable-email flag.',
         cta: 'Alert your team',
     },
 ];
