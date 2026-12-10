@@ -201,6 +201,37 @@ these files; they never reach the browser bundle.
 - `bun run verify` fails if any provider page has fewer than two internal
   links pointing at it.
 
+## House ads
+
+Every page carries one ad slot, at the end of the main column, promoting
+other Viktopia Studio products (sbomify and Notipus). There is no ad server
+or third-party script: `scripts/ads.ts` holds the creatives, and the build
+renders them as HTML, CSS and inline SVG straight into each page. That adds
+about 1.2 kB gzipped per page and no extra requests.
+
+- **Rotation.** Round robin per visitor. A page ships with one creative,
+  picked by hashing its path so crawlers and no-JS visitors see a spread
+  across pages. The others sit in an inert `<template>`. A few bytes of
+  inline script swap in the next creative before first paint, keeping the
+  visitor's position in `localStorage`. The slot has a fixed minimum height,
+  so a swap never shifts the layout.
+- **Disclosure.** The slot is an `<aside aria-label="Advertisement">` with a
+  visible "Ad" label saying who it is from. Every link is
+  `rel="sponsored"`, and each page's JSON-LD graph gets a `WPAdBlock` node
+  pointing at `#house-ad` with Viktopia Studio as the sponsor. The slot is
+  also `data-nosnippet`, so ad copy never becomes a page's search snippet.
+- **Tracking.** Links carry `utm_source=emailservicechecker.com`,
+  `utm_medium=display`, `utm_campaign=esc-house-ads` and
+  `utm_content=<creative id>`. On this site, `src/ads.ts` sends GA4's
+  `view_promotion` (once the ad is half on screen) and `select_promotion`
+  (on click), with the creative and the page.
+
+To add a creative, append it to `CREATIVES`, keeping products alternating
+and the copy about as long as the others (`tests/ads.test.ts` checks both).
+A new product also needs a `--color-ad-<key>` token in `src/styles.css` and
+an `.ad-<key>` rule. `bun run verify` fails if any page's ad loses its label,
+`rel="sponsored"`, UTM tags or `WPAdBlock`.
+
 ## Deploy
 
 Push to `master`. The workflow installs Bun, lints, type-checks, tests,
@@ -222,6 +253,7 @@ date, which is the meaningless signal this replaced.
 │   ├── spf.ts, dmarc.ts, dkim.ts, mta-sts.ts, tls-rpt.ts, dane.ts, bimi.ts,
 │   │   mx-health.ts, dns-health.ts
 │   ├── email-report.ts      – runs every checker for the full report
+│   ├── ads.ts               – GA4 impression/click events for the house ad
 │   ├── checks.ts            – the Check result shape shared by every checker
 │   ├── render-checks.ts     – DOM rendering of checker reports
 │   ├── identify.ts          – provider matcher + consumer-domain check
@@ -236,6 +268,7 @@ date, which is the meaningless signal this replaced.
 │   ├── build.ts             – bundles TS, emits pages, shards, sitemap
 │   ├── tools.ts             – copy and FAQs for the /tools/ pages
 │   ├── guides.ts            – the /guides/ articles
+│   ├── ads.ts               – house ad creatives, rotation and JSON-LD
 │   ├── crosscheck/          – checker facts vs dig, on real domains
 │   ├── refresh-datasets.ts  – refreshes data/ from upstream
 │   ├── verify-build.ts      – checks over dist/

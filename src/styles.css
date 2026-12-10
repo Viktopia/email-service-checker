@@ -92,6 +92,13 @@
     --color-badge-base: #ffffff;
     --badge-ink-share:  60%;
 
+    /* House ads (scripts/ads.ts): one brand colour per product, used for the
+     * mark's disc, with the glyph on it in --color-ad-mark-ink. Routed
+     * through the palette so the dark scheme follows without a second set. */
+    --color-ad-sbomify:   var(--color-lavender);
+    --color-ad-notipus:   var(--color-peach);
+    --color-ad-mark-ink:  #ffffff;
+
     /* Ambient gradient strength — dialled down in dark, where the same
      * opacity reads as a colour cast rather than a wash. */
     --wash-lavender: 22%;
@@ -148,6 +155,7 @@
         --color-accent-text: var(--color-blue);
         --color-badge-base: var(--color-card);
         --badge-ink-share:  30%;
+        --color-ad-mark-ink: var(--color-crust);
         --wash-lavender:    10%;
         --wash-teal:        8%;
     }
@@ -587,6 +595,59 @@
         flex: none;
     }
 
+    /* House ad. Deliberately quieter than a .card: it must read as an
+     * aside, never as part of the tool or the content. */
+    .house-ad { display: flex; flex-direction: column; gap: 0.5rem; }
+    .house-ad-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.78rem;
+        color: var(--color-ink-muted);
+    }
+    .house-ad-tag {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.05rem 0.4rem;
+        border: 1px solid var(--color-surface-1);
+        border-radius: 4px;
+        color: var(--color-ink-muted);
+    }
+    .house-ad-link {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: start;
+        gap: 0.4rem 0.9rem;
+        /* Every creative fits this, so swapping one for another never moves
+         * the page. */
+        min-block-size: 6.5rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--color-hairline);
+        border-radius: 12px;
+        background: var(--color-page);
+        transition: border-color 160ms;
+    }
+    .house-ad-link:hover { border-color: var(--color-accent); text-decoration: none; }
+    .house-ad-mark { display: block; padding-block-start: 0.15rem; }
+    .house-ad-mark svg { display: block; inline-size: 2rem; block-size: 2rem; }
+    .ad-sbomify .house-ad-mark { color: var(--color-ad-sbomify); }
+    .ad-notipus .house-ad-mark { color: var(--color-ad-notipus); }
+    .house-ad-copy { display: flex; flex-direction: column; gap: 0.2rem; }
+    .house-ad-headline { color: var(--color-ink); font-weight: 600; line-height: 1.3; }
+    .house-ad-body { color: var(--color-ink-muted); font-size: 0.88rem; line-height: 1.45; }
+    .house-ad-cta {
+        grid-column: 2;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--color-accent-text);
+    }
+    @media (min-width: 40rem) {
+        .house-ad-link { grid-template-columns: auto 1fr auto; align-items: center; }
+        .house-ad-cta { grid-column: 3; white-space: nowrap; }
+    }
+
     .crest {
         inline-size: clamp(64px, 14vw, 88px);
         block-size: clamp(64px, 14vw, 88px);
@@ -613,5 +674,5 @@
     body { background: #ffffff; color: #000000; }
     .card { box-shadow: none; border-color: #000000; background: #ffffff; }
     .eyebrow, .finding-note, .mx-prio, .btn-ghost, .check-detail, .guide-body { color: #333333; }
-    .site-nav, #check-form { display: none; }
+    .site-nav, #check-form, .house-ad { display: none; }
 }

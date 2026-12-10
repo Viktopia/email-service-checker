@@ -12,6 +12,8 @@
  *   - an unsubstituted {{PLACEHOLDER}} reaching production
  *   - a sitemap URL with no corresponding generated page
  *   - a provider page that no other page links to
+ *   - a house ad that is not disclosed as one: unlabelled, missing
+ *     rel="sponsored" or UTM tags, or absent from the structured data
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -19,6 +21,7 @@ import { join } from 'node:path';
 import { type ConsumerShard, SHARD_BASE_PATH, SHARD_COUNT, shardIdFor } from '../src/consumer-shards.ts';
 import { DATASET_FILES, type DatasetKind, parseDatasetText, SHARD_KEY } from '../src/datasets.ts';
 import { PROVIDERS, providerSlug } from '../src/providers.ts';
+import { AD_SLOT_ID, CREATIVES, UTM } from './ads.ts';
 import { GUIDES, guideUrl } from './guides.ts';
 import { PROFILES } from './provider-profiles.ts';
 import { TOOLS, toolUrl } from './tools.ts';
@@ -169,6 +172,48 @@ for (const page of pages) {
     } catch (err) {
         fail(`${page} JSON-LD is invalid: ${String(err)}`);
     }
+}
+
+// ---- House ad --------------------------------------------------------------
+
+// Google treats undisclosed advertising as spam, and the disclosure lives in
+// three places that could each drift on their own: the visible label, the
+// link attributes and the structured data. Checked on every page, against
+// the built HTML, because that is what a crawler reads.
+for (const page of pages) {
+    const path = join(DIST, page);
+    if (!existsSync(path)) continue;
+    const html = readFileSync(path, 'utf8');
+    const slots = html.match(new RegExp(`<aside id="${AD_SLOT_ID}"[\\s\\S]*?</aside>`, 'g')) ?? [];
+    check(`${page} has exactly one house ad slot`, slots.length === 1, `${slots.length} found`);
+    const slot = slots[0];
+    if (!slot) continue;
+
+    check(
+        `${page} house ad is labelled`,
+        slot.includes('aria-label="Advertisement"') && slot.includes('>Ad</span>'),
+    );
+    check(`${page} house ad is kept out of snippets`, slot.includes('data-nosnippet'));
+
+    const links = [...slot.matchAll(/<a [^>]*>/g)].map((m) => m[0]);
+    check(
+        `${page} house ad carries the visible creative plus the rotation`,
+        links.length === CREATIVES.length + 1,
+        `${links.length} links`,
+    );
+    const unsponsored = links.filter((a) => !/rel="sponsored[ "]/.test(a));
+    check(`${page} house ad links are rel=sponsored`, unsponsored.length === 0, unsponsored.join(' '));
+    const untagged = links.filter(
+        (a) => !a.includes(`utm_source=${UTM.source}`) || !a.includes(`utm_campaign=${UTM.campaign}`),
+    );
+    check(`${page} house ad links carry UTM tags`, untagged.length === 0, untagged.join(' '));
+
+    const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}';
+    const graph: Record<string, unknown>[] = JSON.parse(ld)['@graph'] ?? [];
+    check(
+        `${page} declares the house ad as a WPAdBlock`,
+        graph.some((n) => n['@type'] === 'WPAdBlock' && n.cssSelector === `#${AD_SLOT_ID}`),
+    );
 }
 
 // ---- Tools and internal links ---------------------------------------------
