@@ -23,6 +23,7 @@ import { type ConsumerShard, SHARD_BASE_PATH, SHARD_COUNT, shardIdFor } from '..
 import { DATASET_FILES, type DatasetKind, parseDatasetText, SHARD_KEY } from '../src/datasets.ts';
 import { CATEGORY_LABEL, PROVIDERS, providerSlug } from '../src/providers.ts';
 import type { Provider } from '../src/types.ts';
+import { adSlotHtml, withAdBlockLd } from './ads.ts';
 import { GUIDES, type Guide, guideUrl } from './guides.ts';
 import { PROFILES, type ProviderProfile } from './provider-profiles.ts';
 import { type Faq, TOOLS, type ToolPage, toolUrl } from './tools.ts';
@@ -188,10 +189,18 @@ function escapeHtml(s: string): string {
 
 function render(vars: Record<string, string>): string {
     let html = TEMPLATE;
+    const canonical = vars.CANONICAL ?? `${SITE_ORIGIN}/`;
+    const path = new URL(canonical).pathname;
+    // Every page carries the house ad (scripts/ads.ts). Its WPAdBlock node is
+    // added to the page's own graph here, so no page can show the ad without
+    // declaring it. A page opts out by passing AD_SLOT: ''.
+    const showAd = vars.AD_SLOT !== '';
     const all = {
-        NAV: navHtml(new URL(vars.CANONICAL ?? SITE_ORIGIN).pathname),
+        NAV: navHtml(path),
         ROBOTS: 'index, follow, max-image-preview:large, max-snippet:-1',
+        AD_SLOT: showAd ? adSlotHtml(path) : '',
         ...vars,
+        ...(showAd && vars.JSON_LD ? { JSON_LD: withAdBlockLd(vars.JSON_LD, canonical) } : {}),
     };
     for (const [k, v] of Object.entries(all)) html = html.replaceAll(`{{${k}}}`, v);
     html = html.replaceAll('{{YEAR}}', YEAR);

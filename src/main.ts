@@ -1,3 +1,4 @@
+import { initHouseAd } from './ads.ts';
 import {
     consumerLookup,
     identifyProviders,
@@ -29,6 +30,9 @@ type Tool = 'provider' | 'mx' | import('./checkers.ts').CheckerKey;
 
 /** Loaded on first use; see src/checkers.ts. */
 const loadCheckers = () => import('./checkers.ts');
+
+// Every page has the house ad, including the ones with no form.
+initHouseAd((event, params) => window.gtag?.('event', event, params));
 
 const form = document.getElementById('check-form') as HTMLFormElement | null;
 
