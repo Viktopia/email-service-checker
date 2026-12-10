@@ -1,0 +1,60 @@
+{
+    "slug": "mailinator",
+    "summary": [
+        "Mailinator is a receive-only disposable inbox service created by Paul Tyma. Joel Spolsky was already pointing readers to it in July 2003. Any address at `mailinator.com` works without signing up, and anyone who types an inbox name can read that inbox. People use it for throwaway sign-ups, and QA teams use it to test email flows. Public messages are deleted automatically after a few hours, and the service cannot send mail. Paid plans add private domains, an API and storage that lasts until the plan's quota fills.",
+        "`mailinator.com` publishes two MX hosts at the same priority, `mail.mailinator.com` and `mail2.mailinator.com`. Its SPF record is `v=spf1 -all`, which says no server sends mail for the domain. Mailinator also takes mail on alternate domains. Some, such as `notmailinator.com` and `bobmail.info`, point their MX at `mail.mailinator.com`. `mailinator.net` uses its own host, `mail.mailinator.net`, on the same IP address. Subscribers can also route a domain they own to Mailinator by changing its MX record."
+    ],
+    "facts": [
+        {
+            "label": "Created by",
+            "value": "Paul Tyma"
+        },
+        {
+            "label": "In service since",
+            "value": "2003"
+        },
+        {
+            "label": "Type",
+            "value": "Public, receive-only disposable inboxes; paid private domains"
+        }
+    ],
+    "mx": {
+        "context": "What mailinator.com itself publishes (checked 2026-12-10); the MX hostnames for subscribers' private domains are not published in Mailinator's public docs.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mail.mailinator.com"
+            },
+            {
+                "priority": 1,
+                "host": "mail2.mailinator.com"
+            }
+        ]
+    },
+    "spf": "mailinator.com publishes `v=spf1 -all`: no server is authorised to send mail for the domain, which matches the service being receive-only.",
+    "dkim": null,
+    "setupDocs": "https://www.mailinator.com/docs/index.html",
+    "notes": [
+        "`mailinator.net` publishes MX `mail.mailinator.net`, which resolves to the same IP as `mail.mailinator.com` (23.239.11.30).",
+        "Several alternate public domains (for example `notmailinator.com`, `sogetthis.com`, `bobmail.info`) use `mail.mailinator.com` as their MX, so a domain with that MX is not necessarily `mailinator.com` itself."
+    ],
+    "faq": [
+        {
+            "q": "Can you send email from Mailinator?",
+            "a": "No. Mailinator's documentation describes the system as receive-only, and `mailinator.com` publishes an SPF record of `v=spf1 -all`. If a message claims to come from an `@mailinator.com` address, a Mailinator server did not send it."
+        },
+        {
+            "q": "Does Mailinator receive mail for custom domains?",
+            "a": "Yes, on paid plans. Subscribers get private domains and can add a domain they already own, which requires changing that domain's MX record to point to Mailinator's servers. The exact hostnames appear in the account's settings rather than in the public docs."
+        },
+        {
+            "q": "How long does Mailinator keep emails?",
+            "a": "Messages in the public system delete themselves after a few hours and cannot be recovered. Private-domain messages are kept until the plan's storage fills, after which new mail replaces the oldest."
+        }
+    ],
+    "sources": [
+        "https://www.mailinator.com/docs/index.html",
+        "https://www.mailinator.com/about/",
+        "https://www.joelonsoftware.com/2003/07/23/23/"
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "slug": "microsoft-365-germany",
+    "summary": [
+        "Microsoft 365 Germany was the Office 365 service in Microsoft Cloud Deutschland. That was a physically isolated cloud whose customer data sat in German datacentres under the control of a data trustee, T-Systems International, a Deutsche Telekom subsidiary. Microsoft stopped taking new customers in August 2018. On 30 September 2020 it announced that the cloud would close on 29 October 2021, and it moved tenants to the German datacentre regions of its global cloud. Microsoft now states that Microsoft Cloud Deutschland is closed.",
+        "Mail in that cloud used MX hosts in the `mail.protection.outlook.de` zone, of the form `<domain>.mail.protection.outlook.de`, with SPF through `spf.protection.outlook.de`. Both zones still answer. Any name under `mail.protection.outlook.de` now resolves to `52.101.x.x` addresses inside global Exchange Online's ranges, and `spf.protection.outlook.de` ends with `include:spf.protection.outlook.com`. Tenants now in the German regions get standard global Microsoft 365 records."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Microsoft, with T-Systems International as data trustee"
+        },
+        {
+            "label": "Status",
+            "value": "Closed on 29 October 2021"
+        },
+        {
+            "label": "Closure announced",
+            "value": "30 September 2020"
+        },
+        {
+            "label": "New customers",
+            "value": "Not accepted since August 2018"
+        }
+    ],
+    "mx": {
+        "context": "Legacy per-domain pattern from Microsoft Cloud Deutschland (Strato's Microsoft 365 FAQ still lists it as `IHREDOMAIN.mail.protection.outlook.de`). The service is closed. As of 2026-12-10 every name in this zone resolves to global Exchange Online addresses. The priority shown is the usual Exchange Online value, not one documented for this cloud.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "<domain>.mail.protection.outlook.de"
+            }
+        ]
+    },
+    "spf": "include:spf.protection.outlook.de (legacy). The record now lists German Azure ranges and ends with `include:spf.protection.outlook.com`. Tenants on the global service use `include:spf.protection.outlook.com`.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Microsoft Cloud Deutschland closed on 29 October 2021. Its Microsoft Learn transition and endpoint pages now redirect, and Microsoft's Power Platform page says the cloud 'is now closed'.",
+        "Microsoft 365 tenants in the new German regions (launched for Office in 2020) are part of the global cloud. They publish `mail.protection.outlook.com` MX records (or the newer `mx.microsoft` hosts) and are identified as Microsoft 365, not as this provider.",
+        "The `outlook.de` zone is still on Microsoft's Azure DNS, so an old `.de` MX does not bounce mail. That makes leftover records easy to overlook."
+    ],
+    "faq": [
+        {
+            "q": "Is Microsoft Cloud Deutschland still available?",
+            "a": "No. Microsoft announced on 30 September 2020 that Microsoft Cloud Germany would close on 29 October 2021, and its documentation now says the cloud is closed. Customers were migrated to Microsoft's global cloud, which has datacentre regions in Germany."
+        },
+        {
+            "q": "Why does my domain still have a mail.protection.outlook.de MX record?",
+            "a": "It is most likely left over from a tenant that was created in Microsoft Cloud Deutschland. Names in that zone still resolve to Exchange Online addresses, so mail may keep flowing. After migration, though, the Microsoft 365 admin center gives the domain a global MX value, and that is the value to publish."
+        },
+        {
+            "q": "What SPF include did Microsoft 365 Germany use?",
+            "a": "Microsoft Cloud Deutschland tenants used `include:spf.protection.outlook.de`. That record still exists and now includes `spf.protection.outlook.com`, but migrated tenants should use `include:spf.protection.outlook.com` directly, which is what Microsoft documents for Microsoft 365."
+        }
+    ],
+    "sources": [
+        "https://learn.microsoft.com/azure/germany/germany-welcome",
+        "https://learn.microsoft.com/en-us/power-platform/admin/about-microsoft-cloud-germany",
+        "https://learn.microsoft.com/de-de/dynamics365/get-started/migrate-data-german-region",
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure",
+        "https://www.strato.de/faq/office/welche-dns-einstellungen-muss-ich-fuer-microsoft-365-im-strato-kunden-login-vornehmen/",
+        "https://techcommunity.microsoft.com/blog/exchange/modernizing-dns-security-for-exchange-online-mail-flow/4514248"
+    ]
+}

@@ -1,0 +1,71 @@
+{
+    "slug": "earthlink",
+    "summary": [
+        "EarthLink is an Atlanta-based internet provider founded by Sky Dayton in 1994. It merged with MindSpring in 2000, was bought by Windstream in 2017 and was sold to the private-equity firm Trive Capital in 2019. Its email service still hosts addresses from that history: `earthlink.net`, `mindspring.com`, `ix.netcom.com` and `peoplepc.com` all use the same servers.",
+        "Inbound mail no longer goes to an `earthlink.net` host. `earthlink.net`, `earthlink.com`, `mindspring.com` and `peoplepc.com` publish four equal-priority MX records, `mx01` through `mx04.earthlink-vadesecure.net`. The client SMTP host `smtpauth.earthlink.net` is a CNAME to `smtp.earthlink-vadesecure.net`. The `earthlink-vadesecure.net` domain was registered in 2022 and uses AWS name servers, and its SPF list is included from `earthlink.net`'s own SPF. DKIM signatures use the selector `dk12062016`."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Trive Capital (since 2019)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Atlanta, Georgia, US"
+        },
+        {
+            "label": "Founded",
+            "value": "1994, by Sky Dayton"
+        },
+        {
+            "label": "Mail domains",
+            "value": "earthlink.net, mindspring.com, ix.netcom.com, peoplepc.com"
+        }
+    ],
+    "mx": {
+        "context": "What earthlink.net publishes (checked 2026-12-10); mindspring.com, peoplepc.com and earthlink.com publish the same four hosts.",
+        "records": [
+            {
+                "priority": 5,
+                "host": "mx01.earthlink-vadesecure.net"
+            },
+            {
+                "priority": 5,
+                "host": "mx02.earthlink-vadesecure.net"
+            },
+            {
+                "priority": 5,
+                "host": "mx03.earthlink-vadesecure.net"
+            },
+            {
+                "priority": 5,
+                "host": "mx04.earthlink-vadesecure.net"
+            }
+        ]
+    },
+    "spf": "earthlink.net publishes `v=spf1 mx a` plus EarthLink IPs and `include:spf.earthlink-vadesecure.net`, ending in `-all`; mindspring.com publishes `include:earthlink.net -all`.",
+    "dkim": "earthlink.net publishes a 2048-bit RSA key as TXT at `dk12062016._domainkey.earthlink.net`.",
+    "setupDocs": "https://help.earthlink.net/portal/en/kb/articles/email-server-settings",
+    "notes": [
+        "Client settings: IMAP `imap.earthlink.net` 993 SSL/TLS, POP `pop.earthlink.net` 995, SMTP `smtpauth.earthlink.net` 587 STARTTLS. The same settings work for all EarthLink domains.",
+        "The `vadesecure` in the MX hostnames suggests Vade (now part of Hornetsecurity) runs the filtering layer, but neither company has publicly documented the arrangement."
+    ],
+    "faq": [
+        {
+            "q": "Why do earthlink.net MX records say earthlink-vadesecure.net?",
+            "a": "EarthLink's inbound and outbound mail now runs through hosts under `earthlink-vadesecure.net`. The MX records are `mx01`–`mx04.earthlink-vadesecure.net`, and `smtpauth.earthlink.net` is an alias for `smtp.earthlink-vadesecure.net`. This is EarthLink's own setup for all its mail domains, not a sign of misconfiguration."
+        },
+        {
+            "q": "What are the EarthLink IMAP and SMTP settings?",
+            "a": "EarthLink's help centre lists `imap.earthlink.net` (port 993, SSL/TLS) for incoming mail and `smtpauth.earthlink.net` (port 587, STARTTLS) for outgoing. POP is `pop.earthlink.net` on port 995. Use your full email address as the username."
+        },
+        {
+            "q": "Do mindspring.com and peoplepc.com addresses still work?",
+            "a": "Yes. EarthLink's documentation covers `mindspring.com`, `ix.netcom.com` and `peoplepc.com` with the same server settings. In DNS, `mindspring.com` and `peoplepc.com` publish the same `earthlink-vadesecure.net` MX records as earthlink.net."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/EarthLink",
+        "https://help.earthlink.net/portal/en/kb/articles/email-server-settings"
+    ]
+}

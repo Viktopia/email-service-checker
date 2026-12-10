@@ -1,0 +1,63 @@
+{
+    "slug": "runbox",
+    "summary": [
+        "Runbox is a Norwegian email service run by Runbox Solutions AS in Oslo. The service dates from 2000, and the current company was formed in March 2011. Most of it is owned by its employees, board members and close associates, who held 77.54% in 2026. Its servers sit in a secure facility in Oslo, run with Copyleft Solutions AS on certified renewable power and under Norwegian jurisdiction. It sells mailboxes to individuals and businesses, including hosting for the customer's own domain.",
+        "A Runbox-hosted domain needs only one MX record, `mx.runbox.com`. SPF is a single include, `include:spf.runbox.com`, usually published as `v=spf1 include:spf.runbox.com -all`. DKIM uses two CNAMEs, `selector1._domainkey` and `selector2._domainkey`, whose targets are shown in the account's Email Hosting settings. `runbox.com` publishes the same `mx.runbox.com` MX for its own mail."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Runbox Solutions AS"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Oslo, Norway"
+        },
+        {
+            "label": "Launched",
+            "value": "2000 (current company formed March 2011)"
+        },
+        {
+            "label": "Ownership",
+            "value": "Employee-owned"
+        },
+        {
+            "label": "Jurisdiction",
+            "value": "Norway"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per Runbox's Email Hosting help page. Runbox gives no priority; runbox.com itself uses 10 (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.runbox.com"
+            }
+        ]
+    },
+    "spf": "include:spf.runbox.com",
+    "dkim": "Two CNAME records, `selector1._domainkey` and `selector2._domainkey`. Their targets are shown under Account > Email Hosting > DKIM. If Runbox doesn't host your DNS, you add the CNAMEs yourself.",
+    "setupDocs": "https://help.runbox.com/email-hosting/",
+    "notes": [
+        "Runbox recommends `v=spf1 include:spf.runbox.com -all` when all mail goes out through Runbox's SMTP servers. Domains that also send through other services need their includes added to the same record."
+    ],
+    "faq": [
+        {
+            "q": "What is the Runbox MX record?",
+            "a": "Add the domain under Account > Email Hosting, then point its MX record (host @) to mx.runbox.com at whoever hosts your DNS. runbox.com publishes the same host at priority 10 for its own mail."
+        },
+        {
+            "q": "How do I set up SPF and DKIM for Runbox?",
+            "a": "For SPF, publish a TXT record at the domain root: \"v=spf1 include:spf.runbox.com -all\". For DKIM, add two CNAMEs, selector1._domainkey and selector2._domainkey, using the targets shown on the DKIM page in your Runbox account."
+        },
+        {
+            "q": "Where are Runbox's servers?",
+            "a": "Runbox says its servers are in a secure facility in Oslo, Norway, run with Copyleft Solutions AS on certified renewable energy and under Norwegian jurisdiction."
+        }
+    ],
+    "sources": [
+        "https://help.runbox.com/email-hosting/",
+        "https://help.runbox.com/?p=151",
+        "https://runbox.com/about/"
+    ]
+}

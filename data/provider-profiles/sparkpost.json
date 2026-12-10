@@ -1,0 +1,74 @@
+{
+    "slug": "sparkpost",
+    "summary": [
+        "SparkPost is an email sending API and deliverability platform from Columbia, Maryland. Amsterdam-based MessageBird, now called Bird, agreed to buy it for $600 million in April 2021. SparkPost has since been rebranded as Bird Email: `sparkpost.com` redirects to Bird's email API page, and new projects are sent to Bird's own email API. Bird says existing SparkPost customers keep their service.",
+        "SparkPost's inbound relay takes mail for a domain whose MX points to `rx1`, `rx2` and `rx3.sparkpostmail.com`, all at priority 10. EU accounts use `rx1` to `rx3.eu.sparkpostmail.com`, and Enterprise accounts use a per-tenant `<tenant>.mx.e.sparkpost.com`. Bird's own email product still runs on SparkPost's infrastructure. Its receiving host `us1.inbound.bird.com` lists MX `rx1` to `rx3.us1.inbound.bird.com`, and its bounce host `us1.bounce.bird.com` is a CNAME to `sparkpostmail.com`."
+    ],
+    "facts": [
+        {
+            "label": "Current brand",
+            "value": "Bird Email"
+        },
+        {
+            "label": "Parent company",
+            "value": "Bird (formerly MessageBird), Netherlands"
+        },
+        {
+            "label": "Acquired",
+            "value": "Announced April 2021, $600 million"
+        },
+        {
+            "label": "Headquarters (at acquisition)",
+            "value": "Columbia, Maryland, USA"
+        }
+    ],
+    "mx": {
+        "context": "These are inbound relay records, not a mailbox. A domain publishes them so SparkPost receives its mail and relays it to a webhook, per SparkPost's Inbound Domains API docs. US accounts shown; EU accounts use `rx1`–`rx3.eu.sparkpostmail.com`, and Enterprise accounts use `<tenant>.mx.e.sparkpost.com` (priority 10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "rx1.sparkpostmail.com"
+            },
+            {
+                "priority": 10,
+                "host": "rx2.sparkpostmail.com"
+            },
+            {
+                "priority": 10,
+                "host": "rx3.sparkpostmail.com"
+            }
+        ]
+    },
+    "spf": "No include on the From domain. SPF is checked on the bounce (Return-Path) domain, which is a CNAME into SparkPost's infrastructure. `sparkpostmail.com` publishes `v=spf1 exists:%{i}._spf.sparkpostmail.com ~all`. In Bird Email, the return-path CNAME is `send.<domain>` → `<region>.bounce.bird.com`, and Bird says no apex SPF record is needed.",
+    "dkim": "A TXT record at `<selector>._domainkey.<domain>` with an account-specific selector and value `v=DKIM1; k=rsa; p=...`, copied from the dashboard or API, per Bird Email's DKIM/SPF/DMARC guide.",
+    "setupDocs": "https://developers.sparkpost.com/api/inbound-domains",
+    "notes": [
+        "SparkPost was rebranded as Bird Email. `www.sparkpost.com` now redirects to `bird.com/email-api`, and the old support.sparkpost.com docs redirect to bird.com.",
+        "Bird says its email API is separate from the SparkPost API, so existing SparkPost integrations should be reviewed before moving traffic."
+    ],
+    "faq": [
+        {
+            "q": "What are the SparkPost inbound MX records?",
+            "a": "US accounts point the inbound domain at `rx1.sparkpostmail.com`, `rx2.sparkpostmail.com` and `rx3.sparkpostmail.com`, all at priority 10. EU accounts use the same names under `eu.sparkpostmail.com`. Enterprise accounts use a tenant-specific `<tenant>.mx.e.sparkpost.com`."
+        },
+        {
+            "q": "Is SparkPost still around?",
+            "a": "SparkPost now runs as Bird Email. Bird (formerly MessageBird) agreed to acquire it in April 2021 and later rebranded it, and `sparkpost.com` redirects to Bird. Bird says existing customers keep their service. Bird's own email hosts still CNAME to `sparkpostmail.com`."
+        },
+        {
+            "q": "Does SparkPost need an SPF include?",
+            "a": "Not on your From domain. SPF is evaluated on the bounce domain, which is a CNAME to SparkPost or Bird infrastructure whose SPF covers the sending IPs. Bird's docs say no SPF record is needed on the domain apex."
+        }
+    ],
+    "sources": [
+        "https://developers.sparkpost.com/api/inbound-domains",
+        "https://developers.sparkpost.com/api/relay-webhooks/",
+        "https://bird.com/blog/sparkpost-is-now-bird-email",
+        "https://bird.com/en-us/developer/sparkpost-is-now-bird",
+        "https://bird.com/en-fr/blog/welcome-to-the-nest-sparkpost",
+        "https://bird.com/docs/guides/email/receiving-email",
+        "https://bird.com/en-us/docs/guides/email/sending-domains",
+        "https://bird.com/docs/guides/email/dkim-spf-dmarc",
+        "https://siliconangle.com/2021/04/28/800m-fresh-funding-messagebird-acquires-rival-startup-sparkpost/"
+    ]
+}

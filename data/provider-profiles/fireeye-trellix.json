@@ -1,0 +1,72 @@
+{
+    "slug": "fireeye-trellix",
+    "summary": [
+        "Trellix Email Security – Cloud is the hosted email filtering service that FireEye sold as Email Security – Cloud, also known as Email Threat Prevention (ETP). The 'ETP' name survives in its hostnames and headers. Symphony Technology Group bought FireEye's products business and name in June 2021, combined it with McAfee Enterprise, and launched the result as Trellix in January 2022. Trellix is headquartered in Milpitas, California.",
+        "The infrastructure still runs under FireEye's domains. A protected domain points four MX records, `primary`, `alt1`, `alt2` and `alt3`, at `<region>.email.fireeyecloud.com` with priorities 10 to 40. Regions in use include `us`, `emea`, `ap` and `ca`. US Government tenants use a separate `fireeyegov.com` domain, where fireeyegov.com's own MX is `primary.us.etp.fireeyegov.com`. Outbound SPF uses `include:_spf.fireeyecloud.com`, or `_spf.fireeyegov.com` for US Government, and DKIM uses `trellix1` and `trellix2` selectors."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Trellix (owned by Symphony Technology Group)"
+        },
+        {
+            "label": "Formerly known as",
+            "value": "FireEye Email Security – Cloud / Email Threat Prevention (ETP)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Milpitas, California, USA"
+        },
+        {
+            "label": "Trellix launched",
+            "value": "January 2022"
+        }
+    ],
+    "mx": {
+        "context": "What trellix.com and fireeye.com themselves publish (checked 2026-12-10), which follows the customer pattern. Other accounts replace `us` with their service region (`emea`, `ap`, `ca`, all of which resolve).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "primary.us.email.fireeyecloud.com"
+            },
+            {
+                "priority": 20,
+                "host": "alt1.us.email.fireeyecloud.com"
+            },
+            {
+                "priority": 30,
+                "host": "alt2.us.email.fireeyecloud.com"
+            },
+            {
+                "priority": 40,
+                "host": "alt3.us.email.fireeyecloud.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.fireeyecloud.com",
+    "dkim": "Commercial tenants publish two CNAMEs, `trellix1._domainkey` and `trellix2._domainkey`, pointing to Trellix-hosted targets for key rotation. For example, trellix.com's `trellix1` points to `trellix1130.dkim.us.fireeyecloud.com`. US Government tenants publish TXT public keys instead.",
+    "setupDocs": null,
+    "notes": [
+        "Despite the Trellix rebrand, hostnames still use `fireeyecloud.com` (commercial) and `fireeyegov.com` (US Government), so MX lookups show FireEye, not Trellix.",
+        "Outbound mail relays through regional smart hosts such as `mx.us.email-out.fireeyecloud.com`.",
+        "Trellix's documentation site (docs-dr.trellix.com) refused TLS connections from our fetcher, so the region list here comes from DNS checks, not the setup guide."
+    ],
+    "faq": [
+        {
+            "q": "Why does my MX record say fireeyecloud.com?",
+            "a": "Your domain's inbound mail is filtered by Trellix Email Security – Cloud, the former FireEye ETP service. Trellix kept FireEye's `fireeyecloud.com` hostnames after the 2022 rebrand, so filtered mail passes through `primary` and `alt1`–`alt3.<region>.email.fireeyecloud.com` before it reaches the real mailbox server."
+        },
+        {
+            "q": "What SPF include does Trellix Email Security – Cloud use?",
+            "a": "If mail is sent out through Trellix, add `include:_spf.fireeyecloud.com` to the domain's SPF record. US Government accounts use `include:_spf.fireeyegov.com`. Inbound-only deployments don't need the include."
+        },
+        {
+            "q": "What are the Trellix / FireEye email MX records?",
+            "a": "A US-region domain publishes `primary.us.email.fireeyecloud.com` (10), `alt1` (20), `alt2` (30) and `alt3` (40) under `us.email.fireeyecloud.com`. Other regions use the same names under `emea`, `ap` or `ca`, and US Government accounts use `fireeyegov.com` hosts."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Trellix",
+        "https://www.suped.com/learn/dmarc/how-to-set-up-dmarc-dkim-spf-for-fireeye"
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "slug": "33mail",
+    "summary": [
+        "33Mail is an email alias service founded in 2010. Each user gets a subdomain such as `yourname.33mail.com`. Any address at that subdomain is created the first time mail arrives and is forwarded to the user's real inbox, so one leaked or spammed alias can be blocked without affecting the rest. Replies go out through `[token]@reply.33mail.com` addresses. The lite account allows unlimited aliases but limits how fast new ones are created and how much bandwidth is used. Custom domains need a premium plan.",
+        "Premium users point their own domain's MX at `domains.33mail.com` with priority 10. That host has only an A record (`44.194.75.85`), so sending servers deliver to it directly. User subdomains under `33mail.com` publish MX `smtpv2.ec2.33mail.com`, which resolves to the same address. The parent domain `33mail.com` uses Google Workspace MX and an SPF record including Google and Freshdesk. That is the company's own staff and support mail, not alias handling."
+    ],
+    "facts": [
+        {
+            "label": "Launched",
+            "value": "2010"
+        },
+        {
+            "label": "Alias format",
+            "value": "anything@<username>.33mail.com"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Premium plan only"
+        }
+    ],
+    "mx": {
+        "context": "What a customer's custom domain publishes, per 33Mail's FAQ. 33Mail user subdomains (`<username>.33mail.com`) publish `smtpv2.ec2.33mail.com` instead (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "domains.33mail.com"
+            }
+        ]
+    },
+    "spf": null,
+    "dkim": null,
+    "setupDocs": "https://33mail.com/faq",
+    "notes": [
+        "The FAQ's prose also says to 'point the MX record to 33mail.com', but its step-by-step setup gives `domains.33mail.com`.",
+        "Attachments up to 10 MB are accepted and count toward the bandwidth allowance."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does 33Mail use for a custom domain?",
+            "a": "A single MX record on the domain root (`@`) pointing to `domains.33mail.com` with priority 10. Once DNS has updated (about an hour, according to the FAQ), you add the domain in the custom domain section of the 33Mail dashboard."
+        },
+        {
+            "q": "Why does a 33mail.com address show Google as the mail provider?",
+            "a": "The bare `33mail.com` domain uses Google Workspace for the company's own mail. Alias addresses are on user subdomains such as `name.33mail.com`, which have their own MX (`smtpv2.ec2.33mail.com`) handled by 33Mail's servers."
+        }
+    ],
+    "sources": [
+        "https://33mail.com/faq"
+    ]
+}

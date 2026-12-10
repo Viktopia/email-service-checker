@@ -1,0 +1,79 @@
+{
+    "slug": "talktalk",
+    "summary": [
+        "TalkTalk Mail is the ISP mailbox service of TalkTalk, the UK broadband provider founded in 2003 and based in Salford. It hosts `@talktalk.net` addresses plus legacy domains TalkTalk took over, including `tiscali.co.uk`, `onetel.com` and `lineone.net`. In 2025-2026 former broadband customers were moved onto Everymail, a paid service run by Open-Xchange (about GBP 5 a month); accounts that had not subscribed by 7 July 2026 were closed and their data deleted. Current broadband customers keep their mail free. In October 2026 BT Group agreed to buy TalkTalk's consumer business out of administration.",
+        "The MX records do not mention TalkTalk at all: `talktalk.net` and the legacy domains point to four equal-priority hosts, `mx001` to `mx004.tt.xion.oxcs.net`, on Open-Xchange's hosted platform. The client servers `mail.talktalk.net` and `smtp.talktalk.net` are CNAMEs into the same `tt.xion.oxcs.net` zone. The corporate domain `talktalk.co.uk` is separate and receives mail through Mimecast."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "TalkTalk (TalkTalk Group)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Salford, England"
+        },
+        {
+            "label": "Founded",
+            "value": "2003"
+        },
+        {
+            "label": "Mail platform",
+            "value": "Open-Xchange (Everymail for former customers)"
+        },
+        {
+            "label": "Ownership change",
+            "value": "Consumer business bought by BT Group out of administration, October 2026"
+        }
+    ],
+    "mx": {
+        "context": "What talktalk.net itself publishes (checked 2026-12-10); tiscali.co.uk, onetel.com, onetel.net and lineone.net publish the same four hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx001.tt.xion.oxcs.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx002.tt.xion.oxcs.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx003.tt.xion.oxcs.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx004.tt.xion.oxcs.net"
+            }
+        ]
+    },
+    "spf": "Consumer service; talktalk.net publishes `v=spf1 a mx include:spf.shared.xion.oxcs.net include:_spf.talktalk.net ~all` (checked 2026-12-10), authorising Open-Xchange's shared senders plus TalkTalk's own ranges.",
+    "dkim": null,
+    "setupDocs": "https://help-centre.talktalk.co.uk/Email/Check_settings/Email_settings_to_access_TalkTalk_emails",
+    "notes": [
+        "Former broadband customers who did not subscribe to Everymail lost sending on 16 June 2026 and had their accounts deleted from 7 July 2026, per TalkTalk's transition FAQ.",
+        "Everymail webmail for TalkTalk users is at `tt.everymail.com`, which also resolves into Open-Xchange's `xion.oxcs.net` infrastructure.",
+        "`talktalk.co.uk` (the company domain) uses Mimecast, not the consumer mail platform."
+    ],
+    "faq": [
+        {
+            "q": "What are the TalkTalk email MX records?",
+            "a": "`talktalk.net` publishes four MX records at priority 10: `mx001.tt.xion.oxcs.net` through `mx004.tt.xion.oxcs.net`. These are Open-Xchange hosts that run TalkTalk's consumer mail. Legacy domains such as `tiscali.co.uk` and `lineone.net` point to the same hosts."
+        },
+        {
+            "q": "Why does talktalk.net show Open-Xchange instead of TalkTalk?",
+            "a": "TalkTalk's mailboxes are hosted by Open-Xchange, and the MX and client hostnames are CNAMEs or records under `tt.xion.oxcs.net`. Former customers were moved to Open-Xchange's own paid Everymail brand in 2025-2026, while the address stays `@talktalk.net`."
+        },
+        {
+            "q": "What are the TalkTalk IMAP and SMTP settings?",
+            "a": "TalkTalk lists `mail.talktalk.net` for IMAP on port 993 (SSL/TLS) or POP3 on 995, and `smtp.talktalk.net` on port 587 with STARTTLS for sending. TalkTalk says MD5 and SPA password authentication are no longer supported."
+        }
+    ],
+    "sources": [
+        "https://help-centre.talktalk.co.uk/Email/Find_info_or_guidance_about_my_Email/Email_Transition_FAQs",
+        "https://help-centre.talktalk.co.uk/Email/Check_settings/Email_settings_to_access_TalkTalk_emails",
+        "https://www.ispreview.co.uk/index.php/2025/07/talktalk-cause-confusion-for-some-uk-users-with-paid-email-migration.html",
+        "https://www.everymail.com/support/mailplus-faq",
+        "https://en.wikipedia.org/wiki/TalkTalk_Group"
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "slug": "yopmail",
+    "summary": [
+        "YOPmail is a disposable email service created in France in 2004, according to its own about page. Anyone can open an inbox by typing a name of 1 to 64 characters, with no account or password. Messages are deleted after eight days, and you can only send mail to other YOPmail addresses. People mostly use it for confirmation emails on sign-ups they don't want linked to their real address, which is why many sign-up forms reject its domains.",
+        "`yopmail.com` has a single MX, `smtp.yopmail.com` at priority 1, which resolves to `87.98.164.155`. Its SPF record authorises only `87.98.176.232`, ending in `-all`. Alternate domains such as `yopmail.fr` and `yopmail.net` use the same MX host. Others, such as `jetable.fr.nf` and `courriel.fr.nf`, list themselves as their own MX and resolve to that same IP. Owners can also route their own domain into YOPmail with an MX of `smtp.yopmail.com` or by pointing the domain at that IP."
+    ],
+    "facts": [
+        {
+            "label": "Launched",
+            "value": "2004"
+        },
+        {
+            "label": "Country",
+            "value": "France"
+        },
+        {
+            "label": "Message retention",
+            "value": "8 days"
+        }
+    ],
+    "mx": {
+        "context": "What yopmail.com itself publishes (checked 2026-12-10). YOPmail's add-a-domain page asks owners of custom domains to publish the same host.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "smtp.yopmail.com"
+            }
+        ]
+    },
+    "spf": "yopmail.com publishes `v=spf1 ip4:87.98.176.232 -all`. There is no include for customers, because YOPmail does not send to outside addresses.",
+    "dkim": null,
+    "setupDocs": "https://yopmail.com/en/add-domain",
+    "notes": [
+        "Alternate domains under `.fr.nf` (for example `jetable.fr.nf`, `courriel.fr.nf`, `moncourrier.fr.nf`, `monemail.fr.nf`, `monmail.fr.nf`) publish themselves as their own MX and resolve to `87.98.164.155`, the same IP as `smtp.yopmail.com`."
+    ],
+    "faq": [
+        {
+            "q": "What are the YOPmail MX records?",
+            "a": "`yopmail.com` has one MX record, `smtp.yopmail.com` at priority 1. `yopmail.fr` and `yopmail.net` point to the same host."
+        },
+        {
+            "q": "Can I use my own domain with YOPmail?",
+            "a": "Yes. YOPmail's add-a-domain page asks you to route the domain to `smtp.yopmail.com` first. You can publish an MX record of `smtp.yopmail.com` with priority 1 (the recommended option), or point the domain at `87.98.164.155`. Then add the domain on YOPmail's site."
+        },
+        {
+            "q": "Can you send email from YOPmail?",
+            "a": "Only to other YOPmail addresses. Sending to outside addresses is not available, and messages you receive are deleted after eight days."
+        }
+    ],
+    "sources": [
+        "https://yopmail.com/en/faq",
+        "https://yopmail.com/en/about",
+        "https://yopmail.com/en/add-domain",
+        "https://yopmail.com/en/alternate-domains"
+    ]
+}

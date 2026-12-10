@@ -1,0 +1,52 @@
+{
+    "slug": "nate",
+    "summary": [
+        "Nate Mail is the webmail service of Nate, the South Korean portal run by SK Communications in Seoul. SK Communications, which grew out of Lycos Korea, was an SK Telecom subsidiary until SK Telecom announced in December 2024 that it was selling it to Samgu I&C; the company has since been renamed Nate Communications. In July 2011 attackers took personal data of 35 million Nate and Cyworld users from SK Communications. Older `empas.com` addresses also log in through Nate.",
+        "`nate.com` publishes one MX, `mx1.nate.com` at priority 10, on the company's own `117.53.x.x` network; its SPF record lists five `/24` ranges with `~all`, and DMARC is `p=none`. `empas.com` instead points to `mx1.empal.com`, which sits inside the same `117.53.114.0/24` range. Mail clients use POP3 at `pop3.nate.com` (995, SSL) and SMTP at `smtp.mail.nate.com` (465, SSL)."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Nate Communications (formerly SK Communications)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Seoul, South Korea"
+        },
+        {
+            "label": "Owner",
+            "value": "Samgu I&C (sale announced December 2024)"
+        }
+    ],
+    "mx": {
+        "context": "What nate.com itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.nate.com"
+            }
+        ]
+    },
+    "spf": "Consumer service; nate.com publishes `v=spf1 ip4:203.226.253.0/24 ip4:203.226.255.0/24 ip4:117.53.114.0/24 ip4:117.53.115.0/24 ip4:211.188.224.0/24 ~all` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "No shutdown of Nate Mail has been announced as of December 2026; the ownership change affects the operating company, not the `nate.com` domain."
+    ],
+    "faq": [
+        {
+            "q": "What is the nate.com MX record?",
+            "a": "`nate.com` publishes a single MX record, `mx1.nate.com`, at priority 10. It is on Nate's own network, not an outsourced provider."
+        },
+        {
+            "q": "Who owns Nate Mail now?",
+            "a": "Nate was run by SK Communications, an SK Telecom subsidiary. SK Telecom announced the sale of the company to Samgu I&C in December 2024, and it now operates as Nate Communications."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Nate_(web_portal)",
+        "https://en.wikipedia.org/wiki/SK_Communications",
+        "https://www.newsis.com/view/NISX20241226_0003011508",
+        "https://yellowit.co.kr/it-review/%ea%b5%ac%ea%b8%80-%ec%a7%80%eb%a9%94%ec%9d%bc%ec%97%90%ec%84%9c-%eb%84%a4%ec%9d%b4%eb%b2%84%eb%a9%94%ec%9d%bc-%eb%84%a4%ec%9d%b4%ed%8a%b8-%eb%8b%a4%ec%9d%8c-%ec%97%b0%eb%8f%99-%ec%99%b8%eb%b6%80/"
+    ]
+}

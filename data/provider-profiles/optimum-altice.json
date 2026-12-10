@@ -1,0 +1,61 @@
+{
+    "slug": "optimum-altice",
+    "summary": [
+        "Optimum email is the ISP mailbox of Optimum, the US cable and fiber brand of Altice USA, which renamed itself Optimum Communications, Inc. in November 2025. It serves the former Cablevision domains `optimum.net` and `optonline.net` and the Suddenlink domains acquired with that cable company, such as `suddenlink.net`. Optimum stopped creating new email accounts on 4 May 2021. Existing mailboxes have a 5 GB limit and are deleted after 90 days of inactivity or within 90 days of cancelling internet service.",
+        "Altice outsources the mail platform. `optimum.net`, `optonline.net` and `suddenlink.net` all publish one MX, `mx.altice.prod.cloud.openwave.ai`, run by the messaging vendor Openwave (earlier hosting was attributed to Synchronoss). The client server `mail.optimum.net` is a CNAME to `mail.altice.prod.cloud.openwave.ai`. The `optimum.net` SPF lists three IPv4 ranges and ends in `~all`; `optonline.net` just includes `optimum.net`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Optimum Communications, Inc. (Altice USA until November 2025)"
+        },
+        {
+            "label": "Mail platform",
+            "value": "Openwave (`openwave.ai`)"
+        },
+        {
+            "label": "New accounts",
+            "value": "Not offered since 4 May 2021"
+        },
+        {
+            "label": "Mailbox limit",
+            "value": "5 GB"
+        }
+    ],
+    "mx": {
+        "context": "What optimum.net publishes (checked 2026-12-10); optonline.net and suddenlink.net publish the same host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.altice.prod.cloud.openwave.ai"
+            }
+        ]
+    },
+    "spf": "optimum.net publishes `v=spf1 ip4:167.206.4.192/27 ip4:65.20.63.0/24 ip4:66.179.105.0/24 ~all`; optonline.net publishes `v=spf1 include:optimum.net ~all`.",
+    "dkim": null,
+    "setupDocs": "https://faq.optimum.net/node/7327",
+    "notes": [
+        "Client settings: `mail.optimum.net` for IMAP (993 SSL), POP (995 SSL) and SMTP (465 SSL, authentication required). Suddenlink addresses use `imap.suddenlink.net`, `pop.suddenlink.net` and `smtp.suddenlink.net`.",
+        "optimum.net's DMARC is `p=none`."
+    ],
+    "faq": [
+        {
+            "q": "What are the Optimum (optonline.net) MX records?",
+            "a": "`optimum.net`, `optonline.net` and `suddenlink.net` each publish one MX, `mx.altice.prod.cloud.openwave.ai`, at priority 10. The host belongs to Openwave, which runs Optimum's mail platform."
+        },
+        {
+            "q": "Can I still create an Optimum email address?",
+            "a": "No. Optimum stopped offering new email accounts to new and existing internet customers on 4 May 2021. Existing addresses keep working, but they are deleted after 90 days of inactivity or within 90 days of disconnecting internet service."
+        },
+        {
+            "q": "What are the Optimum email server settings?",
+            "a": "Optimum's help pages list `mail.optimum.net` for incoming IMAP (993, SSL), POP (995, SSL) and outgoing SMTP (465, SSL), with SMTP authentication on. One Optimum article says the username is your Optimum ID and another says the full address, so try the other form if one fails."
+        }
+    ],
+    "sources": [
+        "https://faq.optimum.net/node/7327",
+        "https://faq.optimum.net/node/9815",
+        "https://faq.optimum.net/node/9798",
+        "https://www.spamresource.com/2024/07/altice-usa-suddenlink-optonline.html"
+    ]
+}

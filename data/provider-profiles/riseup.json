@@ -1,0 +1,62 @@
+{
+    "slug": "riseup",
+    "summary": [
+        "Riseup is a volunteer-run collective based in Seattle. It provides email, mailing lists, VPN and chat to activists working against capitalism and other forms of oppression. One of its founders started it because protesters at the Seattle WTO demonstrations were organizing over Hotmail and Yahoo accounts. Users fund it through small donations, and a new mailbox needs an invite code from an existing user. Riseup says it encrypts each stored message with the user's password and does not log IP addresses.",
+        "Riseup's email documentation covers personal mailboxes on `riseup.net` and never mentions custom-domain hosting. A lookup that returns `mx1.riseup.net` most likely means the domain is `riseup.net` itself. Its SPF record redirects to `_spf.riseup.net`, which authorizes the hosts `mx0`, `mx1` and `mx2.riseup.net`, and its DMARC policy is `p=none`. Users connect to `mail.riseup.net` for IMAP, POP and SMTP, and every service is also available as a Tor onion service."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Riseup Collective (Riseup Networks)"
+        },
+        {
+            "label": "Based in",
+            "value": "Seattle, Washington, USA"
+        },
+        {
+            "label": "Funding",
+            "value": "Donations from users"
+        },
+        {
+            "label": "Sign-up",
+            "value": "Invite code from an existing user required"
+        }
+    ],
+    "mx": {
+        "context": "What riseup.net itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.riseup.net"
+            }
+        ]
+    },
+    "spf": "riseup.net publishes `v=spf1 redirect=_spf.riseup.net`, which resolves to `v=spf1 a:mx0.riseup.net a:mx1.riseup.net a:mx2.riseup.net ~all`.",
+    "dkim": null,
+    "setupDocs": "https://riseup.net/en/email/clients",
+    "notes": [
+        "Client settings: IMAP `mail.riseup.net` 993 (TLS) or 143 (STARTTLS), POP 995/110, SMTP 465 (TLS) or 587 (STARTTLS).",
+        "The default mailbox quota is 1 GB. Riseup suggests downloading mail with a client if you need more space."
+    ],
+    "faq": [
+        {
+            "q": "What is the Riseup MX record?",
+            "a": "riseup.net publishes a single MX record, 10 mx1.riseup.net. Its SPF policy redirects to _spf.riseup.net, which authorizes the A records of mx0, mx1 and mx2.riseup.net with a ~all soft fail."
+        },
+        {
+            "q": "How do I get a Riseup email account?",
+            "a": "You need an invite. A friend with a Riseup account generates a code at account.riseup.net, and you use it there to create your mailbox. Riseup says it uses invites because of the volume of sign-ups from spammers and scammers."
+        },
+        {
+            "q": "What are Riseup's IMAP and SMTP settings?",
+            "a": "Use mail.riseup.net for incoming and outgoing mail. IMAP runs on 993 (TLS) or 143 (STARTTLS), and SMTP on 465 (TLS) or 587 (STARTTLS). The same services are also reachable as Tor onion services."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Riseup",
+        "https://riseup.net/en/about-us",
+        "https://riseup.net/en/email",
+        "https://riseup.net/en/email/clients",
+        "https://support.riseup.net/help/en-us/1-e-mail/7-how-do-i-create-a-new-email-account"
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "slug": "aol-mail",
+    "summary": [
+        "AOL Mail is the webmail service that grew out of America Online's dial-up email, which began exchanging mail with the Internet in 1993. AOL passed from Time Warner to Verizon in 2015, was merged with Yahoo into Oath in 2017, and stayed with Yahoo when Apollo bought it in 2021. In October 2025 Yahoo agreed to sell AOL to Bending Spoons, the Milan-based app company, which said it had no plans to shut the service down. Since 2017 AOL Mail has also hosted former Verizon ISP mailboxes at `verizon.net`.",
+        "In DNS, AOL no longer runs its own inbound mail servers. `aol.com` publishes a single MX, `mx-aol.mail.gm0.yahoodns.net`, inside Yahoo's mail network, and `aim.com`, `cs.com`, `netscape.net` and `verizon.net` point at the same host. The SPF record simply redirects to `_spf.mail.yahoo.com`, and outgoing mail is signed with the `a2048` DKIM selector. Client settings `imap.aol.com` and `smtp.aol.com` are CNAMEs into Yahoo's `yahoodns.net` infrastructure."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Bending Spoons (deal announced October 2025; Wikipedia lists completion in January 2026)"
+        },
+        {
+            "label": "Previous owners",
+            "value": "Time Warner, Verizon (2015), Yahoo / Apollo (2021)"
+        },
+        {
+            "label": "Email online since",
+            "value": "1993"
+        },
+        {
+            "label": "Mail infrastructure",
+            "value": "Yahoo Mail (`yahoodns.net`)"
+        }
+    ],
+    "mx": {
+        "context": "What aol.com itself publishes (checked 2026-12-10); aim.com, cs.com, netscape.net and verizon.net publish the same host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-aol.mail.gm0.yahoodns.net"
+            }
+        ]
+    },
+    "spf": "aol.com publishes `v=spf1 redirect=_spf.mail.yahoo.com`, so AOL mail is authorised by Yahoo's sending ranges. AOL addresses cannot be used to send from your own domain.",
+    "dkim": "aol.com signs with the selector `a2048`, published as a TXT record at `a2048._domainkey.aol.com`. aol.com's DMARC policy is `p=reject`.",
+    "setupDocs": "https://help.aol.com/articles/how-do-i-use-other-email-applications-to-send-and-receive-my-aol-mail",
+    "notes": [
+        "Former Verizon ISP addresses (`@verizon.net`) were moved to AOL Mail after Verizon announced in 2017 that it was closing its in-house email; they use the same MX as aol.com.",
+        "IMAP is `imap.aol.com` on port 993 and SMTP is `smtp.aol.com` on port 465, both SSL. Both hostnames resolve into Yahoo's `yahoodns.net` network."
+    ],
+    "faq": [
+        {
+            "q": "Why does an aol.com lookup show Yahoo MX records?",
+            "a": "AOL Mail has run on Yahoo's mail platform since the two companies were merged under Verizon. aol.com's only MX is `mx-aol.mail.gm0.yahoodns.net` and its SPF redirects to `_spf.mail.yahoo.com`. Seeing Yahoo hostnames for an AOL address is expected and doesn't point to a misconfiguration."
+        },
+        {
+            "q": "What are the AOL Mail IMAP and SMTP servers?",
+            "a": "AOL's help pages list `imap.aol.com` on port 993 and `smtp.aol.com` on port 465, both with SSL. Your full AOL address is the username."
+        },
+        {
+            "q": "Do verizon.net email addresses still work?",
+            "a": "Yes. Verizon moved its residential email accounts to AOL Mail after 2017, and `verizon.net` still publishes the same `mx-aol.mail.gm0.yahoodns.net` MX as aol.com."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/AOL_Mail",
+        "https://en.wikipedia.org/wiki/AOL",
+        "https://heise.de/-10965197",
+        "https://help.aol.com/articles/how-do-i-use-other-email-applications-to-send-and-receive-my-aol-mail"
+    ]
+}

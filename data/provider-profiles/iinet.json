@@ -1,0 +1,64 @@
+{
+    "slug": "iinet",
+    "summary": [
+        "iiNet is an Australian ISP founded in Perth in 1993 by Michael Malone and Michael O'Reilly and owned by TPG Telecom since 2015. In 2023 iiNet and TPG's other consumer brands stopped providing email. Customers who opted in had their `@iinet.net.au` addresses transferred to The Messaging Company, a subsidiary of Brisbane-based Atmail, which Norway's Inbox.com acquired in January 2024; addresses not opted in were deleted, and new ones can no longer be created. Free use ended on 15 September 2024, after which each mailbox carries a monthly or annual fee.",
+        "`iinet.net.au` now publishes Atmail Cloud MX records, `mx-10.au-east.atmailcloud.com` at priority 10 and `mx-20.au-east.atmailcloud.com` at 20, the same pair used by `westnet.com.au`, `internode.on.net` and `tpg.com.au`. The legacy client host `mail.iinet.net.au` is a CNAME into `au-east.atmailcloud.com`, and the domain's SPF chain includes both `spf.tpgtelecom.com.au` and `spf.au-east.atmailcloud.com`."
+    ],
+    "facts": [
+        {
+            "label": "Mail operator",
+            "value": "The Messaging Company (Atmail)"
+        },
+        {
+            "label": "ISP owner",
+            "value": "TPG Telecom (since 2015)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Perth, Australia"
+        },
+        {
+            "label": "Founded",
+            "value": "1993"
+        }
+    ],
+    "mx": {
+        "context": "What iinet.net.au itself publishes (checked 2026-12-10); westnet.com.au, internode.on.net and tpg.com.au publish the same two hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-10.au-east.atmailcloud.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx-20.au-east.atmailcloud.com"
+            }
+        ]
+    },
+    "spf": "Consumer service; iinet.net.au publishes `v=spf1 include:spf.iinet.net.au include:spf.tpgtelecom.com.au include:aspmx.pardot.com include:spf.qsl.net.au ~all`, and `spf.iinet.net.au` includes `spf.au-east.atmailcloud.com` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": "https://help.iinet.net.au/iinet-email-messaging-company",
+    "notes": [
+        "iiNet no longer supports @iinet.net.au mail; support is The Messaging Company's, and its client hosts `imap.themessagingco.com.au` and `smtp.themessagingco.com.au` resolve into `atmailcloud.com`.",
+        "The same Atmail move covered Westnet, Internode and TPG addresses, so their MX records are identical to iiNet's."
+    ],
+    "faq": [
+        {
+            "q": "What are the iinet.net.au MX records?",
+            "a": "`iinet.net.au` publishes `mx-10.au-east.atmailcloud.com` (priority 10) and `mx-20.au-east.atmailcloud.com` (priority 20). These are Atmail Cloud servers used by The Messaging Company, which took over iiNet email."
+        },
+        {
+            "q": "Does iiNet still provide email?",
+            "a": "No. iiNet stopped providing email in 2023, and opted-in addresses moved to The Messaging Company, which has charged for them since 15 September 2024. Addresses that were not opted in were deleted and cannot be recovered."
+        },
+        {
+            "q": "Why do iiNet, Westnet, Internode and TPG domains show the same mail servers?",
+            "a": "TPG Telecom moved all its consumer brands' email to The Messaging Company at the same time. All of them now point to the same Atmail Cloud MX hosts in the `au-east` region."
+        }
+    ],
+    "sources": [
+        "https://help.iinet.net.au/iinet-email-messaging-company",
+        "https://en.wikipedia.org/wiki/IiNet",
+        "https://www.channelnews.com.au/tpg-iinet-internode-westnet-email-customers-to-pay-up-to-95-annually-from-september/"
+    ]
+}

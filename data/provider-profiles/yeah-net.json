@@ -1,0 +1,58 @@
+{
+    "slug": "yeah-net",
+    "summary": [
+        "Yeah.net is one of NetEase's free mailbox domains, alongside `163.com` and `126.com`. NetEase, founded by Ding Lei in June 1997 and now based in Hangzhou, built China's first Chinese-language free email system in November 1997 with Chen Lehua, who later founded Coremail. After selling the original free mailbox and the `163.net` domain to Feihua Net in February 1998, NetEase ran its own mail on `yeah.net` and `126.com`. Today `@yeah.net` is a less common address option within the same NetEase Mail service.",
+        "`yeah.net` publishes two MX records on NetEase's shared mail cluster: `yeahmx01.mxmail.netease.com` at priority 10 and `yeahmx00.mxmail.netease.com` as a priority-50 backup, the same layout `163.com` and `126.com` use with their own prefixes. Its SPF record is `v=spf1 include:spf.mail.163.com -all`, and DMARC is `p=none`. Client hosts `imap.yeah.net` and `smtp.yeah.net` are CNAMEs into `yeah.ntes53.netease.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "NetEase, Inc."
+        },
+        {
+            "label": "Headquarters",
+            "value": "Hangzhou, China"
+        },
+        {
+            "label": "Company founded",
+            "value": "June 1997"
+        },
+        {
+            "label": "Sister domains",
+            "value": "163.com, 126.com"
+        }
+    ],
+    "mx": {
+        "context": "What yeah.net itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "yeahmx01.mxmail.netease.com"
+            },
+            {
+                "priority": 50,
+                "host": "yeahmx00.mxmail.netease.com"
+            }
+        ]
+    },
+    "spf": "Consumer service; yeah.net publishes `v=spf1 include:spf.mail.163.com -all` (checked 2026-12-10), sharing NetEase's 163.com sender list.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "MX-based tools that match `mxmail.netease.com` will report a yeah.net address as NetEase 163, because all three NetEase free-mail domains share that cluster."
+    ],
+    "faq": [
+        {
+            "q": "What are the yeah.net MX records?",
+            "a": "`yeah.net` publishes `yeahmx01.mxmail.netease.com` at priority 10 and `yeahmx00.mxmail.netease.com` at priority 50. Both are on NetEase's shared mail cluster used by 163.com and 126.com."
+        },
+        {
+            "q": "Is yeah.net the same as 163 Mail?",
+            "a": "Yes, in the sense that both are NetEase free-mail domains on the same platform and share the SPF include `spf.mail.163.com`. Each domain has its own MX prefix and client hostnames, such as `imap.yeah.net`."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/NetEase",
+        "https://www.woshipm.com/it/704759.html"
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "slug": "gandi-mail",
+    "summary": [
+        "Gandi Mail is the mailbox service of Gandi SAS, a domain registrar based in Paris that Valentin Lacambre, Laurent Chemla, Pierre Beyssac and David Nahmias founded in 2000. Gandi mailboxes used to come free with its domains. Total Webhosting Solutions bought Gandi in February 2023 and formed the Your.Online group, and that June Gandi announced price rises that included a new monthly fee for those mailboxes.",
+        "A domain on Gandi Mail has two MX records: `spool.mail.gandi.net` at priority 10 and `fb.mail.gandi.net` at priority 50. Mail clients use `mail.gandi.net` for IMAP, POP and authenticated SMTP. The SPF include is `_mailcust.gandi.net`. DKIM is set up through three CNAMEs, `gm1`, `gm2` and `gm3` under `_domainkey`, which point to `gandimail.net`, so Gandi can rotate the keys without the customer editing DNS."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Gandi SAS"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Paris, France"
+        },
+        {
+            "label": "Founded",
+            "value": "2000"
+        },
+        {
+            "label": "Parent company",
+            "value": "Your.Online (Total Webhosting Solutions), since February 2023"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes for Gandi Mail, per Gandi's MX record documentation; both hosts resolve (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "spool.mail.gandi.net"
+            },
+            {
+                "priority": 50,
+                "host": "fb.mail.gandi.net"
+            }
+        ]
+    },
+    "spf": "include:_mailcust.gandi.net",
+    "dkim": "Three CNAME selectors: `gm1._domainkey`, `gm2._domainkey` and `gm3._domainkey`, pointing to `gm1.gandimail.net`, `gm2.gandimail.net` and `gm3.gandimail.net`. Gandi needs all three for key rollover. With Gandi LiveDNS, DKIM can be switched on from the Gandi account.",
+    "setupDocs": "https://docs.gandi.net/en/domain_names/faq/record_types/mx_record.html",
+    "notes": [
+        "Gandi's documentation shows the SPF record with two different endings. The SPF FAQ uses `~all`, and the anti-spoofing guide uses `?all`. A domain that also sends from Gandi web hosting adds `include:_spf.gpaas.net`.",
+        "gandi.net's own MX records (`mail12.gandi.net`, `mail8.gandi.net`) are not the hosts that customers publish."
+    ],
+    "faq": [
+        {
+            "q": "What are the Gandi Mail MX records?",
+            "a": "Publish `spool.mail.gandi.net` at priority 10 and `fb.mail.gandi.net` at priority 50. In a zone file, both need the trailing dot. If your domain uses Gandi LiveDNS with Gandi Mail, these records are usually already there."
+        },
+        {
+            "q": "What SPF record does Gandi Mail need?",
+            "a": "Add `include:_mailcust.gandi.net` to the domain's SPF record, for example `v=spf1 include:_mailcust.gandi.net ~all`. If you also send from a Gandi-hosted website, add `include:_spf.gpaas.net`. A domain should have only one SPF record."
+        },
+        {
+            "q": "How do I set up DKIM for Gandi Mail on external DNS?",
+            "a": "Create three CNAME records, `gm1._domainkey`, `gm2._domainkey` and `gm3._domainkey`, pointing to `gm1.gandimail.net`, `gm2.gandimail.net` and `gm3.gandimail.net`. Gandi signs with these selectors and rotates the keys behind the CNAMEs."
+        }
+    ],
+    "sources": [
+        "https://docs.gandi.net/en/domain_names/faq/record_types/mx_record.html",
+        "https://docs.gandi.net/en/domain_names/faq/record_types/spf_record.html",
+        "https://docs.gandi.net/en/gandimail/common_operations/enable_antispoofing_tools.html",
+        "https://docs.gandi.net/en/gandimail/standard_email_settings/index.html",
+        "https://en.wikipedia.org/wiki/Gandi"
+    ]
+}

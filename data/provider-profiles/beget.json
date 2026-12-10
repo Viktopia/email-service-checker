@@ -1,0 +1,61 @@
+{
+    "slug": "beget",
+    "summary": [
+        "Beget is a Russian hosting company whose legal entity, ООО «Бегет», was registered in Saint Petersburg on 22 October 2007. It sells shared hosting, VPS and cloud services, with cloud regions in Saint Petersburg, Moscow and Astana. It says more than 1.5 million customers have used its services, with over 200,000 using them now. Its hosting includes mailboxes with spam filtering, forwarding and catch-all, plus webmail at `web.beget.email`.",
+        "Beget-hosted domains point their MX at `mx1.beget.com` (priority 10) and `mx2.beget.com` (priority 20). Some use the equivalent `mx1.beget.ru` and `mx2.beget.ru`, which resolve to overlapping Beget addresses. The SPF include seen on customer domains is `include:beget.com`, and beget.com's own SPF record chains to `_spf1.beget.ru`, `_spf2.beget.ru` and `_spf3.beget.ru`. A DKIM key under the selector `beget` appears as a TXT record on Beget-hosted domains."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "ООО «Бегет» (Beget LLC)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Saint Petersburg, Russia"
+        },
+        {
+            "label": "Registered",
+            "value": "22 October 2007"
+        }
+    ],
+    "mx": {
+        "context": "What beget.com itself and Beget-hosted domains such as keyking.ru and 1pom.ru publish (checked 2026-12-10). Beget's public knowledge base does not list MX values.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.beget.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.beget.com"
+            }
+        ]
+    },
+    "spf": "include:beget.com",
+    "dkim": "Not documented in Beget's public knowledge base. A TXT key under the selector `beget` (`beget._domainkey.<domain>`) is published on beget.com and on Beget-hosted domains such as brightspark.ru (observed 2026-12-10).",
+    "setupDocs": "https://beget.com/en/kb/manual/mail",
+    "notes": [
+        "Some Beget domains publish `mx1.beget.ru` / `mx2.beget.ru` instead of the `.com` names. Both sets resolve to overlapping Beget addresses."
+    ],
+    "faq": [
+        {
+            "q": "What are Beget's MX records?",
+            "a": "Beget-hosted domains use `mx1.beget.com` at priority 10 and `mx2.beget.com` at priority 20. Some domains carry the `.ru` equivalents, `mx1.beget.ru` and `mx2.beget.ru`, which resolve to overlapping Beget addresses."
+        },
+        {
+            "q": "What SPF record should a Beget-hosted domain have?",
+            "a": "Beget-hosted domains typically publish `v=spf1 include:beget.com ~all`. Because a domain may have only one SPF record, add any other sending service to that record instead of creating a second one."
+        },
+        {
+            "q": "How do I log in to Beget webmail?",
+            "a": "Beget's mail manual sends users to `https://web.beget.email`, where they sign in with the mailbox address and password. Mailboxes, forwarding, catch-all and spam settings are managed in the Beget control panel."
+        }
+    ],
+    "sources": [
+        "https://beget.com/en/kb",
+        "https://beget.com/en/kb/manual/mail",
+        "https://beget.com/en/kb/manual/dns",
+        "https://beget.com/en/about",
+        "https://saby.ru/profile/7801451618-780601001"
+    ]
+}

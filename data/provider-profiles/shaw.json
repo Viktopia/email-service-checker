@@ -1,0 +1,55 @@
+{
+    "slug": "shaw",
+    "summary": [
+        "Shaw email is the ISP mailbox service of Shaw Communications, the Calgary cable company founded by JR Shaw in 1966. Rogers Communications took over Shaw on 3 April 2023, Shaw ceased to exist as a separate company, and its services were rebranded to Rogers. The `@shaw.ca` mailboxes survived the merger and are now supported by Rogers. As of 26 February 2026 Rogers no longer creates new `@shaw.ca` addresses; existing ones still work through `webmail.shaw.ca` and mail clients.",
+        "Shaw mail did not move to Rogers' Yahoo platform. `shaw.ca` publishes a single MX, `shw-central.mx.a.cloudfilter.net`, at priority 0. The `cloudfilter.net` domain is served by Proofpoint name servers (Proofpoint owns Cloudmark), and the host resolves to AWS Canada addresses. The client hosts `imap.shaw.ca` and `mail.shaw.ca` are CNAMEs into Shaw's own `shawcable.net` network. The SPF record lists Shaw IP ranges plus `include:amazonses.com` and ends in `~all`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Rogers Communications (acquired Shaw on 3 April 2023)"
+        },
+        {
+            "label": "Shaw founded",
+            "value": "1966, Edmonton; later headquartered in Calgary"
+        },
+        {
+            "label": "New addresses",
+            "value": "Not created since 26 February 2026"
+        }
+    ],
+    "mx": {
+        "context": "What shaw.ca itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 0,
+                "host": "shw-central.mx.a.cloudfilter.net"
+            }
+        ]
+    },
+    "spf": "shaw.ca publishes `v=spf1 mx` plus Shaw `ip4:` ranges and `include:amazonses.com`, ending in `~all`.",
+    "dkim": null,
+    "setupDocs": "https://www.rogers.com/support/internet/shaw-email-service-details-and-settings",
+    "notes": [
+        "Client settings per Rogers: IMAP `imap.shaw.ca` 993 SSL, POP `pop.shaw.ca` 995, SMTP `mail.shaw.ca` 587 TLS; the username is the address without `@shaw.ca`. Webmail must be in Classic mode for IMAP/POP to work.",
+        "shaw.ca's DMARC is `p=none`."
+    ],
+    "faq": [
+        {
+            "q": "What is the shaw.ca MX record?",
+            "a": "shaw.ca publishes one MX, `shw-central.mx.a.cloudfilter.net`, at priority 0. `cloudfilter.net` is a Proofpoint/Cloudmark domain; Shaw mailboxes and client servers stay on Shaw's own `shawcable.net` hosts."
+        },
+        {
+            "q": "Does Shaw email still work after the Rogers merger?",
+            "a": "Yes. Rogers supports existing `@shaw.ca` addresses for webmail at `webmail.shaw.ca`, on devices and for password changes. Rogers stopped creating new @shaw.ca addresses on 26 February 2026 and has not announced a shutdown date."
+        },
+        {
+            "q": "What are the Shaw email IMAP and SMTP settings?",
+            "a": "Rogers lists `imap.shaw.ca` (port 993, SSL) for incoming mail and `mail.shaw.ca` (port 587, TLS/STARTTLS) for outgoing. Your username is the part before `@shaw.ca`. Webmail must be switched to Classic mode before IMAP or POP will work."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Shaw_Communications",
+        "https://www.rogers.com/support/internet/shaw-email-service-details-and-settings"
+    ]
+}

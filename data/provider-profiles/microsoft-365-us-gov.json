@@ -1,0 +1,56 @@
+{
+    "slug": "microsoft-365-us-gov",
+    "summary": [
+        "Microsoft 365 US Government is Microsoft's set of Microsoft 365 environments for US federal, state, local and defence organisations and their contractors. GCC High and DoD run in a separate sovereign cloud with their own `.us` endpoints. Their tenants are named `<tenant>.onmicrosoft.us`, and domains are added through the Azure Government portal. The plain GCC offering uses the same SPF include as commercial Microsoft 365.",
+        "A GCC High domain's MX record is `<tenant>.mail.protection.office365.us` at priority 0. Unlike commercial Microsoft 365, the host is built from the tenant name, not the domain name, so `boeing.com` publishes `boeing.mail.protection.office365.us`. SPF uses `include:spf.protection.office365.us`, which lists only the `23.103.x` and `2001:489a:2202` ranges. The Autodiscover CNAME points to `autodiscover.office365.us`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Microsoft"
+        },
+        {
+            "label": "Environments",
+            "value": "GCC, GCC High, DoD"
+        },
+        {
+            "label": "Tenant domain",
+            "value": "onmicrosoft.us (GCC High / DoD)"
+        }
+    ],
+    "mx": {
+        "context": "What a GCC High customer domain publishes, per Microsoft's GCC High DNS records page. `<tenant>` is the first label of the default `onmicrosoft.us` tenant name (e.g. `boeing.mail.protection.office365.us`, which resolves; checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 0,
+                "host": "<tenant>.mail.protection.office365.us"
+            }
+        ]
+    },
+    "spf": "include:spf.protection.office365.us",
+    "dkim": "Microsoft 365 DKIM uses two CNAME selectors, `selector1._domainkey` and `selector2._domainkey`. Copy their targets per domain from the Defender portal. Microsoft notes that the in-portal DKIM test is not available in GCC, GCC High or DoD.",
+    "setupDocs": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/dns-records-for-office-365-gcc-high",
+    "notes": [
+        "GCC (not High) tenants use the commercial `spf.protection.outlook.com` include, so their domains look like ordinary Microsoft 365 in DNS. Only GCC High and DoD use the `office365.us` hosts.",
+        "Many US military domains (e.g. army.mil) route mail through `eemsg.mail.mil` gateways, not directly to `office365.us` MX hosts."
+    ],
+    "faq": [
+        {
+            "q": "What is the MX record for Microsoft 365 GCC High?",
+            "a": "It is `<tenant>.mail.protection.office365.us` at priority 0, where `<tenant>` is the first part of your `onmicrosoft.us` tenant name. For a tenant called contoso.onmicrosoft.us, the MX is `contoso.mail.protection.office365.us`."
+        },
+        {
+            "q": "What SPF record do GCC High and DoD domains use?",
+            "a": "Microsoft documents `v=spf1 include:spf.protection.office365.us -all` for GCC High and DoD. Commercial Microsoft 365 and GCC use `include:spf.protection.outlook.com` instead, and 21Vianet uses `include:spf.protection.partner.outlook.cn`."
+        },
+        {
+            "q": "Why does an office365.us MX use the company name instead of the domain?",
+            "a": "In GCC High, Microsoft builds the MX host from the tenant name, not from the accepted domain with dashes as in commercial Exchange Online. Every domain in the tenant therefore points to the same `<tenant>.mail.protection.office365.us` host."
+        }
+    ],
+    "sources": [
+        "https://learn.microsoft.com/en-us/microsoft-365/enterprise/dns-records-for-office-365-gcc-high",
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure",
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure"
+    ]
+}

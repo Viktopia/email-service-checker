@@ -1,0 +1,57 @@
+{
+    "slug": "soverin",
+    "summary": [
+        "Soverin is a Dutch email provider that has run mail in the Netherlands since 2014, with all its servers in the country. In September 2025 it was acquired by The Sharing Group, the Dutch group behind Mijndomein and MyWheels. In late 2026 it launched Soverin Suite, which combines its email with Nextcloud and the Euro-Office editor for small businesses and households. The brand now uses `soverin.com` for its website and help centre, while mail infrastructure stays on `soverin.net`.",
+        "A Soverin-hosted domain publishes one MX record, `10 mx.soverin.net`, and SPF `v=spf1 include:soverin.net ~all`. DKIM uses three CNAMEs, `soverin1`, `soverin2` and `soverin3` under `_domainkey`, each pointing to the same name under `soverin.net`. DMARC is unusual: Soverin's guide has you CNAME `_dmarc` to `reject._dmarc.soverin.net` instead of writing your own TXT policy. Domains that use subdomain sub-addressing also add a wildcard `*` MX."
+    ],
+    "facts": [
+        {
+            "label": "Country",
+            "value": "Netherlands"
+        },
+        {
+            "label": "Email service since",
+            "value": "2014"
+        },
+        {
+            "label": "Parent company",
+            "value": "The Sharing Group (acquired September 2025)"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per Soverin's 'DNS Settings for your custom domain' help article; soverin.com uses the same record (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.soverin.net"
+            }
+        ]
+    },
+    "spf": "include:soverin.net",
+    "dkim": "Three CNAMEs: `soverin1._domainkey`, `soverin2._domainkey` and `soverin3._domainkey`, each pointing to the same name under `soverin.net`, where Soverin publishes the keys as TXT records.",
+    "setupDocs": "https://soverin.zammad.com/help/en-gb/11-domains-and-dns/42-dns-settings-for-your-custom-domain",
+    "notes": [
+        "`soverin.com/help/dns` redirects to the help centre at `soverin.zammad.com`.",
+        "`soverin.net` itself publishes `mx.soverin.net`, `mx02.soverin.net` and `mx03.soverin.net` at priorities 10/20/30. Customers are told to publish only `mx.soverin.net`."
+    ],
+    "faq": [
+        {
+            "q": "What are the Soverin MX and SPF records?",
+            "a": "Publish one MX record, 10 mx.soverin.net, at the domain root, and a TXT record \"v=spf1 include:soverin.net ~all\". Subdomain sub-addressing (tag@yourname.domain.com) also needs a wildcard MX to mx.soverin.net and a wildcard SPF TXT."
+        },
+        {
+            "q": "Why does my domain's DMARC record point to soverin.net?",
+            "a": "Soverin's setup guide has customers CNAME _dmarc to reject._dmarc.soverin.net instead of writing their own DMARC TXT record. That record currently holds a p=reject policy, with aggregate reports sent to dmarc@soverin.net (checked 2026-12-10)."
+        },
+        {
+            "q": "Is Soverin still operating?",
+            "a": "Yes. The Sharing Group acquired Soverin in September 2025. In late 2026 it launched Soverin Suite, which combines its email with Nextcloud and Euro-Office."
+        }
+    ],
+    "sources": [
+        "https://soverin.com/help/dns",
+        "https://soverin.zammad.com/help/en-gb/11-domains-and-dns/42-dns-settings-for-your-custom-domain",
+        "https://ioplus.nl/en/posts/soverin-email-provider-acquired-by-the-sharing-group",
+        "https://itsfoss.com/news/soverin-suite-sovereignty-as-a-service/"
+    ]
+}

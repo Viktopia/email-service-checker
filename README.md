@@ -183,6 +183,24 @@ loads about 28 kB.
 `src/consumer-shards.ts` holds the hash, imported by both the build and the
 runtime so the two cannot disagree about it.
 
+## Provider profiles
+
+Each provider gets a page at `/provider/<slug>/`. On its own that page only
+has the provider's name, category and MX patterns, which is too thin for
+search engines to index. A profile in `data/provider-profiles/<slug>.json`
+adds a summary, key facts, the MX records, SPF and DKIM setup, notes, an FAQ
+(also emitted as FAQPage JSON-LD) and the sources behind it. The build reads
+these files; they never reach the browser bundle.
+
+- Write only facts you can source, and list every source URL in `sources`.
+  Confirm MX hosts and SPF includes against live DNS before committing.
+- The summary must be specific to the provider. A test fails if two
+  profiles share a summary paragraph.
+- `{ "slug": "<slug>", "noindex": true }` marks a page `noindex` and keeps it
+  out of the sitemap. Use it for services with too little to say.
+- `bun run verify` fails if any provider page has fewer than two internal
+  links pointing at it.
+
 ## Deploy
 
 Push to `master`. The workflow installs Bun, lints, type-checks, tests,

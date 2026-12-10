@@ -1,0 +1,57 @@
+{
+    "slug": "all-inkl",
+    "summary": [
+        "ALL-INKL.COM is a German web host that trades as ALL-INKL.COM – Neue Medien Münnich. René Münnich owns it, and it is based in Friedersdorf, Saxony. Its hosting plans come with mailboxes, forwarders and mailing lists, all managed in its own control panel, KAS (Kundenadministrationssystem), along with domains, webspace and databases.",
+        "By default, a domain's single MX record points to a host named after the customer's KAS login, in the form `<login>.kasserver.com`. These are usually `w0` plus six hex characters, such as `w009bc17.kasserver.com`. Some accounts use other login prefixes such as `v`, and all-inkl.com itself uses `allinkl.kasserver.com`. The documented SPF record is `v=spf1 a mx include:spf.kasserver.com ~all`. ALL-INKL's mail servers DKIM-sign outgoing mail, and the key is published on its nameservers."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "ALL-INKL.COM – Neue Medien Münnich"
+        },
+        {
+            "label": "Owner",
+            "value": "René Münnich"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Friedersdorf, Saxony, Germany"
+        }
+    ],
+    "mx": {
+        "context": "The default MX that all-inkl's DNS tutorial describes ('points to <your-login>.kasserver.com'). It is seen on domains such as g-sas.net (`w009bc17`), rs-cyber.net (`w016a5e5`) and all-inkl.com (`allinkl`), checked 2026-12-10.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "<login>.kasserver.com"
+            }
+        ]
+    },
+    "spf": "include:spf.kasserver.com",
+    "dkim": "ALL-INKL's mail servers sign outgoing mail and add the DKIM key as a TXT record on ALL-INKL's nameservers automatically. The selector is account-specific and is shown in KAS. With external DNS, copy the record from there.",
+    "setupDocs": "https://all-inkl.com/en/support/tutorials/kas/tools/dns-tools/how-to-change-the-mx-record-using-a-host-address_154.html",
+    "notes": [
+        "The `kasserver.com` hostnames also serve as ALL-INKL's nameservers (`ns5.kasserver.com`, `ns6.kasserver.com`) and as the SMTP/IMAP server names, so a `kasserver.com` MX means ALL-INKL hosts the mail."
+    ],
+    "faq": [
+        {
+            "q": "What is the MX record for ALL-INKL?",
+            "a": "By default, each domain has one MX record that points to the KAS account's own host, `<login>.kasserver.com` (for example `w009bc17.kasserver.com`), at priority 10. The login comes from your KAS account, so there is no shared ALL-INKL MX hostname."
+        },
+        {
+            "q": "What SPF record does ALL-INKL recommend?",
+            "a": "ALL-INKL's tutorial gives `v=spf1 a mx include:spf.kasserver.com ~all` as a TXT record with an empty name. If you already have an SPF record, add the include to it rather than creating a second one."
+        },
+        {
+            "q": "Why does my domain's MX end in kasserver.com?",
+            "a": "`kasserver.com` is the domain behind ALL-INKL's hosting platform. A `kasserver.com` MX means ALL-INKL.COM handles the domain's mail. To move mail elsewhere, ALL-INKL says to delete the domain's mailboxes and forwards in KAS and then replace that default MX."
+        }
+    ],
+    "sources": [
+        "https://all-inkl.com/en/support/tutorials/kas/tools/dns-tools/how-to-change-the-mx-record-using-a-host-address_154.html",
+        "https://all-inkl.com/en/support/tutorials/kas/tools/dns-tools/how-to-add-an-spf-record_482.html",
+        "https://all-inkl.com/en/support/tutorials/kas/tools/dns-tools/how-to-add-a-dkim-record-in-case-of-using-an-external-email-server_444.html",
+        "https://all-inkl.com/impressum/",
+        "https://www.suped.com/learn/dmarc/how-to-set-up-dmarc-dkim-spf-for-all-inklcom"
+    ]
+}

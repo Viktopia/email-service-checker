@@ -1,0 +1,67 @@
+{
+    "slug": "mailgun",
+    "summary": [
+        "Mailgun is an email API for sending, receiving and tracking mail, founded in 2010 by Ev Kontsevoy and Taylor Wakefield. Rackspace bought it in 2012, and it became independent again in 2017. In September 2021 Sweden's Sinch bought its parent company Pathwire, which also owned Mailjet. Each Mailgun domain lives in one region, US, EU or Australia. The API endpoints are `api.mailgun.net`, `api.eu.mailgun.net` and `api.au.mailgun.net`.",
+        "Mailgun's receiving feature, Routes, handles a domain's mail once its MX points at `mxa.mailgun.org` and `mxb.mailgun.org`, both at priority 10. EU-region domains use `mxa.eu.mailgun.org` and `mxb.eu.mailgun.org`. On the sending side, Mailgun asks for SPF `include:mailgun.org`, a DKIM key, and an optional tracking CNAME to `mailgun.org`. `mailgun.org`'s SPF includes both the US and EU sending ranges. Newer domains use Automatic Sender Security, which publishes DKIM as two CNAMEs, `pdk1` and `pdk2`."
+    ],
+    "facts": [
+        {
+            "label": "Founded",
+            "value": "2010"
+        },
+        {
+            "label": "Parent company",
+            "value": "Sinch (acquired Pathwire, Mailgun's parent, in September 2021)"
+        },
+        {
+            "label": "Previous owner",
+            "value": "Rackspace (2012–2017)"
+        },
+        {
+            "label": "Regions",
+            "value": "US, EU, Australia"
+        }
+    ],
+    "mx": {
+        "context": "These are inbound records, not a mailbox. A domain publishes them so Mailgun receives its mail and handles it with Routes (forward, store or POST to a webhook), per Mailgun's domain DNS docs. US region shown; EU domains use `mxa.eu.mailgun.org`/`mxb.eu.mailgun.org`, and `mxa.au.mailgun.org`/`mxb.au.mailgun.org` resolve for Australia (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mxa.mailgun.org"
+            },
+            {
+                "priority": 10,
+                "host": "mxb.mailgun.org"
+            }
+        ]
+    },
+    "spf": "include:mailgun.org",
+    "dkim": "With Automatic Sender Security: CNAMEs `pdk1._domainkey.<domain>` and `pdk2._domainkey.<domain>` pointing to per-domain targets under `dkim1.mailgun.com`, with keys rotated every 120 days by default. Older or manual setups publish a TXT key under a selector shown in the control panel's Domain Verification & DNS page.",
+    "setupDocs": "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/",
+    "notes": [
+        "`eu.mailgun.org` publishes its own SPF (`include:_spf.eu.mailgun.org`), and `au.mailgun.org` publishes `include:_spf.au.mailgun.org`. The US `mailgun.org` record already includes the EU ranges.",
+        "Domains you only send from don't need Mailgun's MX records. The MX matters only if Mailgun should receive mail for the domain."
+    ],
+    "faq": [
+        {
+            "q": "What are Mailgun's MX records?",
+            "a": "For US-region domains, `mxa.mailgun.org` and `mxb.mailgun.org`, both at priority 10. EU-region domains use `mxa.eu.mailgun.org` and `mxb.eu.mailgun.org`. You only need them if Mailgun should receive mail for the domain through Routes."
+        },
+        {
+            "q": "What SPF record does Mailgun need?",
+            "a": "Add `include:mailgun.org` to the domain's SPF record, for example `v=spf1 include:mailgun.org ~all`. That record includes both the US and EU sending ranges."
+        },
+        {
+            "q": "Why does my domain have pdk1._domainkey and pdk2._domainkey records?",
+            "a": "They come from Mailgun's Automatic Sender Security. The two CNAMEs point to Mailgun-hosted DKIM keys under `dkim1.mailgun.com`, which Mailgun rotates automatically, every 120 days by default."
+        }
+    ],
+    "sources": [
+        "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/",
+        "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/domains-verify",
+        "https://documentation.mailgun.com/docs/mailgun/user-manual/domains/dkim_security",
+        "https://mailgun.com/about/regions",
+        "https://en.wikipedia.org/wiki/Mailgun",
+        "https://en.wikipedia.org/wiki/Sinch_AB"
+    ]
+}

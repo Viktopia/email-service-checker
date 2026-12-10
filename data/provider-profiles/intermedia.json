@@ -1,0 +1,60 @@
+{
+    "slug": "intermedia",
+    "summary": [
+        "Intermedia is a Sunnyvale, California company founded in 1993. Its IP registrations are under the name Intermedia.net, Inc. It sells hosted Microsoft Exchange email alongside voice, video, contact-centre and backup services, mostly through more than 7,500 channel partners, and says it serves over 150,000 businesses. Oak Hill Capital Partners and management bought it from its founder in 2011, and Madison Dearborn Partners and management acquired it in 2017.",
+        "Intermedia's hosted Exchange runs under the `serverdata.net` domain, not `intermedia.net`. Domains get MX hosts that are specific to their Exchange cluster, such as `west.smtp.mx.exch122.serverdata.net`. They also get an Autodiscover CNAME such as `ar-west.exch122.serverdata.net` and SPF through `include:spf.serverdata.net`, which lists the same ranges as `spf.intermedia.net`. Hosts named `intermedia.net` mainly appear as the MX of Intermedia's own domains: `east.smtp.intermedia.net` and `west.smtp.intermedia.net`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Intermedia (Intermedia.net, Inc.)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Sunnyvale, California, USA"
+        },
+        {
+            "label": "Founded",
+            "value": "1993"
+        },
+        {
+            "label": "Owner",
+            "value": "Madison Dearborn Partners and management (since 2017)"
+        }
+    ],
+    "mx": {
+        "context": "Cluster-specific pattern for Intermedia hosted Exchange, taken from a reseller's setup guide (`west.smtp.mx.exch122.serverdata.net`, priority 10). Hosts such as `east.smtp.mx.exch129.serverdata.net` resolve into Intermedia.net, Inc. address space (checked 2026-12-10). `<east|west>` and `<NNN>` come from the account.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "<east|west>.smtp.mx.exch<NNN>.serverdata.net"
+            }
+        ]
+    },
+    "spf": "include:spf.serverdata.net",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "intermedia.com, intermedia.net and serverdata.net all receive their own mail at `east.smtp.intermedia.net` and `west.smtp.intermedia.net` (priority 5)."
+    ],
+    "faq": [
+        {
+            "q": "What is serverdata.net in my MX record?",
+            "a": "`serverdata.net` is the domain behind Intermedia's hosted Exchange platform. An MX such as `west.smtp.mx.exch122.serverdata.net` means the domain's mailboxes are on an Intermedia Exchange cluster, often sold under a reseller's brand. The exact MX for an account is shown in Intermedia's HostPilot control panel."
+        },
+        {
+            "q": "What SPF include does Intermedia use?",
+            "a": "Intermedia Exchange domains use `include:spf.serverdata.net`. `spf.intermedia.net` publishes the same address ranges and is also used. Add one of them to the existing SPF record rather than publishing a second record."
+        },
+        {
+            "q": "Is Intermedia a mailbox host or a filter?",
+            "a": "Intermedia hosts the mailboxes itself on Microsoft Exchange, so a `serverdata.net` MX normally means the mail is stored at Intermedia, not just filtered there before delivery elsewhere."
+        }
+    ],
+    "sources": [
+        "https://www.intermedia.com/about-us/who-we-are",
+        "https://www.networksolutions.com/help/article/hosted-exchange-migration-steps",
+        "https://univik.com/email-settings/intermedia.html",
+        "https://rdap.arin.net/registry/ip/64.78.24.69"
+    ]
+}

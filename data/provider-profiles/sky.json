@@ -1,0 +1,51 @@
+{
+    "slug": "sky",
+    "summary": [
+        "Sky Mail, now branded Sky Yahoo Mail, is the email account that came with Sky broadband in the UK. Sky moved its email from a Google-based platform to Yahoo in 2013. By 2026 Sky described Sky Mail as a legacy service used by a small proportion of its customers. In September 2026, after talks with Yahoo, Sky confirmed that Sky Yahoo Mail accounts were not affected by Yahoo's cut of UK free storage from 1 TB to 15 GB.",
+        "Because Yahoo runs the mailboxes, `sky.com` publishes a single Yahoo MX, `mx-eu.mail.am0.yahoodns.net`. Its SPF includes `_ipspf.yahoo.com` and ends in `-all`, and outgoing mail is signed with the Yahoo-style `s2048` selector. The client hostnames `imap.tools.sky.com` and `smtp.tools.sky.com` are CNAMEs to Yahoo's `imap-bskyb` and `smtp-bskyb` hosts. `sky.co.uk` publishes a null MX and does not receive mail."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Sky UK (mail platform run by Yahoo)"
+        },
+        {
+            "label": "On Yahoo since",
+            "value": "2013 (previously a Google-based platform)"
+        }
+    ],
+    "mx": {
+        "context": "What sky.com itself publishes (checked 2026-12-10); the host is in Yahoo's European mail network.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mx-eu.mail.am0.yahoodns.net"
+            }
+        ]
+    },
+    "spf": "sky.com publishes `v=spf1 include:_ipspf.yahoo.com -all`, so only Yahoo's mail servers may send as @sky.com.",
+    "dkim": "sky.com publishes a 2048-bit key under the Yahoo-style selector `s2048` (TXT at `s2048._domainkey.sky.com`). sky.com's DMARC record is `p=reject`, delegated by CNAME to Proofpoint's hosted DMARC service.",
+    "setupDocs": null,
+    "notes": [
+        "Client settings, as given in Sky's community forum: IMAP `imap.tools.sky.com` 993 SSL, SMTP `smtp.tools.sky.com` 465 SSL. Both are CNAMEs into Yahoo (`imap-bskyb.mail.yahoo.com`, `smtp-bskyb.mail.yahoo.com`).",
+        "`sky.co.uk` publishes a null MX (`10 .`) and `v=spf1 -all`; Sky customer addresses are `@sky.com`."
+    ],
+    "faq": [
+        {
+            "q": "Why do sky.com MX records point to Yahoo?",
+            "a": "Sky Yahoo Mail has been hosted by Yahoo since 2013. `sky.com`'s only MX is `mx-eu.mail.am0.yahoodns.net` and its SPF includes `_ipspf.yahoo.com`, so mail to and from @sky.com is handled by Yahoo's servers."
+        },
+        {
+            "q": "Is Sky Yahoo Mail affected by Yahoo's 15 GB storage limit?",
+            "a": "No, according to Sky. Yahoo cut free storage in the UK to 15 GB in 2026, but in September 2026 Sky told ISPreview that Sky Yahoo Mail accounts are not affected and that it has no plans to change this. Sky describes Sky Mail as a legacy service it still supports with Yahoo."
+        },
+        {
+            "q": "What are the Sky Yahoo Mail IMAP and SMTP servers?",
+            "a": "Settings shared on Sky's community forum are `imap.tools.sky.com` on port 993 and `smtp.tools.sky.com` on port 465, both with SSL. These hostnames are aliases for Yahoo's servers."
+        }
+    ],
+    "sources": [
+        "https://www.ispreview.co.uk/index.php/2026/09/sky-broadband-uk-confusion-as-yahoo-email-storage-cut-from-1tb-to-15gb.html",
+        "https://www.sky.com/help/sky-yahoo-mail/email-apps/articles/problems-accessing-sky-mail-from-your-email-app"
+    ]
+}

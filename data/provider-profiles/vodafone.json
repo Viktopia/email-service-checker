@@ -1,0 +1,68 @@
+{
+    "slug": "vodafone",
+    "summary": [
+        "Vodafone E-Mail is the consumer mailbox service of Vodafone GmbH, Vodafone's German operator based in Duesseldorf. One platform serves `@vodafonemail.de` and `@vodafone.de` plus addresses inherited from Arcor (`@arcor.de`), Kabel Deutschland (`@kabelmail.de`) and Unitymedia (`@unity-mail.de`). Vodafone made TLS mandatory for mail clients in October 2024, and a platform modernisation in May 2026 left IMAP via `imap.vodafonemail.de` failing for some users while webmail and the app kept working. Other Vodafone countries do not use this system: `vodafone.com` is on Microsoft 365 and `vodafone.it` routes to Aruba.",
+        "The brand domain is not the mail host. `vodafone.de` publishes `mx1` to `mx3.vodafonemail.de`, while `vodafonemail.de`, `arcor.de`, `kabelmail.de` and `unity-mail.de` publish `mx50`, `mx60`, `mx70` and `mx80.vodafonemail.de`, all at priority 10. The `vodafone.de` SPF record includes `vodafonemail.de` and ends in `-all`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Vodafone GmbH"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Duesseldorf, Germany"
+        },
+        {
+            "label": "Domains",
+            "value": "vodafonemail.de, vodafone.de, arcor.de, kabelmail.de, unity-mail.de"
+        }
+    ],
+    "mx": {
+        "context": "What vodafonemail.de publishes (checked 2026-12-10); arcor.de, kabelmail.de and unity-mail.de publish the same four hosts, while vodafone.de uses mx1-mx3.vodafonemail.de.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx50.vodafonemail.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx60.vodafonemail.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx70.vodafonemail.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx80.vodafonemail.de"
+            }
+        ]
+    },
+    "spf": "Consumer service; vodafone.de publishes `v=spf1 include:vodafonemail.de ... include:spf1.vodafone.de -all`, and vodafonemail.de's own record ends in `~all` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": "https://www.vodafone.de/hilfe/email/einrichten.html",
+    "notes": [
+        "Vodafone runs consumer mailboxes in several countries, but the platform most visible in MX data is Vodafone Germany's `vodafonemail.de`, which also receives mail for the legacy Arcor and Kabel Deutschland domains. `vodafone.com` itself is a corporate domain on Microsoft 365.",
+        "Client servers: `imap.vodafonemail.de` (993 SSL or 143 TLS), `pop3.vodafonemail.de` (995/110) and `smtp.vodafonemail.de` (465 SSL or 25/587 TLS); the password is the separate email password, not the MeinVodafone login."
+    ],
+    "faq": [
+        {
+            "q": "What are the Vodafone E-Mail MX records?",
+            "a": "`vodafonemail.de` and `arcor.de` publish `mx50`, `mx60`, `mx70` and `mx80.vodafonemail.de` at priority 10, and `vodafone.de` publishes `mx1` to `mx3.vodafonemail.de`. All are Vodafone Germany's own servers."
+        },
+        {
+            "q": "Do arcor.de addresses still work?",
+            "a": "Yes. `arcor.de` still has MX records on Vodafone's `vodafonemail.de` servers, and Vodafone's help says its settings apply to Arcor, Kabel Deutschland and Unitymedia accounts too."
+        },
+        {
+            "q": "What IMAP server does Vodafone E-Mail use?",
+            "a": "Vodafone lists `imap.vodafonemail.de` on port 993 with SSL (or 143 with TLS) and `smtp.vodafonemail.de` on 465 with SSL (or 25/587 with TLS). TLS has been mandatory since October 2024."
+        }
+    ],
+    "sources": [
+        "https://www.vodafone.de/hilfe/email/einrichten.html",
+        "https://www.teltarif.de/arch/2026/kw20/s103469.html",
+        "https://en.wikipedia.org/wiki/Vodafone_Germany"
+    ]
+}
