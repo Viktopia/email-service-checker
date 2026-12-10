@@ -1,0 +1,68 @@
+{
+    "slug": "atmail-cloud",
+    "summary": [
+        "Atmail is an Australian email software company. It was founded in 1998 in Kurrajong, New South Wales, moved to Peregian Beach, Queensland in 2007, and has been headquartered in Brisbane since 2021. Atmail Cloud is its hosted, white-label email platform for ISPs and telcos, which run consumer mailboxes on it under their own brands. Its sister brand, The Messaging Company, was formed in 2023 to sell email directly to consumers.",
+        "Domains on Atmail Cloud point their MX records at regional hosts under `atmailcloud.com`, not `atmail.com`. Australian ISP domains such as `iinet.net.au`, `tpg.com.au`, `internode.on.net` and `westnet.com.au` publish `mx-10.au-east.atmailcloud.com` at priority 10 and `mx-20.au-east.atmailcloud.com` at 20. Each region has its own SPF include, for example `spf.au-east.atmailcloud.com` or `spf.us-east.atmailcloud.com`. Atmail's own corporate domain, `atmail.com`, receives mail through Microsoft 365."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Atmail (Atmail group)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Brisbane, Australia"
+        },
+        {
+            "label": "Founded",
+            "value": "1998, Kurrajong, New South Wales"
+        },
+        {
+            "label": "Customers",
+            "value": "ISPs and telecommunications providers (white-label)"
+        }
+    ],
+    "mx": {
+        "context": "Pattern seen on Atmail Cloud tenant domains, with <region> as the deployment region; for example, iinet.net.au, tpg.com.au, westnet.com.au and ozemail.com.au all use au-east (checked 2026-12-10). The mx-10/mx-20 hosts also resolve for us-east and eu-west. Atmail's customer setup guides are behind its support login, so this pattern comes from live DNS, not a published guide.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-10.<region>.atmailcloud.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx-20.<region>.atmailcloud.com"
+            }
+        ]
+    },
+    "spf": "include:spf.<region>.atmailcloud.com (for example `include:spf.au-east.atmailcloud.com`, as used by tpg.com.au; `spf.us-east` and `spf.eu-west` also publish v=spf1 records)",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "`atmail.com` and `atmailcloud.com` both receive their own corporate mail through Microsoft 365 (`*.mail.protection.outlook.com`). That reflects Atmail's internal mail setup, not how Atmail Cloud customers are configured.",
+        "Atmail's help centre (support.atmail.com) requires a login, so its DNS setup guides are not public."
+    ],
+    "faq": [
+        {
+            "q": "What MX records does Atmail Cloud use?",
+            "a": "Tenant domains point to regional hosts under atmailcloud.com: mx-10.<region>.atmailcloud.com at priority 10 and mx-20.<region>.atmailcloud.com at priority 20. Australian ISP domains such as iinet.net.au and tpg.com.au use the au-east region."
+        },
+        {
+            "q": "Why do iiNet and TPG email domains show Atmail in their MX records?",
+            "a": "Atmail runs white-label consumer email for ISPs and telcos. Domains such as iinet.net.au, tpg.com.au, internode.on.net and westnet.com.au publish mx-10/mx-20.au-east.atmailcloud.com, so their mailboxes are hosted on Atmail Cloud."
+        },
+        {
+            "q": "Why is atmail.com itself on Microsoft 365?",
+            "a": "atmail.com is Atmail's own corporate mail domain, and it uses Microsoft 365. Customer mailboxes on Atmail Cloud are served from atmailcloud.com hosts instead."
+        }
+    ],
+    "sources": [
+        "https://support.themessaging.co/api/v2/help_center/en-au/articles/7897254082063.json",
+        "https://support.themessaging.co/api/v2/help_center/en-au/articles/7897237327375.json",
+        "https://www.atmail.com/company/",
+        "https://www.atmail.com/",
+        "https://www.bandt.com.au/email-provider-atmail-rebrands/",
+        "https://support.dnsimple.com/articles/atmail-service/",
+        "https://www.suped.com/learn/dmarc/how-to-set-up-dmarc-dkim-spf-for-atmail"
+    ]
+}

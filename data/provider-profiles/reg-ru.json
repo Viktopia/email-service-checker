@@ -1,0 +1,64 @@
+{
+    "slug": "reg-ru",
+    "summary": [
+        "Reg.ru (Рег.ру) is a Russian domain registrar and hosting provider that Alexey Korolyuk, Filipp Gross-Dneprov and Valery Studennikov founded on 22 May 2006. It was accredited for .ru and .su in 2007, became the first accredited registrar for the Cyrillic .рф zone in 2009 and received ICANN accreditation in 2012. Since 2021 it has been wholly owned by RU-WEB.Investments and is part of the Runity (Рунити) group.",
+        "Mail on Reg.ru hosting uses `mx1.hosting.reg.ru` as the primary MX at priority 10 and `mx2.hosting.reg.ru` as the secondary at priority 15. The SPF include is `_spf.hosting.reg.ru`, which lists Reg.ru's outbound IPv4 addresses and ends in `~all`. DKIM is switched on per mail domain in the control panel and only works for domains on `ns1.hosting.reg.ru` and `ns2.hosting.reg.ru`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Reg.ru (Рег.ру)"
+        },
+        {
+            "label": "Country",
+            "value": "Russia"
+        },
+        {
+            "label": "Founded",
+            "value": "22 May 2006"
+        },
+        {
+            "label": "Parent company",
+            "value": "RU-WEB.Investments, Runity group (since 2021)"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes for Reg.ru hosting mail, per Reg.ru's DNS records help article. Both hosts resolve (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.hosting.reg.ru"
+            },
+            {
+                "priority": 15,
+                "host": "mx2.hosting.reg.ru"
+            }
+        ]
+    },
+    "spf": "include:_spf.hosting.reg.ru",
+    "dkim": "Enabled per domain in the control panel (Почта → Почтовые домены → Изменить → «Включить DKIM для домена»). It only works for domains on `ns1.hosting.reg.ru` and `ns2.hosting.reg.ru`, where Reg.ru publishes the key itself. The selector name is not documented.",
+    "setupDocs": "https://help.reg.ru/support/hosting/nastroyka-pochty-regru/problemyy/ne-rabotayet-vkhodyashchaya-pochtaa",
+    "notes": [
+        "reg.ru's own domain does not use the hosting mail servers. It receives mail at `mx.runity.ru`, run by its parent group, Runity."
+    ],
+    "faq": [
+        {
+            "q": "What are Reg.ru's MX records?",
+            "a": "For Reg.ru hosting mail, publish `mx1.hosting.reg.ru` at priority 10 and `mx2.hosting.reg.ru` at priority 15. Reg.ru advises removing any other MX records and allowing one to two hours for DNS to update."
+        },
+        {
+            "q": "What SPF record does Reg.ru hosting mail need?",
+            "a": "Add `include:_spf.hosting.reg.ru` to the domain's SPF record, for example `v=spf1 include:_spf.hosting.reg.ru ~all`. That record lists Reg.ru's outbound mail server IPs."
+        },
+        {
+            "q": "Why does reg.ru itself show mx.runity.ru?",
+            "a": "Runity (Рунити) is the group that owns Reg.ru, and the company's own mail goes through the group's server at `mx.runity.ru`. Customers of Reg.ru hosting mail use `mx1.hosting.reg.ru` and `mx2.hosting.reg.ru` instead."
+        }
+    ],
+    "sources": [
+        "https://help.reg.ru/support/hosting/nastroyka-pochty-regru/problemyy/ne-rabotayet-vkhodyashchaya-pochtaa",
+        "https://help.reg.ru/hc/ru/articles/4408047057937-Что-такое-ресурсные-записи-DNS",
+        "https://help.reg.ru/support/pochta-i-servisy/pochta-regru/kak-nastroit-dkim-i-dmarc-dlya-pochty",
+        "https://ru.wikipedia.org/wiki/Reg.ru"
+    ]
+}

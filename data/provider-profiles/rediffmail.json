@@ -1,0 +1,59 @@
+{
+    "slug": "rediffmail",
+    "summary": [
+        "Rediffmail is the free webmail service of Rediff.com India Ltd, the Mumbai internet company Ajit Balakrishnan founded in 1996. Rediff delisted from NASDAQ in 2016, and in August 2024 the payments firm Infibeam Avenues took a 54% controlling stake. Alongside free `@rediffmail.com` addresses, the company sells Rediffmail Pro, paid hosted mail on a customer's own domain, which is the version most domain owners see in DNS.",
+        "Both services sit behind Akamai DNS names under `rediff.akadns.net`. `rediffmail.com` publishes `mx.rediffmail.rediff.akadns.net` at priority 5. Rediffmail Pro customers are told to publish a single MX, `mail.rediffmailpro.com` at priority 10, which is itself a CNAME to `mx.pro.rediff.akadns.net`. Pro setups also add the SPF record `v=spf1 redirect=_spf.rediffmailpro.com` and may CNAME a webmail host to `platform.rediffmailpro.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Rediff.com India Ltd"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Mumbai, India"
+        },
+        {
+            "label": "Founded",
+            "value": "1996"
+        },
+        {
+            "label": "Parent company",
+            "value": "Infibeam Avenues (54% stake, 2024)"
+        }
+    ],
+    "mx": {
+        "context": "What Rediffmail Pro customer domains publish, per Rediff's setup guide (confirmed resolving 2026-12-10); rediffmail.com itself publishes `mx.rediffmail.rediff.akadns.net` at priority 5.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.rediffmailpro.com"
+            }
+        ]
+    },
+    "spf": "redirect=_spf.rediffmailpro.com (Rediffmail Pro customers publish `v=spf1 redirect=_spf.rediffmailpro.com`)",
+    "dkim": null,
+    "setupDocs": "https://support.rediffmailpro.com/?p=3633",
+    "notes": [
+        "`mail.rediffmailpro.com` is a CNAME to `mx.pro.rediff.akadns.net`; some customer domains publish it alongside Google MX records during migrations.",
+        "rediffmail.com publishes DMARC `p=quarantine; sp=reject`."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does Rediffmail Pro use?",
+            "a": "Rediff's setup guide says to publish one MX record, `mail.rediffmailpro.com`, at priority 10. That hostname is a CNAME to `mx.pro.rediff.akadns.net`."
+        },
+        {
+            "q": "What is the Rediffmail Pro SPF record?",
+            "a": "Customers publish `v=spf1 redirect=_spf.rediffmailpro.com`, which hands the whole SPF policy to Rediff. `_spf.rediffmailpro.com` lists Rediff's sending IP ranges ending in `~all`."
+        },
+        {
+            "q": "Who owns Rediffmail?",
+            "a": "Rediffmail is run by Rediff.com India Ltd of Mumbai. Infibeam Avenues acquired a 54% controlling stake in August 2024."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Rediff.com",
+        "https://support.rediffmailpro.com/?p=3633"
+    ]
+}

@@ -1,0 +1,60 @@
+{
+    "slug": "rackspace-email",
+    "summary": [
+        "Rackspace Email is the hosted IMAP/POP mailbox product in the Cloud Office unit of Rackspace Technology, the managed-cloud company headquartered in San Antonio, Texas. It grew out of Webmail.us, a Blacksburg, Virginia email host that Rackspace bought in 2007 and renamed Mailtrust in 2009. In December 2022, Rackspace's separate Hosted Exchange platform suffered a security incident and was taken offline. Rackspace told affected customers to move to Microsoft 365, but Rackspace Email itself kept running.",
+        "Rackspace Email has a fixed, easy-to-spot DNS footprint. Every customer domain points MX at `mx1.emailsrvr.com` (priority 10) and `mx2.emailsrvr.com` (priority 20), and adds `include:emailsrvr.com` to SPF. `emailsrvr.com` is Rackspace's mail domain. It is not the corporate `rackspace.com`, which receives its own mail through Microsoft 365. Client autodiscovery uses a CNAME from `autodiscover` to `autodiscover.emailsrvr.com`, and DKIM is a TXT record generated in the Cloud Office Control Panel."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Rackspace Technology (Cloud Office)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "San Antonio, Texas, USA"
+        },
+        {
+            "label": "Origin",
+            "value": "Webmail.us, acquired 2007; renamed Mailtrust 2009"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per Rackspace's 'Set up DNS records for Cloud Office email' guide. emailsrvr.com publishes the same pair, and both hosts resolve (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.emailsrvr.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.emailsrvr.com"
+            }
+        ]
+    },
+    "spf": "include:emailsrvr.com",
+    "dkim": "A TXT record whose host and value are generated under Enable DKIM in the Cloud Office Control Panel; no fixed selector is documented. Domains whose DNS is hosted in Cloud Office get the record added automatically. With third-party DNS, you add the TXT record and then click Verify TXT Record.",
+    "setupDocs": "https://docs.rackspace.com/docs/set-up-dns-records-for-cloud-office-email",
+    "notes": [
+        "rackspace.com's own MX is Microsoft 365 (`rackspace-com.mail.protection.outlook.com`). Only `emailsrvr.com` hosts indicate Rackspace Email.",
+        "Hosted Exchange, a separate Rackspace product, was taken offline in the December 2022 incident, and Rackspace steered those customers to Microsoft 365. Do not confuse it with Rackspace Email."
+    ],
+    "faq": [
+        {
+            "q": "What are the Rackspace Email MX records?",
+            "a": "Set two MX records at the domain root: mx1.emailsrvr.com at priority 10 and mx2.emailsrvr.com at priority 20, with a TTL of 3600 or the lowest your DNS host allows. Both resolve to Rackspace mail servers."
+        },
+        {
+            "q": "What is the Rackspace Email SPF record?",
+            "a": "Rackspace's guide gives \"v=spf1 include:emailsrvr.com ~all\". emailsrvr.com publishes Rackspace's outbound mail ranges. If other services also send for your domain, merge their includes into the same record."
+        },
+        {
+            "q": "What is emailsrvr.com?",
+            "a": "emailsrvr.com is the domain Rackspace uses for its hosted email infrastructure: mx1/mx2 for inbound mail, autodiscover.emailsrvr.com for client setup, and the SPF include. Seeing it in a domain's MX records means the mailboxes are on Rackspace Email."
+        }
+    ],
+    "sources": [
+        "https://docs.rackspace.com/docs/set-up-dns-records-for-cloud-office-email",
+        "https://docs.rackspace.com/docs/enable-dkim-in-the-cloud-office-control-panel",
+        "https://en.wikipedia.org/wiki/Rackspace_Technology"
+    ]
+}

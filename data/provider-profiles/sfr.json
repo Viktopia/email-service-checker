@@ -1,0 +1,60 @@
+{
+    "slug": "sfr",
+    "summary": [
+        "SFR Mail is the email service that comes with SFR mobile and broadband plans in France. SFR (Société française du radiotéléphone), founded in 1987 and part of Altice France, creates a mailbox automatically when a line is opened. It also serves addresses inherited from operators it absorbed, including `neuf.fr`, `cegetel.net` and `club-internet.fr`. Unused mailboxes stop receiving mail after six months and are deleted after twelve. In 2026 Altice France accepted a joint offer from Bouygues Telecom, Iliad (Free) and Orange to split SFR between them.",
+        "All of these domains send inbound mail to one host, `smtp-in.sfr.fr`; `sfr.fr`, `neuf.fr`, `cegetel.net` and `9online.fr` publish it at priority 10, `club-internet.fr` at priority 5. The `sfr.fr` SPF lists SFR IPv4 ranges and `include:spf1.sfr.fr` and ends in `-all`, and DMARC is `p=reject` with strict DKIM alignment."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "SFR (Altice France)"
+        },
+        {
+            "label": "Founded",
+            "value": "1987"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Paris, France"
+        },
+        {
+            "label": "Legacy domains served",
+            "value": "neuf.fr, cegetel.net, club-internet.fr, 9online.fr"
+        }
+    ],
+    "mx": {
+        "context": "What sfr.fr itself publishes (checked 2026-12-10); neuf.fr, cegetel.net, club-internet.fr and 9online.fr point to the same host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "smtp-in.sfr.fr"
+            }
+        ]
+    },
+    "spf": "sfr.fr publishes a policy of SFR `ip4:` ranges plus `include:spf1.sfr.fr`, ending in `-all`; customers do not send from their own domains through SFR Mail.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Client settings, from echosdunet.net (SFR's own help site could not be fetched): IMAP `imap.sfr.fr` port 993 SSL/TLS, SMTP `smtp.sfr.fr` port 465 SSL/TLS, with the full SFR address as username.",
+        "sfr.fr's DMARC is `p=reject; sp=reject; adkim=s`, so spoofed @sfr.fr mail is rejected by receivers that check DMARC.",
+        "Per Wikipedia, Bouygues Telecom, Iliad and Orange signed a memorandum with Altice France in June 2026 to divide SFR's business. The fate of SFR Mail under that deal had not been announced as of 2026-12-10."
+    ],
+    "faq": [
+        {
+            "q": "What is the SFR MX record?",
+            "a": "sfr.fr publishes a single MX, `smtp-in.sfr.fr`, at priority 10. The legacy domains `neuf.fr`, `cegetel.net`, `club-internet.fr` and `9online.fr` route to the same host."
+        },
+        {
+            "q": "Do neuf.fr and cegetel.net addresses still work?",
+            "a": "Yes. SFR still hosts mailboxes on domains from the operators it absorbed. In DNS, `neuf.fr` and `cegetel.net` publish `smtp-in.sfr.fr` as their MX, and these addresses sign in through SFR's webmail."
+        },
+        {
+            "q": "What are the SFR Mail IMAP and SMTP servers?",
+            "a": "The settings widely documented for SFR Mail are `imap.sfr.fr` on port 993 and `smtp.sfr.fr` on port 465, both over SSL/TLS, with your full address as the username. Both hostnames resolve to SFR's own IP range."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/SFR_(company)",
+        "https://www.echosdunet.net/sfr/aide/adresse-mail"
+    ]
+}

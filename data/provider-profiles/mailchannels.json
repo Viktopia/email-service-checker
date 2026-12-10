@@ -1,0 +1,64 @@
+{
+    "slug": "mailchannels",
+    "summary": [
+        "MailChannels is an email security company co-founded by its CEO, Ken Simpson, with offices in Vancouver, Seattle and Kochi. Most of its customers are web hosts. Its Outbound Filtering relay scans the mail that hosting customers send, and it says 7.5% of all websites are hosted by a MailChannels customer. It also sells an Email API and Inbound Filtering. From 2022 it offered free sending to Cloudflare Workers users, then ended that in 2024.",
+        "Most domains show MailChannels in SPF, not MX. Hosts that relay through it ask customers to add `include:relay.mailchannels.net`. A domain can also be locked to specific MailChannels senders with a `_mailchannels` TXT record such as `v=mc1 auth=myhostingcompany`. Only Inbound Filtering changes MX, to `mx1.mailchannels.net` at priority 10 and `mx2.mailchannels.net` at priority 20. Before that switch, a 'downstream' record naming the real mail server has to be saved in the MailChannels console."
+    ],
+    "facts": [
+        {
+            "label": "Co-founder and CEO",
+            "value": "Ken Simpson"
+        },
+        {
+            "label": "Offices",
+            "value": "Vancouver (Canada), Seattle (USA), Kochi (India)"
+        },
+        {
+            "label": "Products",
+            "value": "Outbound Filtering, Inbound Filtering, Email API"
+        }
+    ],
+    "mx": {
+        "context": "What a domain publishes when it uses MailChannels Inbound Filtering, per MailChannels' downstream-records documentation. Both hosts resolve (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.mailchannels.net"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.mailchannels.net"
+            }
+        ]
+    },
+    "spf": "include:relay.mailchannels.net",
+    "dkim": "For the Email API, the sender creates a key pair with a selector of their choosing (MailChannels' examples use `mc1`, `mc2`) and publishes it as a TXT record at `<selector>._domainkey.<domain>`. Publishing the record alone does not turn on signing.",
+    "setupDocs": "https://docs.mailchannels.com/inbound/downstream-records",
+    "notes": [
+        "Free sending from Cloudflare Workers was shut down in 2024. MailChannels announced a 30 June 2024 cut-off.",
+        "Inbound Filtering is sold through hosting-provider partners, so an `mx1/mx2.mailchannels.net` MX usually means the web host turned it on for the domain."
+    ],
+    "faq": [
+        {
+            "q": "Why does my domain show MailChannels instead of my host?",
+            "a": "If the MX records are `mx1.mailchannels.net` and `mx2.mailchannels.net`, your host has put MailChannels Inbound Filtering in front of the mail server. MailChannels scans incoming mail and passes it on to the server named in the domain's downstream record. If MailChannels appears only in SPF (`relay.mailchannels.net`), your host uses it just to relay outgoing mail."
+        },
+        {
+            "q": "What SPF include does MailChannels need?",
+            "a": "Add `include:relay.mailchannels.net` before the `all` mechanism of your existing SPF record, for example `v=spf1 a mx include:relay.mailchannels.net ~all`."
+        },
+        {
+            "q": "What is the _mailchannels TXT record?",
+            "a": "It is MailChannels' Domain Lockdown record. Published at `_mailchannels.<domain>`, it starts with `v=mc1` and lists the accounts (`auth=`) or senders (`senderid=`) allowed to send as the domain through MailChannels. Other MailChannels customers are then blocked from spoofing it."
+        }
+    ],
+    "sources": [
+        "https://docs.mailchannels.com/inbound/downstream-records",
+        "https://docs.mailchannels.com/llms.txt",
+        "https://docs.mailchannels.com/outbound/spf-records.md",
+        "https://docs.mailchannels.com/outbound/domain-lockdown.md",
+        "https://docs.mailchannels.com/email-api/configuring-dkim.md",
+        "https://www.mailchannels.com/about/",
+        "https://blog.mailchannels.com/important-update-mailchannels-email-sending-api-for-cloudflare-workers-to-be-terminated/"
+    ]
+}

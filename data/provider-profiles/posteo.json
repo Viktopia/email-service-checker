@@ -1,0 +1,76 @@
+{
+    "slug": "posteo",
+    "summary": [
+        "Posteo is a paid, ad-free email service run from Berlin by Posteo e.K. since 2009. It is funded by customer subscriptions, takes anonymous sign-ups and payments, and stores no customer names or addresses. In May 2014 it became the first German telecommunications service to publish a transparency report on requests from authorities. It runs on green power from Green Planet Energy and has more than half a million paying accounts.",
+        "Posteo does not host customer-owned domains. Its FAQ says that taking on your own domain would force it to record who owns that domain. So an MX lookup that returns `mx01.posteo.de` through `mx04.posteo.de` almost always means a Posteo-owned domain such as `posteo.de`, `posteo.net` or `posteo.com`. Posteo publishes DANE/TLSA records for its MX hosts, and `posteo.de` has a strict SPF policy covering `185.67.36.0/23` and `2a05:bc0:1000::/47`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Posteo e.K."
+        },
+        {
+            "label": "Headquarters",
+            "value": "Berlin, Germany"
+        },
+        {
+            "label": "Launched",
+            "value": "2009"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Not supported (Posteo-owned domains only)"
+        }
+    ],
+    "mx": {
+        "context": "What posteo.de itself publishes (checked 2026-12-10). The other Posteo domains, such as posteo.net, posteo.com and posteo.eu, point to the same mx01–mx04.posteo.de hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx01.posteo.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx02.posteo.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx03.posteo.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx04.posteo.de"
+            }
+        ]
+    },
+    "spf": "Not applicable to customer domains. posteo.de publishes `v=spf1 ip4:185.67.36.0/23 ip6:2a05:bc0:1000::/47 ~all`, and posteo.net uses `redirect=posteo.de`.",
+    "dkim": null,
+    "setupDocs": "https://posteo.de/en/help/how-do-i-set-up-posteo-in-an-email-client-pop3-imap-and-smtp",
+    "notes": [
+        "IMAP, POP3 and SMTP all use the single hostname `posteo.de`. Ports: IMAP 993/143, POP3 995/110, SMTP 465/587. Posteo accepts only encrypted connections.",
+        "Accounts can be registered on posteo.de, .com, .net, .us, .ca, .uk, .ie, .es, .at, .ch, .nl, .be and .lu. Aliases can use many more country domains, all of them served by the same MX hosts.",
+        "Some Posteo domains, such as posteo.at and posteo.ch, also list `mxv6.posteo.de` as a lower-priority MX."
+    ],
+    "faq": [
+        {
+            "q": "Can I use my own domain with Posteo?",
+            "a": "No. Posteo's FAQ says custom domains don't fit its privacy model: a domain has to be registered to a named person, and accepting one would mean storing that link in your account. Only Posteo-owned domains are available, such as posteo.de, posteo.net and posteo.com."
+        },
+        {
+            "q": "What are the Posteo MX records?",
+            "a": "posteo.de publishes four MX records at priority 10: mx01.posteo.de, mx02.posteo.de, mx03.posteo.de and mx04.posteo.de. Its other domains point to the same host set, and some also list mxv6.posteo.de."
+        },
+        {
+            "q": "What are Posteo's IMAP and SMTP server settings?",
+            "a": "The server name is posteo.de for incoming and outgoing mail. IMAP runs on 993 (SSL/TLS) or 143 (STARTTLS), and SMTP on 465 (SSL/TLS) or 587 (STARTTLS). Log in with your full Posteo address and an app password; unencrypted connections are refused."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Posteo",
+        "https://posteo.de/en/help/how-do-i-set-up-posteo-in-an-email-client-pop3-imap-and-smtp",
+        "https://posteo.de/en/site/faq",
+        "https://posteo.de/en/site/about_posteo",
+        "https://posteo.de/en/site/features",
+        "https://posteo.de/en/help/which-domains-are-available-for-posteo-alias-addresses"
+    ]
+}

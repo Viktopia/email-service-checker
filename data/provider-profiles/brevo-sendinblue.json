@@ -1,0 +1,60 @@
+{
+    "slug": "brevo-sendinblue",
+    "summary": [
+        "Brevo, called Sendinblue until 2023, is a marketing and transactional email platform founded in Paris in 2012 by Armand Thiberge. It also offers SMS, WhatsApp and CRM tools. Developers send transactional mail through its API or SMTP relay. Its inbound parsing feature takes replies sent to a dedicated subdomain and posts them to a webhook as JSON.",
+        "Inbound parsing goes on a subdomain such as `reply.example.com`, with MX `inbound1.sendinblue.com` (priority 10) and `inbound2.sendinblue.com` (priority 20). Those hostnames still use the old brand's domain. To authenticate a sending domain, Brevo uses a `brevo-code:` TXT record and DKIM. Newer setups publish DKIM as two CNAMEs, `brevo1._domainkey` and `brevo2._domainkey`, pointing to `b1` and `b2` names under `dkim.brevo.com`. `brevo.com` itself uses `b1.brevo-com.dkim.brevo.com`. Older accounts publish a TXT key at `mail._domainkey`."
+    ],
+    "facts": [
+        {
+            "label": "Formerly known as",
+            "value": "Sendinblue (renamed 2023)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Paris, France"
+        },
+        {
+            "label": "Founded",
+            "value": "2012, by Armand Thiberge"
+        }
+    ],
+    "mx": {
+        "context": "These are inbound parsing records, not a mailbox. A (sub)domain publishes them so Brevo receives replies and posts them as JSON to a webhook, per Brevo's inbound parse webhooks guide. brevo.com's own mail is on Google Workspace.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "inbound1.sendinblue.com"
+            },
+            {
+                "priority": 20,
+                "host": "inbound2.sendinblue.com"
+            }
+        ]
+    },
+    "spf": "include:spf.brevo.com (the legacy `include:spf.sendinblue.com` publishes the same IP ranges). Guides describing Brevo's domain authentication say the SPF include is optional; authentication relies on the brevo-code TXT, DKIM and DMARC.",
+    "dkim": "Newer setups use two CNAMEs, `brevo1._domainkey` → `b1.<domain-with-dashes>.dkim.brevo.com` and `brevo2._domainkey` → `b2.<domain-with-dashes>.dkim.brevo.com` (brevo.com uses `b1.brevo-com.dkim.brevo.com`). Older Sendinblue-era setups publish a single TXT key at `mail._domainkey`.",
+    "setupDocs": "https://developers.brevo.com/docs/inbound-parse-webhooks",
+    "notes": [
+        "Both `sendinblue.com` and `brevo.com` names are live: `inbound1.brevo.com` resolves to the same IP as `inbound1.sendinblue.com`, and `spf.brevo.com` and `spf.sendinblue.com` list the same ranges.",
+        "Brevo verifies domain ownership with a TXT record of the form `brevo-code:<hex>` at the domain root."
+    ],
+    "faq": [
+        {
+            "q": "What are Brevo's inbound parsing MX records?",
+            "a": "On the receiving subdomain, publish MX `inbound1.sendinblue.com` at priority 10 and `inbound2.sendinblue.com` at priority 20. Brevo recommends a dedicated subdomain such as `reply.yourdomain.com` so the main domain's mailbox is unaffected."
+        },
+        {
+            "q": "Is Brevo the same as Sendinblue?",
+            "a": "Yes. Sendinblue renamed itself Brevo in 2023, and `sendinblue.com` now redirects to `brevo.com`. Many DNS names still use the old domain, including the inbound MX hosts and `spf.sendinblue.com`."
+        },
+        {
+            "q": "What are the brevo1._domainkey and brevo2._domainkey records?",
+            "a": "They are Brevo's current DKIM setup: two CNAMEs pointing to Brevo-hosted keys under `dkim.brevo.com`. Domains authenticated in the Sendinblue era may instead have a TXT key at `mail._domainkey`."
+        }
+    ],
+    "sources": [
+        "https://developers.brevo.com/docs/inbound-parse-webhooks",
+        "https://en.wikipedia.org/wiki/Brevo",
+        "https://easydmarc.com/blog/brevo-ex-sendinblue-spf-dkim-setup/"
+    ]
+}

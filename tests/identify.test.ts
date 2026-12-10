@@ -185,3 +185,40 @@ describe('the provider catalogue', () => {
         }
     });
 });
+
+// Live MX hosts (checked 2026-12-10) that the original matchers missed or
+// attributed to the wrong row, mostly because the service moved its inbound
+// mail to another platform under a new hostname.
+describe('current MX hosts of migrated services', () => {
+    test.each([
+        ['mx-10.au-east.atmailcloud.com', 'Atmail Cloud'],
+        ['arrow.mxrouting.net', 'MXroute'],
+        ['mx-aol.mail.gm0.yahoodns.net', 'AOL Mail'],
+        ['mx-rogers.mail.am0.yahoodns.net', 'Rogers'],
+        ['mx.altice.prod.cloud.openwave.ai', 'Optimum (Altice)'],
+        ['mx01.earthlink-vadesecure.net', 'EarthLink'],
+        ['shw-central.mx.a.cloudfilter.net', 'Shaw'],
+        ['mx001.tt.xion.oxcs.net', 'TalkTalk'],
+        ['mx.tim.it', 'TIN / Alice'],
+        ['mx.vodafonemail.de', 'Vodafone'],
+        ['mx.rediffmail.rediff.akadns.net', 'Rediffmail'],
+        ['yeahmx01.mxmail.netease.com', 'Yeah.net'],
+        ['smtp-in.iol.it', 'Libero'],
+        ['mail.mailinator.net', 'Mailinator'],
+        ['mail001.webhosting.manitu.net', 'Manitu'],
+        ['w009bc17.kasserver.com', 'All-Inkl'],
+        ['mx1.beget.ru', 'Beget'],
+        ['primary.us.etp.fireeyegov.com', 'FireEye / Trellix'],
+        ['east.smtp.mx.exch080.serverdata.net', 'Intermedia'],
+        ['rx1.us1.inbound.bird.com', 'SparkPost'],
+    ])('%s → %s', (host, name) => {
+        expect(identifyProviders([mx(host)]).map((f) => f.provider.name)).toEqual([name]);
+    });
+
+    // The specific Yahoo-hosted rows must not swallow Yahoo itself.
+    test('plain Yahoo MX still identifies as Yahoo Mail', () => {
+        expect(identifyProviders([mx('mta5.am0.yahoodns.net')]).map((f) => f.provider.name)).toEqual([
+            'Yahoo Mail',
+        ]);
+    });
+});

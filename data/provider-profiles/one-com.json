@@ -1,0 +1,71 @@
+{
+    "slug": "one-com",
+    "summary": [
+        "One.com is a web host that Jacob Jensen and Thomas Frederiksen started in Denmark in 2002 under the name b-one.net. It took its first orders on 9 July 2002, bought the one.com domain and rebranded in 2006, and moved its headquarters to Malmö, Sweden, in 2019. Since 2020 it has been part of group.one. It sells domains, website builders, hosting and email bundles to small businesses and individuals, and says it has more than 1.5 million customers.",
+        "Current one.com mail domains publish four MX records of equal priority, `mx1` to `mx4`, under a numbered mail pod, for example `mx1.pub.mailpod12-cph3.one.com`. The pod number varies from domain to domain. DKIM uses four CNAMEs, `rsa1`, `rsa2`, `ed1` and `ed2`, that point into the `service.one` domain, so each domain has both RSA and Ed25519 keys. The SPF include is `_custspf.one.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "One.com (group.one)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Malmö, Sweden (founded in Denmark)"
+        },
+        {
+            "label": "Founded",
+            "value": "2002, as b-one.net"
+        },
+        {
+            "label": "Parent company",
+            "value": "group.one (since 2020)"
+        }
+    ],
+    "mx": {
+        "context": "Pattern seen on one.com-hosted domains such as 20a.dk (pod 12) and digitalempire.technology (pod 14), checked 2026-12-10. `<NN>` is the domain's mail pod number.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.pub.mailpod<NN>-cph3.one.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx2.pub.mailpod<NN>-cph3.one.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx3.pub.mailpod<NN>-cph3.one.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx4.pub.mailpod<NN>-cph3.one.com"
+            }
+        ]
+    },
+    "spf": "include:_custspf.one.com",
+    "dkim": "On one.com-hosted domains, four CNAME selectors (`rsa1`, `rsa2`, `ed1`, `ed2`) point to `<selector>.dkim.<account-id>.service.one` (observed 2026-12-10). When one.com runs the domain's DNS this is set up automatically. With external DNS, one.com support provides the CNAME targets.",
+    "setupDocs": null,
+    "notes": [
+        "The DKIM targets live under the `service.one` domain, not `one.com`, but the MX hosts stay under `one.com`.",
+        "one.com's own domain publishes the same kind of pod MX hosts (`mx1`–`mx4.pub.mailpod12-cph3.one.com`) as its customers."
+    ],
+    "faq": [
+        {
+            "q": "What are one.com's MX records?",
+            "a": "A one.com mail domain points to four hosts of equal priority, `mx1` to `mx4.pub.mailpod<NN>-cph3.one.com`. `<NN>` is the mail pod your domain is on, so copy the exact names from the one.com control panel or from a working DNS lookup instead of reusing another domain's pod."
+        },
+        {
+            "q": "What SPF include does one.com use?",
+            "a": "Add `include:_custspf.one.com` to the domain's SPF record, for example `v=spf1 include:_custspf.one.com ~all`. That record lists one.com's outbound IPv4 and IPv6 ranges. If the domain already has an SPF record, merge the include into it instead of adding a second record."
+        },
+        {
+            "q": "Why does a one.com domain have rsa1, rsa2, ed1 and ed2 DKIM records?",
+            "a": "one.com publishes one RSA pair and one Ed25519 pair of DKIM selectors per domain. Each one is a CNAME into `service.one`, which lets one.com rotate the keys. On external DNS you need to copy the exact targets, which are specific to your account."
+        }
+    ],
+    "sources": [
+        "https://www.one.com/en-gb/milestones-one-com/",
+        "https://www.suped.com/learn/dmarc/how-to-set-up-dmarc-dkim-spf-for-onecom"
+    ]
+}

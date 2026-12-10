@@ -1,0 +1,68 @@
+{
+    "slug": "mxroute",
+    "summary": [
+        "MXroute is an independent email host run by MXroute LLC in Texas. Jarland Donnell and Ryan Arp started it in 2013. It sells annual plans that include unlimited domains and mailboxes, with SMTP, IMAP and POP3 and a cap of 400 messages per hour per account. It also sells reseller packages, so other hosts can resell its mail under their own branding.",
+        "MXroute customers live on named shared servers, so their MX records point at `mxrouting.net`, not `mxroute.com`. A domain on the `arrow` server, for example, publishes `arrow.mxrouting.net` at priority 10 and `arrow-relay.mxrouting.net` at 20. That is exactly what `mxroute.com` publishes for itself. SPF is `include:mxroute.com` (or the equivalent `include:mxlogin.com`). DKIM is a per-domain TXT key at the `x._domainkey` selector, copied from the control panel. Mail clients connect to the server-specific hostname shown in the panel. MXlogin is the name of MXroute's Crossbox webmail."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "MXroute LLC"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Texas, USA"
+        },
+        {
+            "label": "Launched",
+            "value": "2013"
+        },
+        {
+            "label": "Founders",
+            "value": "Jarland Donnell and Ryan Arp"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes: <server> is the account's assigned server name, which the control panel and welcome email show. This example uses the arrow server, which mxroute.com itself publishes (checked 2026-12-10); arrow.mxrouting.net and arrow-relay.mxrouting.net both resolve.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "<server>.mxrouting.net"
+            },
+            {
+                "priority": 20,
+                "host": "<server>-relay.mxrouting.net"
+            }
+        ]
+    },
+    "spf": "include:mxroute.com",
+    "dkim": "A per-domain TXT record at `x._domainkey`. The value comes from the DNS section of the control panel (management.mxroute.com > subscription > DNS). Older guides that show `default._domainkey` predate the current panel.",
+    "setupDocs": "https://docs.mxroute.com/docs/quick-setup.html",
+    "notes": [
+        "`include:mxroute.com` and `include:mxlogin.com` publish the same SPF policy and can be used interchangeably.",
+        "Server names vary by account (`arrow`, `taylor`, `heracles` and others). Every server's MX host ends in `.mxrouting.net`."
+    ],
+    "faq": [
+        {
+            "q": "What are the MXroute MX records?",
+            "a": "Use your account's server name in both: <server>.mxrouting.net at priority 10 and <server>-relay.mxrouting.net at priority 20, set on the domain root (@). The control panel shows the exact hostnames. mxroute.com itself uses arrow.mxrouting.net and arrow-relay.mxrouting.net."
+        },
+        {
+            "q": "What SPF record does MXroute use?",
+            "a": "Publish \"v=spf1 include:mxroute.com -all\" as a TXT record at @. include:mxlogin.com works the same way. If other services also send for the domain, add their includes to that one record rather than creating a second SPF record."
+        },
+        {
+            "q": "Why does my domain show mxrouting.net instead of mxroute.com?",
+            "a": "mxrouting.net is the domain MXroute uses for its mail server hostnames, so customer MX records point there. mxroute.com is the brand and SPF domain. Some tools that look only for mxroute.com in MX hosts will miss MXroute-hosted domains for this reason."
+        }
+    ],
+    "sources": [
+        "https://mxroute.com/",
+        "https://docs.mxroute.com/docs/quick-setup.html",
+        "https://docs.mxroute.com/docs/spf-records.html",
+        "https://docs.mxroute.com/docs/dns/dkim.html",
+        "https://docs.mxroute.com/docs/getting-started.html",
+        "https://gist.github.com/afermg/69df5d99ddc7e1201b471aa6eb564e51",
+        "https://io.bikegremlin.com/11200/mxroute-email/"
+    ]
+}

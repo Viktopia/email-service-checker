@@ -1,0 +1,65 @@
+{
+    "slug": "mailfence",
+    "summary": [
+        "Mailfence is an encrypted email and productivity suite from the ContactOffice Group in Brussels, Belgium. It launched on 12 November 2013 and was built by the founders of ContactOffice. It falls under Belgian law. In 2020 it cited Belgian law in a dispute with Russian authorities. It sells individual accounts and offers addresses on the customer's own domain.",
+        "Custom domains are available on paid plans only. A Mailfence-hosted domain publishes two MX records with the same preference, typically 10, both pointing at Mailfence's `smtp1`/`smtp2` mail hosts. These are the same hosts `mailfence.com` uses for itself. Mailfence treats SPF and DKIM as compulsory: SPF uses `include:_spf.mailfence.com`, and DKIM is a per-domain TXT key that you copy from the domain settings. Its knowledge base also suggests a report-only DMARC record and optional MTA-STS."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "ContactOffice Group"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Brussels, Belgium"
+        },
+        {
+            "label": "Launched",
+            "value": "12 November 2013"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Paid plans only"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per Mailfence's custom-domain guide: two MX entries at equal preference (e.g. 10). The exact hostnames are shown in the domain setup screen; the guide's example is smtp1.mailfence.com, and these match the MX that mailfence.com itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "smtp1.mailfence.com"
+            },
+            {
+                "priority": 10,
+                "host": "smtp2.mailfence.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.mailfence.com",
+    "dkim": "A per-domain TXT record. Copy the Name/Host and value from the Email domains settings, since the docs give no fixed selector. A 2048-bit key is recommended, with a 1024-bit fallback for DNS hosts that can't hold long TXT values.",
+    "setupDocs": "https://kb.mailfence.com/kb/custom-domain-based-addresses-in-mailfence-account/",
+    "notes": [
+        "Mailfence verifies domain ownership with a TXT record before you add SPF, DKIM and MX.",
+        "Some DNS managers need a trailing dot on the MX targets. Without it the record becomes something like `smtp1.mailfence.com.yourdomain.com` and mail delivery fails.",
+        "Mailfence's MTA-STS policy is served from `mta-sts.mailfence.com`."
+    ],
+    "faq": [
+        {
+            "q": "What MX records does Mailfence use for a custom domain?",
+            "a": "Mailfence asks for two MX records with the same preference value, such as 10, so it can load-balance and fail over between them. The hostnames appear in your Email domains settings; Mailfence's own domain uses smtp1.mailfence.com and smtp2.mailfence.com. Add a trailing dot if your DNS editor appends your domain."
+        },
+        {
+            "q": "What SPF record does Mailfence need?",
+            "a": "If you send only through Mailfence, use \"v=spf1 include:_spf.mailfence.com -all\". If other servers also send for your domain, use ~all and add their includes to the same record. Mailfence calls SPF and DKIM a compulsory step for deliverability."
+        },
+        {
+            "q": "Can I use my own domain with a free Mailfence account?",
+            "a": "No. Mailfence's knowledge base says custom domain addresses are supported on paid plans."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Mailfence",
+        "https://kb.mailfence.com/kb/custom-domain-based-addresses-in-mailfence-account/",
+        "https://kb.mailfence.com/kb/set-up-anti-spoofing-defense-custom-domain/"
+    ]
+}

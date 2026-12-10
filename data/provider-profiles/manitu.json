@@ -1,0 +1,59 @@
+{
+    "slug": "manitu",
+    "summary": [
+        "manitu is a German hosting provider run by manitu GmbH from St. Wendel in Saarland. It runs its own datacentre at its office site and sells web hosting, domains, vServers and root servers, with German-language support. Its webhosting packages include mailboxes, mailing lists, a spam and virus filter with greylisting, and webmail at `webmail.manitu.de`.",
+        "Customer mail goes to per-cluster hosts named `mailNNN.webhosting.manitu.net`, for example `mail002.webhosting.manitu.net`, not to hosts under `manitu.de`. Domains on manitu's nameservers (`dns01.manitu.net` and `dns02.manitu.net`) usually have the SPF record `v=spf1 mx a include:_spf.manitu.net -all`. DKIM signing is on by default and is delegated through a CNAME at `manitu-webhosting._domainkey` that points to `manitu-webhosting.dkim.manitu.net`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "manitu GmbH"
+        },
+        {
+            "label": "Headquarters",
+            "value": "St. Wendel, Saarland, Germany"
+        },
+        {
+            "label": "Commercial register",
+            "value": "Amtsgericht Saarbrücken, HRB 19076"
+        }
+    ],
+    "mx": {
+        "context": "Pattern seen on manitu-hosted domains (polyped.de on mail002, social-source.org on mail003, volker-wegert.de on mail016), checked 2026-12-10. `<NNN>` is the package's mail cluster.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail<NNN>.webhosting.manitu.net"
+            }
+        ]
+    },
+    "spf": "include:_spf.manitu.net",
+    "dkim": "Selector `manitu-webhosting`, published as a CNAME from `manitu-webhosting._domainkey.<domain>` to `manitu-webhosting.dkim.manitu.net`. manitu adds this automatically. Customers only need to create it by hand if they use external nameservers or have edited their zone.",
+    "setupDocs": "https://manitu.de/service/faq/entry/1442/Wie-kann-ich-DKIM-in-meinem-Webhosting-Paket-aktivieren/",
+    "notes": [
+        "manitu.de and manitu.net receive their own mail at `mail-intern.manitu.net`, which is not a customer MX host.",
+        "When moving a domain away from manitu's DNS, manitu's FAQ says to keep an A/AAAA record for `mail.<domain>` pointing at the package's IP addresses so that IMAP/SMTP logins and webmail keep working."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does a manitu webhosting domain use?",
+            "a": "It points to a numbered cluster host of the form `mailNNN.webhosting.manitu.net`, such as `mail002.webhosting.manitu.net`, usually at priority 10. The number depends on the hosting package, so take it from the manitu customer menu or from the domain's existing DNS."
+        },
+        {
+            "q": "What is manitu's SPF record?",
+            "a": "manitu-hosted domains usually publish `v=spf1 mx a include:_spf.manitu.net -all`. `_spf.manitu.net` lists manitu's IPv4 and IPv6 ranges and ends in `-all`."
+        },
+        {
+            "q": "How do I enable DKIM for manitu on external DNS?",
+            "a": "Create a CNAME at `manitu-webhosting._domainkey.<yourdomain>` that points to `manitu-webhosting.dkim.manitu.net.` On manitu's own nameservers with an unmodified zone, DKIM is already active."
+        }
+    ],
+    "sources": [
+        "https://www.manitu.de/",
+        "https://manitu.de/impressum/",
+        "https://manitu.de/service/faq/category/12/E-Mail-Mailinglisten-Webmail-Spam-und-Virenfilter/",
+        "https://manitu.de/service/faq/entry/1442/Wie-kann-ich-DKIM-in-meinem-Webhosting-Paket-aktivieren/",
+        "https://manitu.de/service/faq/entry/1416/Wie-stelle-ich-vor-einem-Transfer-sicher-dass-meine-E-Mails-ueber-den-manitu-Mail-Server-abgewickelt-werden/",
+        "https://manitu.de/service/faq/entry/1214/Kann-ich-eine-verschluesselte-Verbindung-zum-Mailserver-aufbauen/"
+    ]
+}

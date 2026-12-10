@@ -1,0 +1,74 @@
+{
+    "slug": "freeola",
+    "summary": [
+        "Freeola is a UK internet service provider, domain registrar and hosting company based at Bocking, Braintree, Essex. It also runs the GetDotted domain registrar. It has sold broadband, domain names, and web and email hosting since 1999. The operating company, Freeola Limited (Companies House no. 05335999), was incorporated in January 2005. Freeola gives a free email address with every domain registered through it and sells a paid EmailPro tier, which it says uses DKIM signing and DMARC.",
+        "Freeola's own domains, including `freeola.com`, `freeola.net`, `freeola.co.uk` and `getdotted.com`, publish four equal-priority MX hosts, `mx2.freeola.com` to `mx5.freeola.com`. SPF goes through `include:spf.freeolamail.net`. On the client side, the incoming server is named after the customer's domain with dots replaced by hyphens, under `freeolamail.net`: `example.co.uk` uses `example-co-uk.freeolamail.net`. Outgoing mail goes through `smtp.freeolamail.net`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Freeola Limited (Companies House 05335999)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Braintree, Essex, England"
+        },
+        {
+            "label": "Services since",
+            "value": "1999"
+        },
+        {
+            "label": "Related brand",
+            "value": "GetDotted (domain registrar operated by Freeola)"
+        }
+    ],
+    "mx": {
+        "context": "What freeola.com publishes (checked 2026-12-10). freeola.net, freeola.co.uk, getdotted.com and freeolamail.net publish the same four hosts. Freeola does not publicly document the MX values for customer domains.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx2.freeola.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx3.freeola.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx4.freeola.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx5.freeola.com"
+            }
+        ]
+    },
+    "spf": "include:spf.freeolamail.net",
+    "dkim": null,
+    "setupDocs": "https://freeola.com/support/outlook-2016-setup.html",
+    "notes": [
+        "Client settings: incoming `<your-domain-with-hyphens>.freeolamail.net` (IMAP 993 or POP 995, SSL/TLS), outgoing `smtp.freeolamail.net` port 465 SSL/TLS. Freeola says the SMTP server works only for EmailPro or One Address subscribers, or on a Freeola internet connection.",
+        "Freeola Limited was briefly called Fair Data Limited (January–May 2005)."
+    ],
+    "faq": [
+        {
+            "q": "What are Freeola's MX records?",
+            "a": "Freeola's domains publish four MX records at priority 10: mx2.freeola.com, mx3.freeola.com, mx4.freeola.com and mx5.freeola.com. All four resolve to Freeola addresses."
+        },
+        {
+            "q": "What incoming mail server do I use for a Freeola email address?",
+            "a": "Take your domain, replace the dots with hyphens and add .freeolamail.net. For example, freeola.co.uk becomes freeola-co-uk.freeolamail.net. Use port 993 for IMAP or 995 for POP with SSL/TLS, and smtp.freeolamail.net on port 465 for outgoing mail."
+        },
+        {
+            "q": "What SPF include does Freeola use?",
+            "a": "Freeola's domains include spf.freeolamail.net in their SPF records. That record lists Freeola's sending ranges and smtp.freeolamail.net and ends in -all."
+        }
+    ],
+    "sources": [
+        "https://www.freeola.com/",
+        "https://www.freeola.com/about-us/",
+        "https://www.freeola.com/emailpro/",
+        "https://freeola.com/support/outlook-2016-setup.html",
+        "https://find-and-update.company-information.service.gov.uk/company/05335999"
+    ]
+}

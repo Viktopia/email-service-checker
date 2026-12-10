@@ -1,0 +1,63 @@
+{
+    "slug": "mail-com",
+    "summary": [
+        "Mail.com is a free webmail service that lets users choose an address from a catalogue of brand-neutral domains such as `email.com`, `usa.com`, `doctor.com` and `writeme.com`, not one fixed domain. It began in 1995 as Vanity Mail Services. The consumer service changed hands several times before United Internet bought it in September 2010. It is now run by 1&1 Mail & Media Inc., a sister company of GMX and WEB.DE.",
+        "In DNS, every Mail.com domain points at the same two inbound hosts, `mx00.mail.com` and `mx01.mail.com`, both at priority 10, so `email.com` and `usa.com` look identical to `mail.com`. Outbound mail is authorised through `_spf.mail.com`, which lists the `mout.mail.com` relays and 1&1 sending hosts. The infrastructure is shared with GMX, which uses `mx00.gmx.net` and `mx01.gmx.net` in the same pattern."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "1&1 Mail & Media Inc. (United Internet)"
+        },
+        {
+            "label": "Founded",
+            "value": "1995, as Vanity Mail Services"
+        },
+        {
+            "label": "Acquired by United Internet",
+            "value": "September 2010"
+        },
+        {
+            "label": "Address domains",
+            "value": "100+ selectable domains (e.g. email.com, usa.com)"
+        }
+    ],
+    "mx": {
+        "context": "What mail.com itself publishes (checked 2026-12-10); email.com and usa.com publish the same two hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx00.mail.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx01.mail.com"
+            }
+        ]
+    },
+    "spf": "mail.com publishes `v=spf1 redirect=_spf.mail.com`; `_spf.mail.com` authorises `mout.mail.com`, `mout-xforward.mail.com`, `mout-bounce.mail.com` and 1&1 hosts, ending in `~all`.",
+    "dkim": null,
+    "setupDocs": "https://support.mail.com/pop-imap/imap/server.html",
+    "notes": [
+        "Client settings: IMAP `imap.mail.com` port 993 (SSL), SMTP `smtp.mail.com` port 587 (STARTTLS) or 465 (SSL/TLS).",
+        "mail.com publishes DMARC `p=quarantine`."
+    ],
+    "faq": [
+        {
+            "q": "What are the mail.com MX records?",
+            "a": "mail.com publishes two MX records with equal priority 10: `mx00.mail.com` and `mx01.mail.com`. The other address domains Mail.com offers, such as `email.com` and `usa.com`, publish the same pair. A domain with these MX hosts gets its mail from 1&1 Mail & Media's Mail.com platform."
+        },
+        {
+            "q": "What IMAP and SMTP servers does mail.com use?",
+            "a": "Mail.com's help centre lists `imap.mail.com` on port 993 with SSL for incoming mail. For outgoing mail it lists `smtp.mail.com` on port 587 with STARTTLS or port 465 with SSL/TLS. Port 143 with STARTTLS is offered as a fallback for IMAP."
+        },
+        {
+            "q": "Is mail.com the same company as GMX?",
+            "a": "Both are owned by United Internet and run by its 1&1 Mail & Media companies. They are separate brands with separate MX hosts: Mail.com uses `mx00/mx01.mail.com` and GMX uses `mx00/mx01.gmx.net`."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Mail.com",
+        "https://support.mail.com/pop-imap/imap/server.html"
+    ]
+}

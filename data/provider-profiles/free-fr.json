@@ -1,0 +1,63 @@
+{
+    "slug": "free-fr",
+    "summary": [
+        "Free.fr mail is the mailbox that Free, the French ISP founded by Xavier Niel in 1999 and owned by Iliad, gives its subscribers under `@free.fr`. It sits alongside the Freebox broadband service and is run from Free's own Paris-based infrastructure rather than an outsourced platform. Iliad bought Alice France from Telecom Italia in 2008, and `aliceadsl.fr` addresses still route to Free's mail servers, as does `libertysurf.fr`.",
+        "In DNS `free.fr` publishes `mx1.free.fr` at priority 10 and `mx2.free.fr` at 20, both in Free's `212.27.48.0` range. Its SPF record includes `_spf.free.fr`, which lists only Free's own outbound IPv4 and IPv6 addresses and ends in `-all`, and its DMARC policy is `p=quarantine`. The similarly named `freebox.fr` is not a mailbox domain: it publishes Google Workspace MX records. Mail clients use `imap.free.fr` and `smtp.free.fr`, with SMTP authentication required."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Free (Iliad SA)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Paris, France"
+        },
+        {
+            "label": "Founded",
+            "value": "1999"
+        },
+        {
+            "label": "Founder",
+            "value": "Xavier Niel"
+        }
+    ],
+    "mx": {
+        "context": "What free.fr itself publishes (checked 2026-12-10); aliceadsl.fr and libertysurf.fr publish the same two hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.free.fr"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.free.fr"
+            }
+        ]
+    },
+    "spf": "Consumer service; free.fr publishes `v=spf1 include:_spf.free.fr ~all`, and `_spf.free.fr` lists Free's outbound IPs ending in `-all` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": "https://assistance.free.fr/articles/609",
+    "notes": [
+        "`freebox.fr` publishes Google Workspace MX records (`aspmx.l.google.com`), so it identifies as Google, not Free mail.",
+        "`aliceadsl.fr` (from Iliad's 2008 purchase of Alice France) and `libertysurf.fr` both point at `mx1.free.fr` / `mx2.free.fr`."
+    ],
+    "faq": [
+        {
+            "q": "What are the free.fr MX records?",
+            "a": "`free.fr` publishes `mx1.free.fr` at priority 10 and `mx2.free.fr` at priority 20. Both are Free's own servers. `aliceadsl.fr` and `libertysurf.fr` use the same pair."
+        },
+        {
+            "q": "What SMTP server does Free use?",
+            "a": "Free's help page gives `smtp.free.fr` on port 587 (STARTTLS) or 465 with SMTP authentication turned on, using the full `@free.fr` address as the username. Incoming mail is `imap.free.fr` on 993 (SSL) or `pop.free.fr` on 995."
+        },
+        {
+            "q": "Is freebox.fr a Free email domain?",
+            "a": "No. `freebox.fr` publishes Google Workspace MX records, so a lookup will show Google. Subscriber mailboxes use `@free.fr`."
+        }
+    ],
+    "sources": [
+        "https://assistance.free.fr/articles/609",
+        "https://en.wikipedia.org/wiki/Free_(ISP)"
+    ]
+}

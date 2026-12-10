@@ -1,0 +1,64 @@
+{
+    "slug": "startmail",
+    "summary": [
+        "StartMail is an encrypted email service from StartMail B.V. in the Netherlands. It was created by Robert E.G. Beens and David Bodnick, who also created the Startpage search engine. It opened as a public beta in 2013 and was officially released in 2014. Its headquarters and servers are in the Netherlands, so user data falls under the GDPR. Custom-domain accounts were added in 2022.",
+        "A StartMail custom domain publishes `mx1.startmail.com` and `mx2.startmail.com`, both at priority 10, plus a TXT verification value and `v=spf1 include:spf.startmail.com ~all`. DKIM uses two CNAMEs, `startmail1._domainkey` and `startmail2._domainkey`, that point to the matching names under `startmail.com`. Until those exist, StartMail signs outgoing mail with its own DKIM key. `startmail.com` also lists `mx3` and `mx4` at lower priority for its own mail, but customers are told to publish only `mx1` and `mx2`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "StartMail B.V."
+        },
+        {
+            "label": "Country",
+            "value": "Netherlands"
+        },
+        {
+            "label": "Launched",
+            "value": "2013 (public beta); 2014 (official release)"
+        },
+        {
+            "label": "Founders",
+            "value": "Robert E.G. Beens and David Bodnick (creators of Startpage)"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per StartMail's DNS records support article (updated 2026-11-30); both hosts resolve.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.startmail.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx2.startmail.com"
+            }
+        ]
+    },
+    "spf": "include:spf.startmail.com",
+    "dkim": "Two CNAMEs: `startmail1._domainkey` → `startmail1._domainkey.startmail.com` and `startmail2._domainkey` → `startmail2._domainkey.startmail.com`. StartMail publishes the RSA keys as TXT records on those names.",
+    "setupDocs": "https://support.startmail.com/hc/en-us/articles/360006558278-DNS-records",
+    "notes": [
+        "If your registrar won't accept two MX records with the same priority, StartMail says different priorities also work.",
+        "StartMail's example DMARC record is `v=DMARC1; p=none;`. It suggests adding DMARC only after the DKIM CNAMEs show as Correct under Settings > Domain."
+    ],
+    "faq": [
+        {
+            "q": "What are the StartMail MX records for a custom domain?",
+            "a": "Add two MX records at the domain root: mx1.startmail.com and mx2.startmail.com, both at priority 10. Settings > Domain in your StartMail account lists the same values and flags any that are missing or wrong."
+        },
+        {
+            "q": "What DKIM records does StartMail need?",
+            "a": "Create the CNAME startmail1._domainkey pointing to startmail1._domainkey.startmail.com, and startmail2._domainkey pointing to startmail2._domainkey.startmail.com. Until those are in place, StartMail signs your outgoing mail with its own startmail.com DKIM key."
+        },
+        {
+            "q": "Who runs StartMail?",
+            "a": "StartMail B.V., a Dutch company founded by Robert E.G. Beens and David Bodnick, who also created the Startpage search engine. Its headquarters and servers are in the Netherlands."
+        }
+    ],
+    "sources": [
+        "https://support.startmail.com/hc/en-us/articles/360006558278-DNS-records",
+        "https://support.startmail.com/api/v2/help_center/en-us/articles/360006558278.json",
+        "https://www.startmail.com/en/about-us/"
+    ]
+}

@@ -1,0 +1,57 @@
+{
+    "slug": "walla",
+    "summary": [
+        "Walla Mail is the free webmail service of Walla!, the Tel Aviv portal Erez Pilosof and Gadi Hadar founded in 1995 as Israel's first web directory. Walla! merged with Haaretz Group's IOL in 2001, was owned by Bezeq from 2010, and passed to The Jerusalem Post, controlled by Eli Azur, in a sale approved at the end of 2020. Addresses are mainly `@walla.co.il`, with `walla.com` on a parallel setup.",
+        "Walla receives mail through a Cisco Secure Email (IronPort) cloud gateway rather than its own hostnames. `walla.co.il` publishes `mx1.hc494-80.c3s2.iphmx.com` and `mx2.hc494-80.c3s2.iphmx.com` at priority 5, and `walla.com` uses a separate Cisco tenant, `hc49497`. The SPF record chains four includes, `spfa` to `spfd.walla.co.il`, that list Cisco cloud IPs, plus the bulk senders `mymarketing.co.il` and `activetrail.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Walla! Communications"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Tel Aviv, Israel"
+        },
+        {
+            "label": "Founded",
+            "value": "1995"
+        },
+        {
+            "label": "Owner",
+            "value": "The Jerusalem Post (Eli Azur), sale approved end of 2020"
+        }
+    ],
+    "mx": {
+        "context": "What walla.co.il itself publishes (checked 2026-12-10); walla.com uses `mx1`/`mx2.hc49497.c3s2.iphmx.com`.",
+        "records": [
+            {
+                "priority": 5,
+                "host": "mx1.hc494-80.c3s2.iphmx.com"
+            },
+            {
+                "priority": 5,
+                "host": "mx2.hc494-80.c3s2.iphmx.com"
+            }
+        ]
+    },
+    "spf": "Consumer service; walla.co.il publishes `v=spf1 a mx include:spfa.walla.co.il include:spfb.walla.co.il include:spfc.walla.co.il include:spfd.walla.co.il include:mymarketing.co.il include:activetrail.com ~all` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Because the MX hosts are under Cisco's `iphmx.com`, MX-based tools identify walla.co.il as Cisco Secure Email rather than Walla."
+    ],
+    "faq": [
+        {
+            "q": "What are the walla.co.il MX records?",
+            "a": "`walla.co.il` publishes two MX records at priority 5: `mx1.hc494-80.c3s2.iphmx.com` and `mx2.hc494-80.c3s2.iphmx.com`. These are Cisco Secure Email cloud gateway hosts assigned to Walla's tenant."
+        },
+        {
+            "q": "Why does a Walla address show Cisco as the mail provider?",
+            "a": "Walla routes inbound mail through Cisco's hosted IronPort service, so its MX records end in `iphmx.com`. The mailboxes are Walla's, but the first server a sender reaches is Cisco's."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Walla!"
+    ]
+}

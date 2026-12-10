@@ -1,0 +1,60 @@
+{
+    "slug": "virgilio",
+    "summary": [
+        "Virgilio Mail is the webmail of Virgilio, an Italian portal founded on 27 November 1996 by Matrix S.p.A. The portal later passed to Telecom Italia, which announced the sale of Matrix in August 2012 to the group behind Libero; both portals now belong to Italiaonline and share a mail platform. In January 2023 Virgilio Mail and Libero Mail were unreachable from 22 to 28 January, the longest disruption in their history, which the company said was not a cyber attack. From 13 October 2026 Virgilio Mail accepts only its documented client parameters.",
+        "`virgilio.it` publishes a single MX, `smtp-in.virgilio.it` at priority 10, on an address next to Libero's `smtp-in.libero.it` in Italiaonline's `213.209.0.0` block. Its SPF record repeats Libero's Italiaonline IP list and `mail.zendesk.com` include and ends in `-all`. Mail clients connect to `in.virgilio.it` for IMAP (993) or POP (995) and `out.virgilio.it` for authenticated SMTP on 465."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Italiaonline"
+        },
+        {
+            "label": "Founded",
+            "value": "27 November 1996 (by Matrix S.p.A.)"
+        },
+        {
+            "label": "Former owner",
+            "value": "Telecom Italia (sold 2012)"
+        },
+        {
+            "label": "Country",
+            "value": "Italy"
+        }
+    ],
+    "mx": {
+        "context": "What virgilio.it itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "smtp-in.virgilio.it"
+            }
+        ]
+    },
+    "spf": "Consumer service; virgilio.it publishes an SPF record of Italiaonline `ip4:` ranges plus `include:mail.zendesk.com -all` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": "https://aiuto.virgilio.it/articolo/mail/configurare-virgilio-mail-con-client-di-posta-imap-e-smtp/",
+    "notes": [
+        "Despite the shared history with Telecom Italia, Virgilio Mail is not TIM Mail: `@tin.it` and `@alice.it` are run by TIM, while `@virgilio.it` is run by Italiaonline alongside Libero.",
+        "From 13 October 2026 Virgilio Mail rejects clients that use non-standard parameters."
+    ],
+    "faq": [
+        {
+            "q": "What are the Virgilio Mail MX records?",
+            "a": "`virgilio.it` publishes one MX record, `smtp-in.virgilio.it` at priority 10. It is operated by Italiaonline on the same network as Libero Mail."
+        },
+        {
+            "q": "What are the Virgilio Mail IMAP and SMTP servers?",
+            "a": "Virgilio's help gives `in.virgilio.it` on port 993 (IMAP, SSL/TLS) or 995 (POP), and `out.virgilio.it` on port 465 (SSL/TLS) with authentication. Use the full `@virgilio.it` address as the username."
+        },
+        {
+            "q": "Are Virgilio and Libero the same mail service?",
+            "a": "They are separate brands and domains owned by Italiaonline, but they share infrastructure; both went down together for a week in January 2023. Each domain keeps its own MX host and client server names."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Virgilio.it",
+        "https://aiuto.virgilio.it/articolo/mail/configurare-virgilio-mail-con-client-di-posta-imap-e-smtp/",
+        "https://aiuto.virgilio.it/articolo/mail/verifica-la-configurazione-di-client-app/"
+    ]
+}

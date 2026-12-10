@@ -1,0 +1,63 @@
+{
+    "slug": "simplelogin",
+    "summary": [
+        "SimpleLogin is an open-source email alias service. Users give out forwarding addresses, and mail sent to them is relayed to a real mailbox. Replies go back out through the alias, so the real address stays hidden. Proton AG, the Geneva company behind Proton Mail, acquired SimpleLogin on 8 April 2022. Aliases can sit on SimpleLogin's shared domains or on a domain the user owns.",
+        "A custom domain on SimpleLogin publishes `mx1.simplelogin.co` at priority 10 and `mx2.simplelogin.co` at priority 20. Both hostnames currently resolve to the same pair of IP addresses. To send replies, the domain also needs SPF `include:simplelogin.co` and three DKIM CNAMEs (`dkim`, `dkim02` and `dkim03` under `_domainkey`) pointing to the matching names under `simplelogin.co`. A SimpleLogin MX on a domain means mail there is forwarded aliases. The owner's actual mailbox is hosted somewhere else."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Proton AG"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Geneva (Plan-les-Ouates), Switzerland"
+        },
+        {
+            "label": "Acquired by Proton",
+            "value": "8 April 2022"
+        },
+        {
+            "label": "Source code",
+            "value": "Open source"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per SimpleLogin's Cloudflare setup guide. simplelogin.co and simplelogin.io themselves publish the same two hosts (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.simplelogin.co"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.simplelogin.co"
+            }
+        ]
+    },
+    "spf": "include:simplelogin.co",
+    "dkim": "Three CNAMEs: `dkim._domainkey`, `dkim02._domainkey` and `dkim03._domainkey`, each pointing to the same name under `simplelogin.co`, set to DNS-only on Cloudflare. As of 2026-12-10, only `dkim._domainkey.simplelogin.co` returned a public key; the `dkim02` and `dkim03` targets returned no record.",
+    "setupDocs": "https://simplelogin.io/docs/custom-domain/registrars/cloudflare/cloudflare",
+    "notes": [
+        "SimpleLogin's guide also recommends a DMARC record of `v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s`."
+    ],
+    "faq": [
+        {
+            "q": "What are the SimpleLogin MX records for a custom domain?",
+            "a": "Two MX records on the domain: `mx1.simplelogin.co` at priority 10 and `mx2.simplelogin.co` at priority 20. Remove any other MX records for the same name, or some mail will bypass SimpleLogin."
+        },
+        {
+            "q": "Why does a domain's MX point to SimpleLogin?",
+            "a": "The owner uses the domain for SimpleLogin aliases. Mail to the domain is received by SimpleLogin and forwarded to a mailbox hosted elsewhere, so the MX record shows the forwarding service, not the actual mailbox provider."
+        },
+        {
+            "q": "Is SimpleLogin part of Proton?",
+            "a": "Yes. Proton AG acquired SimpleLogin on 8 April 2022. SimpleLogin still runs under its own name and on its own `simplelogin.co` mail hosts."
+        }
+    ],
+    "sources": [
+        "https://simplelogin.io/docs/custom-domain/registrars/cloudflare/cloudflare",
+        "https://simplelogin.io/docs/custom-domain/add-domain/",
+        "https://en.wikipedia.org/wiki/SimpleLogin"
+    ]
+}

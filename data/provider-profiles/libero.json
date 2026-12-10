@@ -1,0 +1,61 @@
+{
+    "slug": "libero",
+    "summary": [
+        "Libero Mail is the free webmail of Libero, the Italian portal Infostrada launched on 3 June 1999 with free dial-up access and email; it is now owned by Italiaonline, which also runs Virgilio. Italiaonline describes Libero as the top Italian provider by number of active mailboxes. One set of client settings covers every Libero domain, including `@libero.it`, `@iol.it`, `@inwind.it` and `@blu.it`. From 20 October 2026 Libero Mail accepts only its documented client parameters, so apps that relied on auto-filled defaults may stop connecting.",
+        "Each Libero domain publishes its own single MX at priority 10: `smtp-in.libero.it`, `smtp-in.iol.it`, `smtp-in.inwind.it` and `smtp-in.blu.it`, all resolving to the same Italiaonline address, `213.209.1.129`. The `libero.it` SPF record lists Italiaonline IP ranges, `mail.zendesk.com` and `_oxspf.libero.it`, and ends in `-all`. Clients use `imapmail.libero.it` (993), `popmail.libero.it` (995) and `smtp.libero.it` (465)."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Italiaonline"
+        },
+        {
+            "label": "Launched",
+            "value": "3 June 1999 (by Infostrada)"
+        },
+        {
+            "label": "Country",
+            "value": "Italy"
+        },
+        {
+            "label": "Domains",
+            "value": "libero.it, iol.it, inwind.it, blu.it"
+        }
+    ],
+    "mx": {
+        "context": "What libero.it itself publishes (checked 2026-12-10); iol.it, inwind.it and blu.it each publish an equivalent `smtp-in.<domain>` host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "smtp-in.libero.it"
+            }
+        ]
+    },
+    "spf": "Consumer service; libero.it publishes an SPF record of Italiaonline `ip4:` ranges plus `include:mail.zendesk.com include:_oxspf.libero.it -all` (checked 2026-12-10).",
+    "dkim": null,
+    "setupDocs": "https://aiuto.libero.it/articolo/mail/configurare-libero-mail-con-client-di-posta-imap-e-smtp/",
+    "notes": [
+        "From 20 October 2026 Libero Mail rejects clients using non-standard parameters; Libero's help asks users to re-check client and app configuration.",
+        "Libero and Virgilio share infrastructure: `smtp-in.libero.it` and `smtp-in.virgilio.it` sit on adjacent addresses in Italiaonline's `213.209.0.0` block."
+    ],
+    "faq": [
+        {
+            "q": "What are the Libero Mail MX records?",
+            "a": "`libero.it` publishes one MX, `smtp-in.libero.it` at priority 10. The other Libero domains follow the same pattern: `smtp-in.iol.it`, `smtp-in.inwind.it` and `smtp-in.blu.it`."
+        },
+        {
+            "q": "What are the Libero Mail IMAP and SMTP settings?",
+            "a": "Libero's help gives `imapmail.libero.it` on port 993 (SSL) for IMAP, `popmail.libero.it` on 995 for POP, and `smtp.libero.it` on 465 (SSL) with authentication for sending. The username is the full address, and the same settings apply to all Libero domains."
+        },
+        {
+            "q": "Why did my Libero Mail app stop working in October 2026?",
+            "a": "From 20 October 2026 Libero Mail accepts only the correct Libero parameters. Clients that had been working with auto-filled default settings need to be updated to the values above."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Libero_(web_portal)",
+        "https://www.italiaonline.it/corporate/en/libero/",
+        "https://aiuto.libero.it/articolo/mail/configurare-libero-mail-con-client-di-posta-imap-e-smtp/",
+        "https://aiuto.libero.it/articolo/mail/verifica-la-configurazione-di-client-app/"
+    ]
+}

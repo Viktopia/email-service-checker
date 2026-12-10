@@ -1,0 +1,64 @@
+{
+    "slug": "tin-alice",
+    "summary": [
+        "TIM Mail is the mailbox service TIM, the Italian operator formerly called Telecom Italia, provides to its customers. It carries three generations of addresses: `@tin.it` from Telecom Italia Net, the group's internet unit since the mid-1990s; `@alice.it`, from the Alice ADSL brand launched in April 2002; and `@tim.it`, the domain used under the current TIM brand. All three still appear in TIM's help pages with separate server names. TIM says POP3 and IMAP access for an address not tied to a TIM line works only over a TIM internet connection; otherwise webmail is the route.",
+        "The domains have their own MX targets: `tin.it` publishes `mx.tin.it`, while `alice.it` and `tim.it` both publish `mx.tim.it`, all at priority 10. These hosts and the client servers, such as `in.alice.it` and `smtps.tin.it`, resolve to Google Cloud addresses (reverse DNS under `bc.googleusercontent.com`). The `tin.it` and `alice.it` SPF records authorise only `217.169.118.0/26`, with `~all`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "TIM S.p.A. (formerly Telecom Italia)"
+        },
+        {
+            "label": "Country",
+            "value": "Italy"
+        },
+        {
+            "label": "Domains",
+            "value": "tim.it, alice.it, tin.it"
+        },
+        {
+            "label": "Alice brand launched",
+            "value": "April 2002"
+        }
+    ],
+    "mx": {
+        "context": "What the TIM Mail domains publish (checked 2026-12-10): alice.it and tim.it use `mx.tim.it`; tin.it uses `mx.tin.it`.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.tim.it"
+            },
+            {
+                "priority": 10,
+                "host": "mx.tin.it"
+            }
+        ]
+    },
+    "spf": "Consumer service; tin.it and alice.it publish `v=spf1 ip4:217.169.118.0/26 ~all` (checked 2026-12-10); tim.it adds includes for third-party senders.",
+    "dkim": null,
+    "setupDocs": "https://www.tim.it/assistenza/assistenza-tecnica/mail/configurazione/protocolli-posta",
+    "notes": [
+        "Client server names differ by domain: `@tim.it` uses `imap.tim.it` / `smtp.tim.it`, `@alice.it` uses `in.alice.it` / `out.alice.it`, and `@tin.it` uses `imaps.tin.it` / `smtps.tin.it`, all with StartTLS.",
+        "`@virgilio.it` is not TIM Mail; Telecom Italia sold Virgilio in 2012 and it is now run by Italiaonline."
+    ],
+    "faq": [
+        {
+            "q": "What are the alice.it and tin.it MX records?",
+            "a": "`alice.it` publishes `mx.tim.it` at priority 10, the same host as `tim.it`. `tin.it` publishes its own `mx.tin.it` at priority 10."
+        },
+        {
+            "q": "What are the TIM Mail IMAP and SMTP settings for alice.it?",
+            "a": "TIM lists `in.alice.it` for POP3 (port 110) and IMAP (port 143) and `out.alice.it` on port 587 for SMTP, all with StartTLS. For `@tin.it` the hosts are `pops.tin.it`, `imaps.tin.it` and `smtps.tin.it`; for `@tim.it` they are `pop.tim.it`, `imap.tim.it` and `smtp.tim.it`."
+        },
+        {
+            "q": "Can I read my @alice.it mail in a mail app without a TIM line?",
+            "a": "TIM's help says POP3 and IMAP access for an address not linked to a TIM line is supported only when connected through TIM's network. Otherwise TIM points users to webmail."
+        }
+    ],
+    "sources": [
+        "https://www.tim.it/assistenza/assistenza-tecnica/mail/configurazione/protocolli-posta",
+        "https://en.wikipedia.org/wiki/Tin.it",
+        "https://www.gruppotim.it/en/press-archive/corporate/2002/04_12-bu.html"
+    ]
+}

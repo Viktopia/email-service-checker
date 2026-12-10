@@ -1,0 +1,53 @@
+{
+    "slug": "elastic-email",
+    "summary": [
+        "Elastic Email is an email marketing and delivery platform created in 2010 by Polish and Canadian engineers, with offices in Vancouver, Canada and Szczecin, Poland. The company describes itself as bootstrapped and says it runs its own mail transfer agent. Customers send through its HTTP API, its SMTP relay or its marketing editor. Inbound email routing is included with the API and SMTP relay.",
+        "To receive mail, Elastic Email's docs put MX `mx.inbound.elasticemail.com` (priority 10) on a subdomain such as `reply.example.com`. An inbound route then posts each message to an HTTP endpoint or forwards it to another address. For sending, customers add SPF `include:_spf.elasticemail.com`, which uses an `exists:` macro instead of listing IP ranges. They also add a DKIM TXT key at `api._domainkey` and a `tracking` CNAME to `api.elasticemail.com`. The company's own `elasticemail.com` mail is on Google Workspace."
+    ],
+    "facts": [
+        {
+            "label": "Founded",
+            "value": "2010"
+        },
+        {
+            "label": "Offices",
+            "value": "Vancouver, Canada and Szczecin, Poland"
+        },
+        {
+            "label": "Funding",
+            "value": "Bootstrapped (per the company)"
+        }
+    ],
+    "mx": {
+        "context": "This is an inbound routing record, not a mailbox. A (sub)domain publishes it so Elastic Email receives its mail and posts it to a webhook or forwards it, per Elastic Email's Receiving docs. elasticemail.com's own mail is on Google Workspace.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.inbound.elasticemail.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.elasticemail.com",
+    "dkim": "A TXT record at `api._domainkey.<domain>`. Copy the key from the domain's DKIM section in the Elastic Email dashboard.",
+    "setupDocs": "https://docs.elasticemail.com/docs/receiving",
+    "notes": [
+        "`_spf.elasticemail.com` publishes `v=spf1 exists:%{i}._spf.elasticemail.info ~all`, an IP-lookup macro rather than a fixed list of ranges.",
+        "Elastic Email's domain guide says most users never need to change MX records. The MX is needed only to receive mail (inbound routes or Inbox)."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does Elastic Email use for inbound email?",
+            "a": "`mx.inbound.elasticemail.com` at priority 10. Elastic Email recommends putting it on a subdomain such as `reply.yourdomain.com` so the main domain's mailbox keeps working. Then create an inbound route that posts messages to your endpoint or forwards them."
+        },
+        {
+            "q": "What SPF and DKIM records does Elastic Email need?",
+            "a": "Add `include:_spf.elasticemail.com` to the domain's SPF record. If the domain has no SPF record yet, Elastic Email suggests `v=spf1 a mx include:_spf.elasticemail.com ~all`. DKIM is a TXT record at `api._domainkey` with the key from your dashboard."
+        }
+    ],
+    "sources": [
+        "https://docs.elasticemail.com/docs/receiving.md",
+        "https://docs.elasticemail.com/knowledge-base/domains/verify-your-domain",
+        "https://elasticemail.com/ai-info",
+        "https://support.visualmarketing.com.au/portal/en/kb/articles/how-to-manage-inbound-notification"
+    ]
+}

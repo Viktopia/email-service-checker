@@ -1,0 +1,60 @@
+{
+    "slug": "centurylink",
+    "summary": [
+        "CenturyLink email is the residential ISP mailbox of CenturyLink, the consumer brand of Lumen Technologies. It covers `centurylink.net` and a long tail of inherited telco domains such as `centurytel.net`, `embarqmail.com`, `qwest.net` and several Madison River domains. CenturyLink moved all its email accounts to a new platform in October 2022. On 21 October 2025 it retired `q.com` addresses, renaming them to `myctl.net`. Accounts unused for a year are deactivated.",
+        "In DNS, `centurylink.net`, `centurytel.net`, `qwest.net`, `embarqmail.com` and `myctl.net` all point to `mx.centurylink.net`, which resolves to AWS addresses. The client hosts `mail.centurylink.net` and `smtp.centurylink.net` resolve through the CNAME `lumen.pangia.biz`. Lumen's corporate domains (`centurylink.com`, `lumen.com`) use Proofpoint instead."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Lumen Technologies (CenturyLink brand)"
+        },
+        {
+            "label": "Platform migration",
+            "value": "October 2022"
+        },
+        {
+            "label": "q.com retired",
+            "value": "21 October 2025 (moved to myctl.net)"
+        },
+        {
+            "label": "Mailbox limit",
+            "value": "700 MB"
+        }
+    ],
+    "mx": {
+        "context": "What centurylink.net publishes (checked 2026-12-10); centurytel.net, qwest.net, embarqmail.com and myctl.net point to the same host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.centurylink.net"
+            }
+        ]
+    },
+    "spf": "centurylink.net publishes a long `v=spf1 mx ip4:...` policy that also includes `mail.zendesk.com` and `relay.mailchannels.net`, ending in `-all`; centurytel.net and embarqmail.com publish `include:centurylink.net -all`.",
+    "dkim": null,
+    "setupDocs": "https://www.centurylink.com/home/help/internet/email/how-to-set-up-your-email-server-settings-to-go-through-pop-and-smtp.html",
+    "notes": [
+        "Client settings: IMAP `mail.centurylink.net` 993 SSL, POP `pop.centurylink.net` 995 SSL, SMTP `smtp.centurylink.net` 587 (TLS); username is the full address. Port 25 is filtered.",
+        "`q.com` addresses stopped working on 21 October 2025 and forwarded to `myctl.net` until 31 December 2025. q.com's MX now points to Proofpoint (`pphosted.com`), not CenturyLink mail.",
+        "centurylink.net's DMARC is `p=reject`."
+    ],
+    "faq": [
+        {
+            "q": "What is the CenturyLink email MX record?",
+            "a": "centurylink.net publishes one MX, `mx.centurylink.net`, at priority 10. Legacy domains including `centurytel.net`, `qwest.net`, `embarqmail.com` and `myctl.net` use the same host."
+        },
+        {
+            "q": "What happened to q.com email addresses?",
+            "a": "On 21 October 2025 CenturyLink moved `@q.com` addresses to `@myctl.net`, keeping the same username, mail and password. q.com stopped sending and receiving, and forwarded incoming mail to the new address until 31 December 2025."
+        },
+        {
+            "q": "What are the CenturyLink IMAP and SMTP servers?",
+            "a": "CenturyLink lists `mail.centurylink.net` (IMAP, port 993, SSL), `pop.centurylink.net` (POP, port 995, SSL) and `smtp.centurylink.net` (SMTP, port 587, TLS). The same settings apply to centurytel.net, embarqmail.com, qwest.net and the other legacy domains."
+        }
+    ],
+    "sources": [
+        "https://www.centurylink.com/home/help/internet/email/how-to-set-up-your-email-server-settings-to-go-through-pop-and-smtp.html",
+        "https://www.centurylink.com/home/help/internet/email/migration-help.html"
+    ]
+}

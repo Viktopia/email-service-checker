@@ -24,6 +24,7 @@ import { DATASET_FILES, type DatasetKind, parseDatasetText, SHARD_KEY } from '..
 import { CATEGORY_LABEL, PROVIDERS, providerSlug } from '../src/providers.ts';
 import type { Provider } from '../src/types.ts';
 import { GUIDES, type Guide, guideUrl } from './guides.ts';
+import { PROFILES, type ProviderProfile } from './provider-profiles.ts';
 import { type Faq, TOOLS, type ToolPage, toolUrl } from './tools.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -187,7 +188,11 @@ function escapeHtml(s: string): string {
 
 function render(vars: Record<string, string>): string {
     let html = TEMPLATE;
-    const all = { NAV: navHtml(new URL(vars.CANONICAL ?? SITE_ORIGIN).pathname), ...vars };
+    const all = {
+        NAV: navHtml(new URL(vars.CANONICAL ?? SITE_ORIGIN).pathname),
+        ROBOTS: 'index, follow, max-image-preview:large, max-snippet:-1',
+        ...vars,
+    };
     for (const [k, v] of Object.entries(all)) html = html.replaceAll(`{{${k}}}`, v);
     html = html.replaceAll('{{YEAR}}', YEAR);
     return html;
@@ -486,30 +491,23 @@ const HOMEPAGE_LD = JSON.stringify({
 function providerJsonLd(p: Provider): string {
     const slug = providerSlug(p);
     const url = `${SITE_ORIGIN}/provider/${slug}/`;
+    const profile = PROFILES.get(slug);
     return JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
             PUBLISHER_LD,
             WEBSITE_LD,
-            {
-                '@type': 'BreadcrumbList',
-                '@id': `${url}#breadcrumb`,
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'Email Service Checker',
-                        item: `${SITE_ORIGIN}/`,
-                    },
-                    { '@type': 'ListItem', position: 2, name: p.name, item: url },
-                ],
-            },
+            breadcrumbLd(url, [
+                { name: 'Providers', url: PROVIDERS_URL },
+                { name: p.name, url },
+            ]),
+            ...(profile?.faq.length ? [faqLd(url, profile.faq)] : []),
             {
                 '@type': 'WebPage',
                 '@id': `${url}#webpage`,
                 url,
                 name: `${p.name} — ${CATEGORY_LABEL[p.category]}`,
-                description: describeProvider(p),
+                description: providerDescription(p),
                 inLanguage: 'en',
                 isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
                 // WebPage.breadcrumb is the property that ties the two
@@ -526,6 +524,16 @@ function providerJsonLd(p: Provider): string {
         ],
     });
 }
+
+const PROVIDERS_URL = `${SITE_ORIGIN}/provider/`;
+const CATEGORY_ORDER: ReadonlyArray<Provider['category']> = [
+    'mailbox',
+    'consumer',
+    'gateway',
+    'forwarder',
+    'relay',
+    'parking',
+];
 
 const CATEGORY_DESCRIPTION: Record<Provider['category'], string> = {
     mailbox:
@@ -554,8 +562,35 @@ function describeProvider(p: Provider): string {
     return `${p.name} MX records end in ${p.matchers.map((m) => `.${m}`).join(', ')}. ${p.name} is ${categoryArticle(p.category)} ${label}.`;
 }
 
+// The meta description. With a profile, the templated MX sentence is followed
+// by the first sentence of the summary, so no two pages share a description.
+function providerDescription(p: Provider): string {
+    const lead = describeProvider(p);
+    const profile = PROFILES.get(providerSlug(p));
+    if (!profile?.summary.length) return lead;
+    const first = plain(profile.summary[0]!).match(/^.*?[.!?](?=\s|$)/)?.[0] ?? '';
+    return first ? `${lead} ${first}` : lead;
+}
+
+/** Strips the `backtick` markup profiles use for hostnames, for meta tags and JSON-LD. */
+function plain(s: string): string {
+    return s.replace(/`([^`]+)`/g, '$1');
+}
+
+/** Escapes profile text and renders its `backtick` spans as code. */
+function inline(s: string): string {
+    return escapeHtml(s).replace(/`([^`]+)`/g, '<code class="break-all">$1</code>');
+}
+
+// The neighbours that follow this provider in its category, wrapping round.
+// It used to be the first eight of the category on every page, so the same
+// eight providers collected every link and the rest had none: their pages
+// were reachable only from the sitemap.
 function relatedProviders(p: Provider, limit = 8): Provider[] {
-    return PROVIDERS.filter((o) => o.category === p.category && o.name !== p.name).slice(0, limit);
+    const same = PROVIDERS.filter((o) => o.category === p.category);
+    const i = same.findIndex((o) => o.name === p.name);
+    const rotated = [...same.slice(i + 1), ...same.slice(0, i)];
+    return rotated.slice(0, limit);
 }
 
 // Providers that people routinely conflate, where landing on the wrong page
@@ -586,8 +621,94 @@ function confusableNote(slug: string): string {
             </div>`;
 }
 
+function profileBody(p: Provider, profile: ProviderProfile): string {
+    const block = (eyebrow: string, body: string) => `
+            <div class="flex flex-col gap-2">
+                <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+                ${body}
+            </div>`;
+    const parts: string[] = [];
+    parts.push(
+        `<div class="flex flex-col gap-3">${profile.summary
+            .map((para) => `<p class="text-ink-muted text-[0.95rem]">${inline(para)}</p>`)
+            .join('')}</div>`,
+    );
+    if (profile.facts.length)
+        parts.push(
+            block(
+                `${p.name} at a glance`,
+                `<dl class="profile-facts">${profile.facts
+                    .map((f) => `<dt>${escapeHtml(f.label)}</dt><dd>${inline(f.value)}</dd>`)
+                    .join('')}</dl>`,
+            ),
+        );
+    if (profile.mx)
+        parts.push(`
+            <div class="flex flex-col gap-2">
+                <table class="mx-table">
+                    <caption class="eyebrow">${escapeHtml(p.name)} MX records</caption>
+                    <thead><tr><th scope="col" class="mx-prio">Priority</th><th scope="col">Mail server</th></tr></thead>
+                    <tbody>${profile.mx.records
+                        .map(
+                            (r) =>
+                                `<tr><td class="mx-prio">${r.priority ?? '–'}</td><td class="break-all">${escapeHtml(r.host)}</td></tr>`,
+                        )
+                        .join('')}</tbody>
+                </table>
+                <p class="text-ink-muted text-sm">${inline(profile.mx.context)}</p>
+            </div>`);
+    if (profile.spf || profile.dkim) {
+        const rows: string[] = [];
+        if (profile.spf)
+            rows.push(
+                `<dt>SPF</dt><dd>${/\s/.test(plain(profile.spf)) ? inline(profile.spf) : `<code class="break-all">${escapeHtml(plain(profile.spf))}</code>`}</dd>`,
+            );
+        if (profile.dkim) rows.push(`<dt>DKIM</dt><dd>${inline(profile.dkim)}</dd>`);
+        parts.push(block('Sending authentication', `<dl class="profile-facts">${rows.join('')}</dl>`));
+    }
+    if (profile.notes.length)
+        parts.push(
+            block(
+                'Worth knowing',
+                `<ul class="flex flex-col gap-2 text-ink-muted text-[0.95rem] list-disc pl-5">${profile.notes
+                    .map((n) => `<li>${inline(n)}</li>`)
+                    .join('')}</ul>`,
+            ),
+        );
+    if (profile.setupDocs)
+        parts.push(
+            `<p class="text-sm"><a href="${escapeHtml(profile.setupDocs)}" target="_blank" rel="noopener">${escapeHtml(p.name)} setup documentation →</a></p>`,
+        );
+    parts.push(
+        block(
+            `${p.name} — common questions`,
+            profile.faq
+                .map(
+                    ({ q, a }) => `
+                <div class="flex flex-col gap-1">
+                    <h3 class="text-ink font-semibold text-[1rem]">${escapeHtml(q)}</h3>
+                    <p class="text-ink-muted text-[0.95rem]">${inline(a)}</p>
+                </div>`,
+                )
+                .join(''),
+        ),
+    );
+    parts.push(`
+            <details class="text-sm text-ink-muted">
+                <summary class="cursor-pointer">Sources</summary>
+                <ul class="flex flex-col gap-1 pt-2">${profile.sources
+                    .map(
+                        (u) =>
+                            `<li class="break-all"><a href="${escapeHtml(u)}" target="_blank" rel="noopener nofollow">${escapeHtml(u)}</a></li>`,
+                    )
+                    .join('')}</ul>
+            </details>`);
+    return parts.join('\n');
+}
+
 function profileSection(p: Provider): string {
     const slug = providerSlug(p);
+    const profile = PROFILES.get(slug);
     const related = relatedProviders(p);
     const matchersList = p.matchers
         .map(
@@ -601,6 +722,7 @@ function profileSection(p: Provider): string {
                 <ul class="flex flex-wrap gap-2">
                     ${related.map((r) => `<li><a class="btn-ghost text-xs" href="/provider/${providerSlug(r)}/">${escapeHtml(r.name)}</a></li>`).join('')}
                 </ul>
+                <p class="text-sm"><a href="/provider/#${escapeHtml(p.category)}">All ${escapeHtml(CATEGORY_LABEL[p.category].toLowerCase())}s →</a></p>
             </div>`
         : '';
     return `
@@ -615,6 +737,7 @@ function profileSection(p: Provider): string {
             </div>
 
             <p class="text-ink-muted" itemprop="description">${escapeHtml(describeProvider(p))}</p>
+${profile ? profileBody(p, profile) : ''}
 
             <div class="flex flex-col gap-2">
                 <p class="eyebrow">What is ${categoryArticle(p.category)} ${escapeHtml(CATEGORY_LABEL[p.category].toLowerCase())}?</p>
@@ -679,7 +802,7 @@ function homeContentSection(): string {
                 <li>The tool resolves the domain's MX records over DNS and matches them against 160+ known providers.</li>
                 <li>You get the provider name, its category — mailbox, gateway, forwarder, or relay — and the raw MX records as evidence.</li>
             </ol>
-            <p class="text-ink-muted text-[0.95rem]">If you would rather read the records than the verdict, the <a href="/mx-lookup/">MX lookup</a> shows the same result with the mail exchangers and their priorities up front.</p>
+            <p class="text-ink-muted text-[0.95rem]">If you would rather read the records than the verdict, the <a href="/mx-lookup/">MX lookup</a> shows the same result with the mail exchangers and their priorities up front. To see which services it can name, browse <a href="/provider/">all ${PROVIDERS.length} providers</a>.</p>
         </section>
 
         <section class="card p-6 sm:p-8 flex flex-col gap-5" aria-labelledby="security-heading">
@@ -736,6 +859,14 @@ writeFileSync(
 
 // ---- 6. Emit per-provider pages ------------------------------------------
 
+const providerSlugs = new Set(PROVIDERS.map(providerSlug));
+for (const slug of PROFILES.keys()) {
+    if (!providerSlugs.has(slug)) {
+        console.error(`data/provider-profiles/${slug}.json has no matching provider in src/providers.ts`);
+        process.exit(1);
+    }
+}
+
 const seen = new Set<string>();
 for (const p of PROVIDERS) {
     const slug = providerSlug(p);
@@ -756,12 +887,19 @@ for (const p of PROVIDERS) {
         join(dir, 'index.html'),
         render({
             TITLE: title,
-            DESCRIPTION: `${describeProvider(p)} Check whether any domain uses it.`,
+            DESCRIPTION: PROFILES.get(slug)?.summary.length
+                ? providerDescription(p)
+                : `${describeProvider(p)} Check whether any domain uses it.`,
             CANONICAL: `${SITE_ORIGIN}/provider/${slug}/`,
             OG_TITLE: `${p.name} MX Records`,
-            OG_DESCRIPTION: describeProvider(p),
+            OG_DESCRIPTION: providerDescription(p),
             JSON_LD: providerJsonLd(p),
-            BREADCRUMBS: breadcrumbHtml([{ name: 'Home', href: '/' }, { name: p.name }]),
+            ...(PROFILES.get(slug)?.noindex ? { ROBOTS: 'noindex, follow' } : {}),
+            BREADCRUMBS: breadcrumbHtml([
+                { name: 'Home', href: '/' },
+                { name: 'Providers', href: '/provider/' },
+                { name: p.name },
+            ]),
             HERO_EYEBROW: escapeHtml(CATEGORY_LABEL[p.category]),
             HERO_TITLE: `${escapeHtml(p.name)} <em>MX records</em>`,
             HERO_LEDE: `${p.name} is ${categoryArticle(p.category)} ${CATEGORY_LABEL[p.category].toLowerCase()}. Type any domain below to see if its email runs through ${p.name}.`,
@@ -771,6 +909,62 @@ for (const p of PROVIDERS) {
         }),
     );
 }
+
+// ---- 6a. Emit the provider index --------------------------------------------
+
+// Every provider page linked from one place, grouped by category. Before this
+// existed most provider pages had no plain-HTML link pointing at them at all:
+// the result card links to them, but only after a lookup runs in JavaScript.
+writeFileSync(
+    join(DIST, 'provider', 'index.html'),
+    render({
+        TITLE: `Email Providers by MX Record: ${PROVIDERS.length} Services | Email Service Checker`,
+        DESCRIPTION: `The ${PROVIDERS.length} mailbox providers, consumer mail services, security gateways, forwarders and email APIs this checker recognises from a domain's MX records, with the hostnames that identify each one.`,
+        CANONICAL: PROVIDERS_URL,
+        OG_TITLE: 'Email providers by MX record',
+        OG_DESCRIPTION: `Every service the checker recognises, and the MX hostnames that identify it.`,
+        JSON_LD: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+                PUBLISHER_LD,
+                WEBSITE_LD,
+                breadcrumbLd(PROVIDERS_URL, [{ name: 'Providers', url: PROVIDERS_URL }]),
+                {
+                    '@type': 'CollectionPage',
+                    '@id': `${PROVIDERS_URL}#webpage`,
+                    url: PROVIDERS_URL,
+                    name: 'Email providers by MX record',
+                    inLanguage: 'en',
+                    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+                    breadcrumb: { '@id': `${PROVIDERS_URL}#breadcrumb` },
+                },
+            ],
+        }),
+        BREADCRUMBS: breadcrumbHtml([{ name: 'Home', href: '/' }, { name: 'Providers' }]),
+        HERO_EYEBROW: 'Providers',
+        HERO_TITLE: 'Email providers <em>by MX record</em>',
+        HERO_LEDE: `The ${PROVIDERS.length} services this checker recognises. Each page lists the MX hostnames that give the service away.`,
+        TOOL_SECTION: '',
+        PROFILE_SECTION: '',
+        CONTENT_SECTION: CATEGORY_ORDER.map((c) => {
+            const list = PROVIDERS.filter((p) => p.category === c);
+            return `
+        <section id="${c}" class="card p-6 sm:p-8 flex flex-col gap-4" aria-labelledby="${c}-heading">
+            <div class="flex flex-col gap-1">
+                <p class="eyebrow">${list.length} services</p>
+                <h2 id="${c}-heading" class="display-name">${escapeHtml(CATEGORY_LABEL[c])}s</h2>
+            </div>
+            <p class="text-ink-muted text-[0.95rem]">${escapeHtml(CATEGORY_DESCRIPTION[c])}</p>
+            <ul class="flex flex-wrap gap-2">${list
+                .map(
+                    (p) =>
+                        `<li><a class="btn-ghost text-xs" href="/provider/${providerSlug(p)}/">${escapeHtml(p.name)}</a></li>`,
+                )
+                .join('')}</ul>
+        </section>`;
+        }).join(''),
+    }),
+);
 
 // ---- 6b. Emit the MX lookup page -----------------------------------------
 
@@ -1162,6 +1356,11 @@ for (const g of GUIDES) {
 // template, so their content changes when one of those is committed. The
 // homepage additionally carries the FAQ, which lives in this script.
 const PROVIDERS_MODIFIED = gitLastModified('src/providers.ts', 'index.html', 'src/styles.css');
+// A provider page also changes when its profile does.
+const providerModified = (slug: string): string =>
+    PROFILES.has(slug)
+        ? [PROVIDERS_MODIFIED, gitLastModified(`data/provider-profiles/${slug}.json`)].sort().at(-1)!
+        : PROVIDERS_MODIFIED;
 const HOMEPAGE_MODIFIED = gitLastModified(
     'src/providers.ts',
     'index.html',
@@ -1186,11 +1385,13 @@ const sitemapUrls = [
         change: 'monthly',
         lastmod: GUIDES_MODIFIED,
     })),
-    ...PROVIDERS.map((p) => ({
+    { loc: PROVIDERS_URL, priority: '0.7', change: 'monthly', lastmod: PROVIDERS_MODIFIED },
+    // noindex pages stay out: listing a URL in the sitemap asks for it to be indexed.
+    ...PROVIDERS.filter((p) => !PROFILES.get(providerSlug(p))?.noindex).map((p) => ({
         loc: `${SITE_ORIGIN}/provider/${providerSlug(p)}/`,
         priority: '0.7',
         change: 'monthly',
-        lastmod: PROVIDERS_MODIFIED,
+        lastmod: providerModified(providerSlug(p)),
     })),
 ];
 
@@ -1248,6 +1449,7 @@ open free-mailbox (${datasetCounts.free.toLocaleString('en-US')} domains) and di
 ## Pages
 
 - [Home — email domain checker](${SITE_ORIGIN}/): the checker itself. Enter a domain or email address to see which provider handles its mail, whether it is a free or disposable mailbox domain, and whether it can receive email, plus answers to common questions about finding a domain's email provider.
+- [All providers](${PROVIDERS_URL}): every service the checker recognises, grouped by category.
 - [MX lookup](${MX_URL}): the same lookup read records-first, listing every mail exchanger with its priority and checking that each can receive mail, plus answers to common questions about MX records.
 
 ## Email security tools

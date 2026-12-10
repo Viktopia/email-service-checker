@@ -1,0 +1,59 @@
+{
+    "slug": "mail-ru",
+    "summary": [
+        "Mail.ru is a Russian free email service operated by VK (the company was called Mail.ru Group until October 2021) from Moscow. The business started under Port.ru in 1998 and has traded as Mail.ru since 2001. The sister domains `inbox.ru`, `list.ru` and `bk.ru` run on the same platform as `@mail.ru`. Ukraine has blocked access to Mail.ru since 2017, and in 2023 a Moscow court fined VK over a data leak affecting Mail.ru users.",
+        "Inbound mail for `mail.ru`, `inbox.ru`, `list.ru` and `bk.ru` goes to one MX host, `mxs.mail.ru`. The SPF record redirects to `_spf.mail.ru`, a long list of VK IPv4 ranges ending in `~all`. Mail.ru signs mail with several DKIM selectors (`mail2`, `mail3`, `mail4`)."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "VK (formerly Mail.ru Group)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Moscow, Russia"
+        },
+        {
+            "label": "Trading as Mail.ru since",
+            "value": "2001 (parent Port.ru founded 1998)"
+        },
+        {
+            "label": "Sister domains",
+            "value": "inbox.ru, list.ru, bk.ru"
+        }
+    ],
+    "mx": {
+        "context": "What mail.ru publishes (checked 2026-12-10); inbox.ru, list.ru and bk.ru publish the same single host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mxs.mail.ru"
+            }
+        ]
+    },
+    "spf": "mail.ru publishes `v=spf1 redirect=_spf.mail.ru`; `_spf.mail.ru` is a list of VK `ip4:` ranges ending in `~all`.",
+    "dkim": "Selectors `mail2`, `mail3` and `mail4` are published as TXT records under `mail.ru`'s `_domainkey` zone. `mail4` holds a 2048-bit key; `mail2` and `mail3` hold 1024-bit keys. mail.ru's DMARC policy is `p=reject`.",
+    "setupDocs": "https://help.mail.ru/mail/mailer/popsmtp",
+    "notes": [
+        "Client settings per Mail.ru help: IMAP `imap.mail.ru` 993, POP3 `pop.mail.ru` 995, SMTP `smtp.mail.ru` 465, all SSL/TLS. Third-party apps need a separate app password.",
+        "The operator renamed itself from Mail.ru Group to VK in October 2021; the mail brand stayed Mail.ru."
+    ],
+    "faq": [
+        {
+            "q": "What are the Mail.ru MX records?",
+            "a": "mail.ru publishes a single MX, `mxs.mail.ru`, at priority 10. The sister domains `inbox.ru`, `list.ru` and `bk.ru` use the same host."
+        },
+        {
+            "q": "What are the Mail.ru IMAP and SMTP settings?",
+            "a": "Mail.ru's help pages list `imap.mail.ru` on port 993 and `smtp.mail.ru` on port 465, both SSL/TLS. POP3 is `pop.mail.ru` on port 995. Mail.ru asks you to create an app-specific password before connecting a third-party client."
+        },
+        {
+            "q": "Who owns Mail.ru?",
+            "a": "Mail.ru is run by VK, the Moscow-based company that was called Mail.ru Group until it renamed itself in October 2021. VK also runs the VKontakte social network."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Mail.ru",
+        "https://help.mail.ru/mail/mailer/popsmtp"
+    ]
+}

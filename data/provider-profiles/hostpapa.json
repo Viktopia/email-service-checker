@@ -1,0 +1,56 @@
+{
+    "slug": "hostpapa",
+    "summary": [
+        "HostPapa is a privately owned web hosting company in Burlington, Ontario, Canada. Jamie Opalchuk founded it in 2006. It sells shared, reseller, VPS, managed WordPress and dedicated hosting, and has grown through acquisitions such as Lunarpages in 2020, Deluxe Corporation's hosting business in 2023 and Ingram Micro's CloudBlue unit in 2025. For email it sells mailboxes bundled with cPanel hosting, its own Basic/Advanced Email, and resold Microsoft 365 and Google Workspace.",
+        "A HostPapa domain rarely shows HostPapa in its MX records. On shared and reseller cPanel plans, the MX is the customer's own `mail.<domain>`, an A record pointing at the hosting server's IP, with SPF `include:relay.mailchannels.net` because outbound mail is relayed through MailChannels. Basic and Advanced Email run on Tucows/OpenSRS infrastructure, so the MX is `mx.<domain>.cust.a.hostedemail.com` with SPF `include:_spf.hostedemail.com`. Microsoft 365 and Google Workspace customers publish those platforms' standard records."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "HostPapa (privately owned)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Burlington, Ontario, Canada"
+        },
+        {
+            "label": "Founded",
+            "value": "2006, by Jamie Opalchuk"
+        }
+    ],
+    "mx": {
+        "context": "What a domain on HostPapa Basic or Advanced Email publishes, per HostPapa's mail records guide; <domain> is the customer's own domain. On shared and reseller cPanel hosting, the MX is instead 0 mail.<domain>, pointing at the server IP from the welcome email.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "mx.<domain>.cust.a.hostedemail.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.hostedemail.com (Basic/Advanced Email). cPanel hosting uses `v=spf1 +a +mx +ip4:<server IP> include:relay.mailchannels.net ~all`.",
+    "dkim": "For Basic and Advanced Email (PapaMail), DKIM keys are created by HostPapa support on request through a ticket. For Microsoft 365, the usual `selector1`/`selector2._domainkey` CNAMEs to `onmicrosoft.com` apply.",
+    "setupDocs": "https://www.hostpapa.com/knowledgebase/mail-records-setup-for-various-hostpapa-email-services/",
+    "notes": [
+        "Domains on HostPapa's nameservers get these records automatically. The manual steps apply only when DNS is hosted elsewhere.",
+        "HostPapa files its Basic/Advanced Email records under 'Legacy HostPapa Email' in its knowledge base.",
+        "hostpapa.com itself receives mail through Google (`smtp.google.com`)."
+    ],
+    "faq": [
+        {
+            "q": "Why don't I see HostPapa in my domain's MX records?",
+            "a": "HostPapa doesn't use a HostPapa-branded MX hostname. cPanel hosting points MX to mail.yourdomain.com, which resolves to the server IP. Basic/Advanced Email points to mx.yourdomain.com.cust.a.hostedemail.com, which is Tucows/OpenSRS infrastructure. Microsoft 365 and Google Workspace use their own MX hosts."
+        },
+        {
+            "q": "Why does my HostPapa SPF record include relay.mailchannels.net?",
+            "a": "HostPapa sends outbound mail from shared and reseller hosting through MailChannels' SMTP relay to filter spam. Its recommended cPanel SPF record is \"v=spf1 +a +mx +ip4:<server IP> include:relay.mailchannels.net ~all\"."
+        },
+        {
+            "q": "What are the DNS records for HostPapa Basic or Advanced Email?",
+            "a": "MX 0 mx.yourdomain.com.cust.a.hostedemail.com, a CNAME from mail.yourdomain.com to mail.yourdomain.com.cust.a.hostedemail.com, and SPF \"v=spf1 include:_spf.hostedemail.com ~all\". For a DKIM key, open a support ticket."
+        }
+    ],
+    "sources": [
+        "https://www.hostpapa.com/knowledgebase/mail-records-setup-for-various-hostpapa-email-services/",
+        "https://en.wikipedia.org/wiki/HostPapa"
+    ]
+}

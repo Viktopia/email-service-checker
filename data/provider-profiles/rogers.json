@@ -1,0 +1,56 @@
+{
+    "slug": "rogers",
+    "summary": [
+        "Rogers Yahoo! Mail is the email service for customers of Rogers Communications, the Toronto-based Canadian cable and wireless operator. Mailboxes on `rogers.com` are hosted by Yahoo and managed through the Rogers Yahoo! Member Centre. Since 3 April 2024 Rogers customers can no longer create new Rogers Yahoo! addresses, though Rogers says existing ones will continue to be supported. Rogers has also ended app-password generation, so third-party apps must support the Rogers Yahoo! sign-in.",
+        "In DNS, `rogers.com` publishes one MX, `mx-rogers.mail.am0.yahoodns.net`, a Rogers-specific host in Yahoo's network. Its SPF is `v=spf1 mx include:_ipspf.yahoo.com ~all`, and outgoing mail is signed with the Yahoo-style `s2048` selector. DMARC is only `p=none`. Rogers' corporate `rogers.ca` domain is a separate setup on Microsoft 365 (`rogers-ca.mail.protection.outlook.com`)."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Rogers Communications (mailboxes hosted by Yahoo)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Toronto, Canada"
+        },
+        {
+            "label": "New addresses",
+            "value": "Not available since 3 April 2024"
+        }
+    ],
+    "mx": {
+        "context": "What rogers.com itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-rogers.mail.am0.yahoodns.net"
+            }
+        ]
+    },
+    "spf": "rogers.com publishes `v=spf1 mx include:_ipspf.yahoo.com ~all`.",
+    "dkim": "rogers.com publishes a 2048-bit key under the Yahoo-style selector `s2048` (TXT at `s2048._domainkey.rogers.com`).",
+    "setupDocs": "https://www.rogers.com/email",
+    "notes": [
+        "Third-party guides give Yahoo's servers for Rogers mail: IMAP `imap.mail.yahoo.com` 993 SSL and SMTP `smtp.mail.yahoo.com` 465 SSL, with the full @rogers.com address as username. Rogers itself documents only app-based setup.",
+        "Former Shaw customers who became Rogers customers in 2023 kept their `@shaw.ca` mailboxes, which run on a separate platform."
+    ],
+    "faq": [
+        {
+            "q": "Why does rogers.com use Yahoo MX records?",
+            "a": "Rogers email is the Rogers Yahoo! Mail service, so the mailboxes are on Yahoo's platform. `rogers.com` publishes `mx-rogers.mail.am0.yahoodns.net` as its MX and includes `_ipspf.yahoo.com` in its SPF."
+        },
+        {
+            "q": "Can I still create a rogers.com email address?",
+            "a": "No. Rogers stopped creating new Rogers Yahoo! email addresses on 3 April 2024. Existing addresses are unaffected and Rogers says they will continue to be supported."
+        },
+        {
+            "q": "Can I use an app password for Rogers Yahoo Mail?",
+            "a": "No longer. Rogers says app-password generation is not available. To use a third-party mail app, pick a current version that supports the Rogers Yahoo! sign-in, or use the Yahoo Mail app or webmail."
+        }
+    ],
+    "sources": [
+        "https://www.rogers.com/support/internet/rogers-yahoo-mail-change-faq",
+        "https://www.rogers.com/email",
+        "https://en.wikipedia.org/wiki/Shaw_Communications"
+    ]
+}

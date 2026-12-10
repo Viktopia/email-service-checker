@@ -11,6 +11,7 @@
  *   - a page losing its JSON-LD, or emitting invalid JSON-LD
  *   - an unsubstituted {{PLACEHOLDER}} reaching production
  *   - a sitemap URL with no corresponding generated page
+ *   - a provider page that no other page links to
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -19,6 +20,7 @@ import { type ConsumerShard, SHARD_BASE_PATH, SHARD_COUNT, shardIdFor } from '..
 import { DATASET_FILES, type DatasetKind, parseDatasetText, SHARD_KEY } from '../src/datasets.ts';
 import { PROVIDERS, providerSlug } from '../src/providers.ts';
 import { GUIDES, guideUrl } from './guides.ts';
+import { PROFILES } from './provider-profiles.ts';
 import { TOOLS, toolUrl } from './tools.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -92,7 +94,10 @@ const STANDALONE_PAGES = [
     ...TOOLS.map((t) => toolUrl(t.slug)),
     '/guides/',
     ...GUIDES.map((g) => guideUrl(g.slug)),
+    '/provider/',
 ];
+
+const isNoindex = (slug: string) => PROFILES.get(slug)?.noindex === true;
 
 const pages = [
     ...STANDALONE_PAGES.map((p) => join(p.replace(/^\//, ''), 'index.html')),
@@ -203,7 +208,7 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
 // The standalone pages + one page per provider.
 check(
     'sitemap lists every standalone page and every provider',
-    locs.length === PROVIDERS.length + STANDALONE_PAGES.length,
+    locs.length === PROVIDERS.filter((p) => !isNoindex(providerSlug(p))).length + STANDALONE_PAGES.length,
     `${locs.length} URLs`,
 );
 for (const path of STANDALONE_PAGES) {
@@ -263,6 +268,54 @@ for (const p of PROVIDERS) {
 const ORIGIN = new URL(locs[0]!).origin;
 for (const path of STANDALONE_PAGES) {
     check(`llms.txt lists ${path}`, llms.includes(`${ORIGIN}${path})`));
+}
+
+// ---- Provider pages: discoverability and indexing ---------------------------
+
+// Static links only. The result card links to providers too, but only once a
+// lookup has run in JavaScript, which a crawler cannot be relied on to do.
+// Provider pages with no links at all were the ones search engines crawled and
+// then declined to index.
+const inbound = new Map<string, Set<string>>();
+for (const page of pages) {
+    const path = join(DIST, page);
+    if (!existsSync(path)) continue;
+    const from = `/${page.replace(/index\.html$/, '')}`;
+    for (const m of readFileSync(path, 'utf8').matchAll(/href="(\/provider\/[^"#?]+\/)"/g)) {
+        if (m[1] === from) continue;
+        const set = inbound.get(m[1]!) ?? new Set<string>();
+        set.add(from);
+        inbound.set(m[1]!, set);
+    }
+}
+const underLinked = PROVIDERS.map((p) => `/provider/${providerSlug(p)}/`).filter(
+    (u) => (inbound.get(u)?.size ?? 0) < 2,
+);
+check(
+    'every provider page is linked from at least two other pages',
+    underLinked.length === 0,
+    underLinked.slice(0, 5).join(', '),
+);
+
+for (const p of PROVIDERS) {
+    const slug = providerSlug(p);
+    const html = readFileSync(join(DIST, 'provider', slug, 'index.html'), 'utf8');
+    const robots = html.match(/<meta name="robots"\s+content="([^"]+)"/)?.[1] ?? '';
+    if (isNoindex(slug)) {
+        check(`${p.name} is noindex`, robots.startsWith('noindex'), robots);
+        check(`${p.name} is not in the sitemap`, !locs.some((l) => l.endsWith(`/provider/${slug}/`)));
+    } else {
+        check(`${p.name} is indexable`, robots.startsWith('index'), robots);
+    }
+    const profile = PROFILES.get(slug);
+    if (profile && !profile.noindex) {
+        check(
+            `${p.name} renders its profile`,
+            html.includes(
+                profile.faq[0]!.q.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;'),
+            ),
+        );
+    }
 }
 
 // ---- Result ---------------------------------------------------------------

@@ -1,0 +1,61 @@
+{
+    "slug": "freenet",
+    "summary": [
+        "freenet Mail is the email service of freenet, the Büdelsdorf-based German telecom group formed when freenet.de merged with mobilcom in 2007. The group mainly sells mobile contracts, and the mail service is a side business. It offers a free ad-funded tier (freeMail, 1 GB) and paid ad-free plans (proMail and premiumMail) on the `freenet.de` domain. In January 2026 webmail moved to `mail.freenet.de`, a change freenet said affected more than 10 million users.",
+        "One hostname does everything: `freenet.de`'s only MX is `mx.freenet.de` at priority 1, and freenet's settings page lists the same `mx.freenet.de` as both the IMAP and SMTP server for mail clients. The SPF record redirects to `_spf.freenet.de`, which authorises the `mout.freenet.de` relays and freenet's own IPv4/IPv6 blocks and ends in `-all`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "freenet group (freenet AG)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Büdelsdorf, Germany"
+        },
+        {
+            "label": "Free tier",
+            "value": "freeMail: 1 GB mail, ad-funded"
+        },
+        {
+            "label": "Webmail",
+            "value": "mail.freenet.de (since January 2026)"
+        }
+    ],
+    "mx": {
+        "context": "What freenet.de itself publishes (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mx.freenet.de"
+            }
+        ]
+    },
+    "spf": "freenet.de publishes `v=spf1 redirect=_spf.freenet.de`; `_spf.freenet.de` lists `a:mout.freenet.de`, `a:mout-bounce.freenet.de`, `a:mout-forward.freenet.de` and freenet IP ranges, ending in `-all`.",
+    "dkim": null,
+    "setupDocs": "https://kundenservice.freenet.de/faq/e-mail-client-mail/einstellungen-serverdaten-fuer-alle-e-mail-programme/",
+    "notes": [
+        "Client settings: IMAP and SMTP both use `mx.freenet.de`; IMAP 993 (SSL/TLS) or 143 (STARTTLS), SMTP 465 (SSL/TLS) or 587 (STARTTLS), with SMTP auth and the full address as username.",
+        "freenet.de publishes DMARC `p=quarantine`."
+    ],
+    "faq": [
+        {
+            "q": "What is the freenet.de MX record?",
+            "a": "freenet.de publishes one MX record, `mx.freenet.de`, at priority 1. Mail clients use the same hostname for IMAP and SMTP."
+        },
+        {
+            "q": "What are the freenet Mail IMAP and SMTP settings?",
+            "a": "freenet's help pages give `mx.freenet.de` as both the IMAP and SMTP server. Use IMAP on port 993 (SSL/TLS) or 143 (STARTTLS) and SMTP on port 465 (SSL/TLS) or 587 (STARTTLS), with SMTP authentication on and your full address as the username. freenet recommends IMAP over POP3 and asks you not to use IP addresses or alternative hostnames."
+        },
+        {
+            "q": "Where do I log in to freenet Mail now?",
+            "a": "Since 29 January 2026 the freenet Mailbox is at `mail.freenet.de`, not the main `www.freenet.de` portal. Addresses, passwords and stored mail stayed the same; only bookmarks and saved logins need updating."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Freenet_AG",
+        "https://kundenservice.freenet.de/faq/e-mail-client-mail/einstellungen-serverdaten-fuer-alle-e-mail-programme/",
+        "https://email.freenet.de/impressum/index.html",
+        "https://www.netzwelt.de/news/249882-ueber-10-millionen-nutzer-betroffen-freenet-fuehrt-grosse-aenderung.html"
+    ]
+}

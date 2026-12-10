@@ -1,0 +1,64 @@
+{
+    "slug": "addy-io",
+    "summary": [
+        "addy.io, called AnonAddy until its rebrand on 9 August 2023, is an open-source email forwarding service. UK web developer Will Browning runs it without venture funding. Users create aliases that forward to their real inbox, and paid plans can also reply or send from them. The free plan has aliases on the shared `anonaddy.me` and `anonaddy.com` domains or a username subdomain such as `johndoe.anonaddy.com`, with 10 MB of bandwidth a month. The main server is with Greenhost in Amsterdam, and a backup mail server is with UpCloud in Warsaw.",
+        "addy.io's custom-domain guide still uses hostnames from the old name: MX `mail.anonaddy.me` (10) and `mail2.anonaddy.me` (20), SPF `include:spf.anonaddy.me`, and DKIM CNAMEs `dk1` and `dk2` pointing into `anonaddy.me`. The `addy.io` domain itself uses newer names, `mx1.addy.io` and `mx2.addy.io`, which resolve to the same two IPs (`213.108.105.57` and `185.70.196.149`). Both sets of names point to the same servers."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Will Browning (independent developer, UK)"
+        },
+        {
+            "label": "Formerly known as",
+            "value": "AnonAddy (renamed 9 August 2023)"
+        },
+        {
+            "label": "Hosting",
+            "value": "Greenhost, Amsterdam; backup MX at UpCloud, Warsaw"
+        },
+        {
+            "label": "Free tier",
+            "value": "Unlimited standard aliases, 10 MB monthly bandwidth"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per addy.io's 'Adding a custom domain' help page. addy.io itself publishes `mx1.addy.io` (10) and `mx2.addy.io` (20), which resolve to the same IPs (checked 2026-12-10).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.anonaddy.me"
+            },
+            {
+                "priority": 20,
+                "host": "mail2.anonaddy.me"
+            }
+        ]
+    },
+    "spf": "include:spf.anonaddy.me",
+    "dkim": "Two CNAMEs, `dk1._domainkey` → `dk1._domainkey.anonaddy.me` and `dk2._domainkey` → `dk2._domainkey.anonaddy.me`. Both targets publish RSA keys. These records are needed only to send or reply from the domain.",
+    "setupDocs": "https://addy.io/help/adding-a-custom-domain/",
+    "notes": [
+        "The suggested DMARC record is `v=DMARC1; p=quarantine; adkim=s`.",
+        "addy.io asks for a one-off `aa-verify=` TXT record to prove domain ownership. You can remove it once the domain is added."
+    ],
+    "faq": [
+        {
+            "q": "What are the addy.io MX records for a custom domain?",
+            "a": "addy.io's guide lists `mail.anonaddy.me` at priority 10 and `mail2.anonaddy.me` at priority 20. You only need these MX records to receive forwarded mail. SPF, DKIM and DMARC matter only if you send or reply from the domain."
+        },
+        {
+            "q": "Are AnonAddy and addy.io the same service?",
+            "a": "Yes. AnonAddy rebranded as addy.io on 9 August 2023. The `anonaddy.me` and `anonaddy.com` domains still work, and the DNS records in the setup guide still use `anonaddy.me` hostnames."
+        },
+        {
+            "q": "Why do some domains show mx1.addy.io instead of mail.anonaddy.me?",
+            "a": "Both hostnames point to the same servers: `mx1.addy.io` and `mail.anonaddy.me` resolve to `213.108.105.57`, and `mx2.addy.io` and `mail2.anonaddy.me` resolve to `185.70.196.149`. The `addy.io` names come from the rebrand, and the `anonaddy.me` names are the ones the setup guide still lists."
+        }
+    ],
+    "sources": [
+        "https://addy.io/help/adding-a-custom-domain/",
+        "https://addy.io/faq/",
+        "https://addy.io/blog/anonaddy-has-rebranded-as-addy-io/"
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "slug": "socketlabs",
+    "summary": [
+        "SocketLabs is a US email delivery company. It runs a cloud SMTP relay and injection API, and it also sells Hurricane MTA, an on-premises mail server. On 9 July 2026, Infobip, the communications platform headquartered in Croatia, announced it had acquired SocketLabs for undisclosed terms. Infobip said it would add SocketLabs' analytics to its own email deliverability tooling.",
+        "SocketLabs is a sending service, and its help center documents no inbound-parsing MX setup, so customer domains normally have no SocketLabs MX record. Its sending setup does show up in DNS: a DKIM CNAME `dkim._domainkey` → `dkim._domainkey.email-od.com`, and a custom bounce subdomain CNAMEd to `tracking.socketlabs.com`. `email-od.com` is also SocketLabs' default bounce domain and the SPF include (`include:email-od.com`). `socketlabs.com` itself receives mail through Cisco Secure Email (`iphmx.com`)."
+    ],
+    "facts": [
+        {
+            "label": "Parent company",
+            "value": "Infobip (acquisition announced 9 July 2026)"
+        },
+        {
+            "label": "Country",
+            "value": "United States"
+        },
+        {
+            "label": "Sending-infrastructure domain",
+            "value": "email-od.com"
+        }
+    ],
+    "mx": null,
+    "spf": "include:email-od.com (`email-od.com` publishes SocketLabs' sending ranges). SocketLabs' custom bounce domain article says you don't need to change your root SPF record: SPF is checked on a bounce subdomain CNAMEd to `tracking.socketlabs.com`, which publishes `v=spf1 include:email-od.com ~all`.",
+    "dkim": "A CNAME `dkim._domainkey.<domain>` → `dkim._domainkey.email-od.com` (selector `dkim`), per SocketLabs' CNAME DKIM Signing article. A TXT-based option with a customer-published key also exists.",
+    "setupDocs": "https://help.socketlabs.com/docs/custom-dkim-signing-feature",
+    "notes": [
+        "Infobip acquired SocketLabs in July 2026. As of 2026-12-10 the SocketLabs site and help center still run under the SocketLabs name.",
+        "The 'Inbound SMTP Gateway' in SocketLabs' docs is where customers submit outgoing mail. It is not an MX for receiving mail on customer domains."
+    ],
+    "faq": [
+        {
+            "q": "What is email-od.com?",
+            "a": "It is SocketLabs' sending-infrastructure domain. Its SPF record lists SocketLabs' outbound IP ranges, DKIM CNAMEs point to `dkim._domainkey.email-od.com`, and it is the default bounce domain when you haven't set up a custom bounce domain."
+        },
+        {
+            "q": "Does SocketLabs need MX records?",
+            "a": "Not for sending. SocketLabs' help center documents no MX setup for customer domains, so a domain that sends through SocketLabs keeps its normal mailbox provider's MX. The DNS records SocketLabs uses are the DKIM CNAME and the bounce-domain CNAME."
+        },
+        {
+            "q": "Who owns SocketLabs?",
+            "a": "Infobip. It announced the acquisition on 9 July 2026, and terms were not disclosed."
+        }
+    ],
+    "sources": [
+        "https://help.socketlabs.com/docs/custom-dkim-signing-feature",
+        "https://help.socketlabs.com/docs/custom-bounce-domains",
+        "https://help.socketlabs.com/docs/dns-authentication",
+        "https://help.socketlabs.com/docs/for-developers",
+        "https://help.socketlabs.com/docs/socketlabs-inbound-smtp-gateway-errors",
+        "https://www.socketlabs.com/",
+        "https://infobip.com/news/infobip-acquires-socketlabs"
+    ]
+}
