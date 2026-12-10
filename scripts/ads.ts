@@ -83,11 +83,11 @@ export const CREATIVES: readonly AdCreative[] = [
         cta: 'Try sbomify',
     },
     {
-        id: 'notipus-payment-alerts',
+        id: 'notipus-failed-payments',
         product: PRODUCTS.notipus,
-        headline: 'Know who just paid you',
-        body: 'Stripe and Shopify events in Slack, Teams or Telegram, enriched with the customer’s company and role.',
-        cta: 'Try Notipus',
+        headline: 'Hear about failed payments instantly',
+        body: 'Notipus alerts your sales and CS teams in Slack, Teams or Telegram the moment a customer’s payment fails.',
+        cta: 'Alert your team',
     },
     {
         id: 'sbomify-compliance',
@@ -97,11 +97,11 @@ export const CREATIVES: readonly AdCreative[] = [
         cta: 'Try sbomify',
     },
     {
-        id: 'notipus-email-badges',
+        id: 'notipus-new-customers',
         product: PRODUCTS.notipus,
-        headline: 'Spot disposable signups as they pay',
-        body: 'Payment alerts that flag free and disposable customer email domains, VIP accounts and churn risk.',
-        cta: 'Try Notipus',
+        headline: 'Know every new customer the moment they sign up',
+        body: 'Give sales and CS instant context on each new sign-up: company, contact, role, and whether the email is disposable.',
+        cta: 'Alert your team',
     },
 ];
 
