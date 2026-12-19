@@ -1,4 +1,73 @@
 {
     "slug": "improvmx",
-    "noindex": true
+    "summary": [
+        "ImprovMX is an email forwarding service for custom domains, run by ImprovMX Incorporated, a Delaware company. It dates its founding to 2013. Antoine Minoux and Cyril Nicodème bought it from its creator, Alexander Tereshkin, as an unmonetised side project for $5,000, then added a dashboard, aliases and SMTP sending on a freemium model. On 2 January 2025 they announced its sale to Matthew Tse, a site reliability engineer who is now owner and CEO; at that point it served more than 200,000 users and forwarded over 30 million emails a month. Its features include regex aliases, routing rules and webhooks, and paid plans can white-label the MX hostnames.",
+        "A domain forwarding through ImprovMX publishes `mx1.improvmx.com` at priority 10 and `mx2.improvmx.com` at 20, plus SPF `include:spf.improvmx.com`. ImprovMX asks for the SPF entry on the receiving domain because it rewrites the envelope sender of forwarded mail to that domain, so bounces come back to it. It adds its own DKIM signature as `improvmx.net` and keeps the sender's. Sending through its SMTP service needs two more CNAMEs, `dkimprovmx1._domainkey` and `dkimprovmx2._domainkey`. An ImprovMX MX means the domain's addresses are aliases; the mailbox they reach is hosted elsewhere."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "ImprovMX Incorporated (Delaware, USA)"
+        },
+        {
+            "label": "Owner",
+            "value": "Matthew Tse (sale announced 2 January 2025)"
+        },
+        {
+            "label": "Founded",
+            "value": "2013"
+        },
+        {
+            "label": "Hosting",
+            "value": "AWS, per ImprovMX's About page"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per ImprovMX's generic DNS configuration guide. Both hosts resolve to three addresses each (checked 2026-12-19). improvmx.com itself does not use them: its own MX is `smtp.google.com`, because the company's staff mail is on Google Workspace (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.improvmx.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.improvmx.com"
+            }
+        ]
+    },
+    "spf": "include:spf.improvmx.com",
+    "dkim": "Only needed for sending through ImprovMX SMTP: two CNAMEs, `dkimprovmx1._domainkey` → `dkimprovmx1.improvmx.com` and `dkimprovmx2._domainkey` → `dkimprovmx2.improvmx.com`. Both targets publish RSA keys (checked 2026-12-19). The records appear under the domain's DNS settings once an SMTP credential exists. Forwarded mail is signed separately as `improvmx.net`.",
+    "setupDocs": "https://improvmx.com/guides/generic-dns-configuration/",
+    "notes": [
+        "On paid plans a reseller such as a registrar can white-label the MX records, so customer domains point at hostnames under the reseller's own domain that route to ImprovMX. Those domains do not show `improvmx.com` in their MX at all.",
+        "`spf.improvmx.com` lists ImprovMX's sending addresses directly as `ip4` and `ip6` ranges, with no nested includes (checked 2026-12-19). In August 2026 ImprovMX said it had bought its own /24 IPv4 block and was moving outbound mail onto it.",
+        "Strict MX Verification, on by default, warns when another MX outranks ImprovMX. It should be switched off for split delivery with Google Workspace, Microsoft 365 or Zoho."
+    ],
+    "faq": [
+        {
+            "q": "What are the ImprovMX MX records?",
+            "a": "`mx1.improvmx.com` at priority 10 and `mx2.improvmx.com` at priority 20, both on the root of the domain (`@`). Delete any other MX records for the same name first, or some mail will go around ImprovMX."
+        },
+        {
+            "q": "What SPF record does ImprovMX need?",
+            "a": "`v=spf1 include:spf.improvmx.com ~all`. If the domain already has an SPF record, add `include:spf.improvmx.com` to it rather than publishing a second one. ImprovMX uses it to put your domain in the envelope sender of forwarded mail, so bounces return to ImprovMX."
+        },
+        {
+            "q": "Why doesn't improvmx.com use ImprovMX MX records itself?",
+            "a": "The company's own staff mailboxes are on Google Workspace, so `improvmx.com` publishes `smtp.google.com` as its MX. The `mx1` and `mx2.improvmx.com` hosts are for customer domains that forward through the service."
+        }
+    ],
+    "sources": [
+        "https://improvmx.com/guides/generic-dns-configuration/",
+        "https://improvmx.com/guides/adding-dkim-records/",
+        "https://improvmx.com/guides/why-does-improvmx-need-spf/",
+        "https://improvmx.com/guides/forwarded-emails-missing-dkim-signing/",
+        "https://improvmx.com/guides/white-label-mx-records/",
+        "https://improvmx.com/guides/strict-mx-verification/",
+        "https://improvmx.com/about/",
+        "https://improvmx.com/transparency/imprint/",
+        "https://improvmx.com/blog/improvmx-has-been-acquired/",
+        "https://improvmx.com/blog/taking-the-helm-the-next-chapter-of-improvmx/",
+        "https://improvmx.com/blog/our-own-ipv4-block/"
+    ]
 }

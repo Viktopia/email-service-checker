@@ -1,4 +1,59 @@
 {
     "slug": "bluehost",
-    "noindex": true
+    "summary": [
+        "Bluehost is a web host and domain registrar owned by Newfold Digital. Matt Heaton conceived it in 1996 but ran two other hosts, 50megs.com and 0catch.com, before starting Bluehost in 2003. Endurance International Group bought it in 2010. After Clearlake Capital bought Endurance, it merged Endurance's web presence division, which included Bluehost, HostGator and Domain.com, with Web.com in 2021 to form Newfold Digital. In June 2025 Newfold grouped its hosting brands as the Bluehost Group under Sachin Puri. WordPress.org lists Bluehost as a recommended host. Mailboxes come with its cPanel hosting, and it also sells Professional Email on Titan.",
+        "A Bluehost cPanel domain rarely shows the Bluehost name in its MX record. Bluehost's default record points the domain at itself with priority 0. Many domains publish `mail.<domain>` at 0 instead, which resolves to the account's `boxNNNN.bluehost.com` server. The SPF include depends on the account. Many existing domains carry `v=spf1 a mx ptr include:bluehost.com ?all`, while Bluehost's current guidance for shared and cloud hosting uses `include:websitewelcome.com`. Bluehost generates DKIM keys per server in cPanel's Email Deliverability tool. Professional Email uses `mx1.titan.email` at priority 10, `mx2.titan.email` at 20 and `include:spf.titan.email`."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Newfold Digital (since 2021)"
+        },
+        {
+            "label": "Founded",
+            "value": "2003, by Matt Heaton"
+        },
+        {
+            "label": "Previous owner",
+            "value": "Endurance International Group (2010–2021)"
+        }
+    ],
+    "mx": {
+        "context": "Bluehost's default cPanel Email MX, per its email DNS records article: the domain itself, at priority 0. In practice the customer domains sampled publish `mail.<domain>` at 0, which resolves to a numbered Bluehost server such as `box2394.bluehost.com`, checked 2026-12-19. Professional Email domains use `mx1.titan.email` (10) and `mx2.titan.email` (20) instead.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "<domain>"
+            }
+        ]
+    },
+    "spf": "include:bluehost.com (legacy `v=spf1 a mx ptr include:bluehost.com ?all`). Shared and cloud hosting are documented with `v=spf1 a mx include:websitewelcome.com ~all`, and Professional Email with `v=spf1 include:spf.titan.email ~all`.",
+    "dkim": "For cPanel Email there is no fixed DKIM value. In cPanel, open Email Deliverability, select the domain and choose 'Install The Suggested Record'. With DNS hosted elsewhere, copy that record to the DNS provider. Bluehost's Professional Email setup article lists no DKIM record.",
+    "setupDocs": "https://www.bluehost.com/help/article/bh-email-dns-email-services",
+    "notes": [
+        "The full cPanel SPF value is generated for each server, so copy the exact record shown under Email Deliverability rather than a generic one.",
+        "Bluehost's SPF article gives `v=spf1 a mx ptr include:Bluehost.com -all` as a stricter option for domains that send only through Bluehost, and describes the `?all` ending of the default record as neutral.",
+        "bluehost.com's own mail is hosted by Microsoft (`bluehost-com.mail.eo.outlook.com`, checked 2026-12-19), not on the `box` servers its customers use."
+    ],
+    "faq": [
+        {
+            "q": "What is Bluehost's MX record?",
+            "a": "For cPanel Email, Bluehost creates one MX record at `@` with priority 0 that points to your own domain, or on many accounts to `mail.yourdomain.com`. Both resolve to your hosting server. There is no shared Bluehost MX hostname to copy. For Professional Email, use `mx1.titan.email` (10) and `mx2.titan.email` (20)."
+        },
+        {
+            "q": "What SPF record should a Bluehost domain use?",
+            "a": "Bluehost's current shared and cloud example is `v=spf1 a mx include:websitewelcome.com ~all`. Many older domains carry `v=spf1 a mx ptr include:bluehost.com ?all`. The exact cPanel value is generated per server and shown under Email Deliverability. Professional Email uses `v=spf1 include:spf.titan.email ~all`."
+        },
+        {
+            "q": "How do I set up DKIM for Bluehost email?",
+            "a": "In cPanel, open Email Deliverability, select the domain and click 'Install The Suggested Record'. The key is generated for each server and domain, so there is no generic Bluehost DKIM value. If your DNS is hosted elsewhere, copy the record cPanel shows to that DNS provider."
+        }
+    ],
+    "sources": [
+        "https://www.bluehost.com/help/article/bh-email-dns-email-services",
+        "https://www.bluehost.com/help/article/dns-spf",
+        "https://www.bluehost.com/help/article/set-up-bluehost-professional-email-mx-and-txt-records",
+        "https://en.wikipedia.org/wiki/Bluehost",
+        "https://en.wikipedia.org/wiki/Newfold_Digital"
+    ]
 }

@@ -1,4 +1,75 @@
 {
     "slug": "daum-hanmail",
-    "noindex": true
+    "summary": [
+        "Daum Mail, long known as Hanmail, is the webmail of Daum, South Korea's second-largest internet portal. Daum Communications was founded on 16 February 1995 and launched Hanmail as a free webmail service in May 1997, two years before Daum became a full portal. Daum merged with Kakao in 2014. Kakao later split the portal off: from 1 December 2025 its subsidiary AXZ Corp. was listed as Daum's operator. The AI company Upstage signed a share-swap agreement with Kakao in January 2026 and completed its purchase of AXZ in May 2026. AXZ then renamed itself Daum Co., Ltd., announcing the change on 27 July 2026.",
+        "`hanmail.net` and `daum.net` publish the same four MX records, `mx1.hanmail.net` to `mx4.hanmail.net`, all at priority 10, on Korean address space. Both domains use the SPF record `v=spf1 include:_spf.daum.net include:_external_smtp.daum.net ~all`. The first include lists eleven Daum IPv4 ranges and a single host, and the second adds one more address. The DMARC policy is `p=none`, and aggregate reports go to an `axzcorp.com` mailbox, a trace of the 2025 spin-off still visible in DNS."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Daum Co., Ltd. (AXZ Corp. until 2026)"
+        },
+        {
+            "label": "Owner",
+            "value": "Upstage (acquisition completed May 2026)"
+        },
+        {
+            "label": "Launched",
+            "value": "May 1997 (as Hanmail)"
+        },
+        {
+            "label": "Mail domains",
+            "value": "hanmail.net, daum.net"
+        }
+    ],
+    "mx": {
+        "context": "What hanmail.net and daum.net publish (checked 2026-12-19); both domains list the same four hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.hanmail.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx2.hanmail.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx3.hanmail.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx4.hanmail.net"
+            }
+        ]
+    },
+    "spf": "Consumer service; hanmail.net and daum.net publish `v=spf1 include:_spf.daum.net include:_external_smtp.daum.net ~all` (checked 2026-12-19). `_external_smtp.daum.net` authorises the single address `23.251.224.159`.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Kakao says users keep signing in to Daum with their integrated Kakao accounts after the spin-off, so `@daum.net` and `@hanmail.net` addresses were not changed by the move to AXZ.",
+        "DMARC for both domains is `v=DMARC1; p=none; rua=mailto:dmarc_reports@axzcorp.com`, a monitoring-only policy."
+    ],
+    "faq": [
+        {
+            "q": "What are the hanmail.net MX records?",
+            "a": "`hanmail.net` publishes four MX records at priority 10: `mx1.hanmail.net`, `mx2.hanmail.net`, `mx3.hanmail.net` and `mx4.hanmail.net`. `daum.net` points to the same four hosts."
+        },
+        {
+            "q": "Who runs Daum Mail now?",
+            "a": "Kakao spun Daum off into its subsidiary AXZ Corp., which became the listed operator on 1 December 2025. Upstage completed its acquisition of AXZ in May 2026, and AXZ was renamed Daum Co., Ltd. in July 2026."
+        },
+        {
+            "q": "What SPF and DMARC records does daum.net use?",
+            "a": "SPF is `v=spf1 include:_spf.daum.net include:_external_smtp.daum.net ~all`, a soft-fail policy covering Daum's own IP ranges. DMARC is `p=none`, so receivers report on failures but are not asked to reject them."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Daum_(web_portal)",
+        "https://en.yna.co.kr/view/AEN20251201005600320",
+        "https://en.yna.co.kr/view/AEN20260129013100320",
+        "https://www.koreaherald.com/article/10732943",
+        "https://www.yna.co.kr/amp/view/AKR20260727020200017",
+        "https://rdap.org/ip/211.249.219.37"
+    ]
 }

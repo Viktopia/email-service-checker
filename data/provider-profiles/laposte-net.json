@@ -1,4 +1,63 @@
 {
     "slug": "laposte-net",
-    "noindex": true
+    "summary": [
+        "Laposte.net is the free webmail of Groupe La Poste, the French postal company that became a société anonyme in 2010 and is owned by the Caisse des dépôts and the French state. It opened in August 2000 under a framework agreement, first aimed at pupils and teachers but also open to the public, with addresses of the form `prenom.nom@laposte.net`. Alinto built its mobile access: a WAP site in January 2009, then the `m.laposte.net` web app. From 27 April 2022 La Poste switched off POP and IMAP after spotting login attempts that used a leaked list of addresses and passwords; access returned from 9 May for health professionals and 11 May for everyone else.",
+        "`laposte.net` publishes a single MX, `smtpz4.laposte.net` at priority 10. Its address, like `imap.laposte.net` and `smtp.laposte.net`, is in `160.92.0.0/16`, a block registered to Worldline France (AS8677), and its reverse DNS is `mx.lpn.as8677.net`. The SPF record ends in `-all` and combines `_spfbloc2.laposte.net`, a handful of `160.92.140.x` and `160.92.141.x` addresses, with `_spf.lpn.as8677.net`, which covers `160.92.124.64/26`. DMARC is `p=reject` for the domain and its subdomains, with aggregate reports also going to Return Path."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "La Poste (Groupe La Poste)"
+        },
+        {
+            "label": "Launched",
+            "value": "August 2000"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Paris, France"
+        },
+        {
+            "label": "Mail network",
+            "value": "Worldline France address block (AS8677)"
+        }
+    ],
+    "mx": {
+        "context": "What laposte.net itself publishes (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "smtpz4.laposte.net"
+            }
+        ]
+    },
+    "spf": "Consumer service; laposte.net publishes `v=spf1 include:_spfbloc2.laposte.net include:_spf.lpn.as8677.net -all` (checked 2026-12-19). Customers do not send from their own domains through Laposte.net.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "During the April–May 2022 shutdown only the webmail and the Laposte.net mobile app worked. Le Monde Informatique reported that about 20,000 health professionals who sent Sesam-Vitale claims from Laposte.net addresses were affected.",
+        "laposte.net's DMARC record is `p=reject; sp=reject`, with aggregate and forensic reports sent both to La Poste and to `auth.returnpath.net`."
+    ],
+    "faq": [
+        {
+            "q": "What is the laposte.net MX record?",
+            "a": "`laposte.net` publishes one MX record, `smtpz4.laposte.net`, at priority 10. It resolves to an address in `160.92.0.0/16`, a block registered to Worldline France."
+        },
+        {
+            "q": "What SPF record does laposte.net use?",
+            "a": "`v=spf1 include:_spfbloc2.laposte.net include:_spf.lpn.as8677.net -all`. The first include lists a few addresses in `160.92.140.0` and `160.92.141.0`, and the second covers `160.92.124.64/26`. Mail from any other server fails SPF outright."
+        },
+        {
+            "q": "Why did laposte.net stop working in Outlook or Apple Mail in 2022?",
+            "a": "On 27 April 2022 La Poste turned off POP and IMAP access after detecting login attempts made with a list of addresses and passwords found online. Access was restored from 9 May for identified health professionals and from 11 May for all users; webmail kept working throughout."
+        }
+    ],
+    "sources": [
+        "https://fr.wikipedia.org/wiki/La_Poste_(entreprise_fran%C3%A7aise)",
+        "https://www.solutions-numeriques.com/?p=2754",
+        "https://www.lemondeinformatique.fr/actualites/lireamp-une-app-mobile-pour-lapostenet-54634.html",
+        "https://www.lemondeinformatique.fr/actualites/lire-lapostenet-bloque-l-acces-a-ses-mails-depuis-un-compte-tiers-86697.html",
+        "https://www.journaldugeek.com/2022/05/04/voici-pourquoi-vous-ne-recevez-plus-vos-mails-laposte-net/",
+        "https://rdap.org/ip/160.92.124.66"
+    ]
 }

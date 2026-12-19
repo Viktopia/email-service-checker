@@ -1,4 +1,66 @@
 {
     "slug": "halon",
-    "noindex": true
+    "summary": [
+        "Halon is a Swedish email software company, Halon Security AB, founded in 2010 and based in Gothenburg. Its core product is an MTA, `smtpd`, whose mail handling is configured in Halon's own scripting language. It sells three products built on it: Halon Engage for high-volume senders, Halon Protect as an inbound and outbound email gateway, and Halon Classify for spam and threat detection. Customers it names include KPN, group.one, IONOS, Netcore Cloud and Constant Contact. On 16 September 2025 Halon announced that it had bought eleven cyber security GmbH, a German email threat intelligence provider it had worked with since 2016, from Vimata Group.",
+        "Halon sells licensed software that operators run themselves. They install `halon-smtpd` from Halon's package repository on Ubuntu, RHEL-compatible distributions or Azure Linux, build container images for Docker and Kubernetes, or run the Halon Protect virtual machine. Their servers then answer for the domains they host or protect. The MX records of those domains therefore carry the operator's own hostnames, such as an ISP's or hosting company's, and not `halon.io`. The `halon.io` names here belong to Halon's own mail: `halon.io` publishes `mx1.halon.io` and `mx2.halon.io` and includes `_spf.halon.io` in its SPF record."
+    ],
+    "facts": [
+        {
+            "label": "Company",
+            "value": "Halon Security AB, Gothenburg, Sweden"
+        },
+        {
+            "label": "Founded",
+            "value": "2010"
+        },
+        {
+            "label": "Products",
+            "value": "Halon Engage, Halon Protect, Halon Classify (built on the smtpd MTA)"
+        },
+        {
+            "label": "Acquisitions",
+            "value": "eleven cyber security GmbH (announced 16 September 2025)"
+        }
+    ],
+    "mx": {
+        "context": "Halon's own domain, not a customer setting: halon.io publishes both hosts at priority 5 (checked 2026-12-19). Domains filtered or delivered by Halon software show the MX hostnames of whoever runs it.",
+        "records": [
+            {
+                "priority": 5,
+                "host": "mx1.halon.io"
+            },
+            {
+                "priority": 5,
+                "host": "mx2.halon.io"
+            }
+        ]
+    },
+    "spf": "No customer include. Mail sent through a Halon installation leaves from the operator's own IP addresses, which belong in the operator's SPF records. Halon's own `_spf.halon.io` lists its company mail servers, including the `mx1` and `mx2.halon.io` addresses (checked 2026-12-19).",
+    "dkim": null,
+    "setupDocs": "https://docs.halon.io/manual/install.html",
+    "notes": [
+        "Halon says eleven's products are used by Germany's three largest ISPs, including Deutsche Telekom and 1&1, and cover more than half of consumer email in the country.",
+        "The Halon Protect virtual machine package is based on FreeBSD."
+    ],
+    "faq": [
+        {
+            "q": "What are the Halon MX records?",
+            "a": "Halon does not hand customers MX hosts to point at. Its software runs on the operator's own servers, so a domain behind a Halon gateway shows the operator's hostnames. halon.io itself uses `mx1.halon.io` and `mx2.halon.io`, both at priority 5."
+        },
+        {
+            "q": "What is Halon in an email setup?",
+            "a": "A mail transfer agent (MTA) and gateway platform from Halon Security AB in Sweden. Email service providers use it to send at volume, and ISPs, telecoms and hosting companies use it to filter inbound mail for their customers."
+        },
+        {
+            "q": "Who owns eleven cyber security?",
+            "a": "Halon. It announced the acquisition of eleven cyber security GmbH on 16 September 2025. Morrison Foerster, which advised the seller, Vimata Group, reported the sale on 27 October 2025."
+        }
+    ],
+    "sources": [
+        "https://halon.io/about",
+        "https://halon.io/blog/halon-acquires-eleven-cyber-security-gmbh",
+        "https://docs.halon.io/",
+        "https://docs.halon.io/manual/install.html",
+        "https://www.mofo.com/resources/news/251027-morrison-foerster-advises-vimata-group"
+    ]
 }

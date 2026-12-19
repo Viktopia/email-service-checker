@@ -1,4 +1,66 @@
 {
     "slug": "cock-li",
-    "noindex": true
+    "summary": [
+        "Cock.li is a free email and XMPP service that has run since 2013. Registration asks for no personal information, it can be used through Tor onion addresses, and it is funded by cryptocurrency donations; the site gives its user count as more than one million. Users choose from a list of joke domains such as `airmail.cc`, `firemail.cc` and `cock.email`. Its privacy policy says it complies with legal orders in the jurisdictions that apply, and it publishes a transparency directory of subpoenas and preservation requests going back to 2015. In June 2025 it removed its Roundcube webmail, and soon afterwards data from that webmail's database was offered for sale: login timestamps and settings for about 1,023,800 users, plus about 93,000 contacts.",
+        "`cock.li` and its other domains publish `mx1.cock.li` at priority 10 and `mx2.cock.li` at priority 20. Both names resolve to one address in a block registered to M247 in Serbia. SPF is `v=spf1 include:mail.cock.li -all`. The `mail.cock.li` record lists a `/29` range, four single IPv4 addresses and an IPv6 `/64`. Outgoing mail is signed with the DKIM selector `mail`, and DMARC is `p=quarantine` with strict SPF and DKIM alignment. Mail clients connect to `mail.cock.li` over IMAP or POP. In January 2026 the service released an alpha of its own browser-based client, Cock-mail, which speaks to the IMAP server directly over websockets."
+    ],
+    "facts": [
+        {
+            "label": "Running since",
+            "value": "2013"
+        },
+        {
+            "label": "Funding",
+            "value": "Donations (Monero, Bitcoin)"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Not offered; addresses on cock.li's own domains"
+        }
+    ],
+    "mx": {
+        "context": "What cock.li itself publishes (checked 2026-12-19). airmail.cc, firemail.cc, cock.email and cock.lu publish the same two hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.cock.li"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.cock.li"
+            }
+        ]
+    },
+    "spf": "Not applicable to customer domains. cock.li and its other domains publish `v=spf1 include:mail.cock.li -all` (checked 2026-12-19); `mail.cock.li` lists `37.120.193.120/29`, four further IPv4 addresses and `2001:ac8:7d:1e::/64`.",
+    "dkim": "cock.li signs with the selector `mail` (TXT at `mail._domainkey.cock.li`). DMARC is `p=quarantine` with `adkim=s` and `aspf=s`.",
+    "setupDocs": null,
+    "notes": [
+        "The service's update log says that, to the operators' knowledge, the 2025 Roundcube leak did not include passwords, mail contents, IP addresses or data on users who never used webmail. It still advised anyone who had used webmail since 2016 to change their password.",
+        "The privacy policy says IMAP and SMTP logs are kept for 48–72 hours, all mail is scanned for spam, and data is not sold or shared.",
+        "A joint FBI, DHS and CISA advisory in April 2021 said that a number of Russian SVR cyber personas used email hosted on cock.li or related domains, Motherboard reported."
+    ],
+    "faq": [
+        {
+            "q": "What are the cock.li MX records?",
+            "a": "`cock.li` publishes two MX records: `mx1.cock.li` at priority 10 and `mx2.cock.li` at priority 20. Its other domains, including `airmail.cc` and `firemail.cc`, use the same pair."
+        },
+        {
+            "q": "Does cock.li have SPF, DKIM and DMARC?",
+            "a": "Yes. SPF is `v=spf1 include:mail.cock.li -all`, DKIM uses the selector `mail`, and DMARC is `p=quarantine` with strict alignment, so mail claiming to be from cock.li that fails these checks is likely to be quarantined."
+        },
+        {
+            "q": "Does cock.li still have webmail?",
+            "a": "No Roundcube webmail since June 2025. cock.li dropped Roundcube after a publicly exploited Roundcube remote code execution flaw, CVE-2025-49113, although it found no sign that its own older version had been compromised. Since then accounts have been used through IMAP or POP clients at `mail.cock.li`. In January 2026 it released Cock-mail 0.0.1, an alpha webmail client that can read mail but cannot yet send it."
+        }
+    ],
+    "sources": [
+        "https://cock.li/",
+        "https://cock.li/privacy.php",
+        "https://cock.li/register.php",
+        "https://cock.li/log.txt",
+        "https://cock.li/transparency/",
+        "https://www.vice.com/en/article/dyv87z/cockli-admin-russian-intelligence-svr-fbi-dhs-cisa-report",
+        "https://www.techradar.com/pro/security/top-email-hosting-provider-cock-li-hacked-over-a-million-user-records-stolen",
+        "https://rdap.org/ip/37.120.193.125"
+    ]
 }

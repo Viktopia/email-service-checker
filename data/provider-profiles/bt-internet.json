@@ -1,4 +1,64 @@
 {
     "slug": "bt-internet",
-    "noindex": true
+    "summary": [
+        "BT Email is the mailbox that comes with BT broadband in the UK, with addresses on `btinternet.com` and `btopenworld.com`. It belongs to BT Group, which has its headquarters at One Braham in London. For about ten years the service ran on Yahoo as BT Yahoo! Mail; in May 2013 BT announced it would move around six million customers to a new BT Mail platform from Critical Path of San Mateo, California. Openwave Messaging bought Critical Path in late 2013. In 2014 the Information Commissioner's Office looked into a whistleblower's claims that the platform kept customer login details in log files and still allowed logins over plain HTTP.",
+        "`btinternet.com` publishes one MX, `mx.bt.prod.cloud.openwave.ai` at priority 1, and its address sits in a range registered to Openwave Messaging Ireland Limited. `btopenworld.com` and `talk21.com` publish the same host. The SPF record includes `_spf.btinternet.com`, which lists three `/24` ranges and ends in `-all`, plus BT's corporate `bt.com` record. DMARC is `p=reject`. Mail clients use `mail.btinternet.com` for IMAP, POP3 and SMTP; it is a CNAME to `mail.bt.prod.cloud.openwave.ai`. The corporate domain `bt.com` is separate and receives mail through Microsoft 365."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "BT (BT Group plc)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "London, England"
+        },
+        {
+            "label": "Mail platform",
+            "value": "Critical Path, later Openwave Messaging (Yahoo until 2013)"
+        },
+        {
+            "label": "Customer domains",
+            "value": "btinternet.com, btopenworld.com"
+        }
+    ],
+    "mx": {
+        "context": "What btinternet.com itself publishes (checked 2026-12-19); btopenworld.com and talk21.com publish the same host.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mx.bt.prod.cloud.openwave.ai"
+            }
+        ]
+    },
+    "spf": "Consumer service; btinternet.com publishes `v=spf1 include:_spf.btinternet.com include:bt.com ~all` (checked 2026-12-19). `_spf.btinternet.com` lists `213.120.69.0/24`, `212.140.95.0/24` and `65.20.50.0/24` and ends in `-all`.",
+    "dkim": null,
+    "setupDocs": "https://www.bt.com/help/email/manage-email-account/manual-settings/what-are-the-settings-for-outgoing-and-incoming-bt-email-servers",
+    "notes": [
+        "BT's help page gives `mail.btinternet.com` as the incoming and outgoing server: IMAP on 993 and POP3 on 995 with SSL, SMTP on 465. SMTP authentication is required, and sending without it fails with a 530 error.",
+        "BT says that if an account has not signed in from an email app or client for 12 months, app and client access may be switched off automatically; resetting the email password turns it back on.",
+        "btinternet.com publishes DMARC `p=reject; sp=reject`, so receivers that check DMARC reject spoofed @btinternet.com mail."
+    ],
+    "faq": [
+        {
+            "q": "What are the BT Internet MX records?",
+            "a": "`btinternet.com` publishes a single MX record, `mx.bt.prod.cloud.openwave.ai`, at priority 1. `btopenworld.com` and `talk21.com` point to the same host."
+        },
+        {
+            "q": "Why does btinternet.com point to openwave.ai?",
+            "a": "BT moved its consumer email off Yahoo in 2013 to a platform supplied by Critical Path, which Openwave Messaging bought later that year. The MX host and the client server `mail.btinternet.com` both resolve into Openwave's `bt.prod.cloud.openwave.ai` zone, in an IP range registered to Openwave Messaging Ireland Limited."
+        },
+        {
+            "q": "What SPF record does btinternet.com use?",
+            "a": "`v=spf1 include:_spf.btinternet.com include:bt.com ~all`. The `_spf.btinternet.com` include covers three `/24` ranges used for BT Email, and `bt.com` adds BT's corporate senders, including Microsoft 365."
+        }
+    ],
+    "sources": [
+        "https://www.bt.com/help/email/manage-email-account/manual-settings/what-are-the-settings-for-outgoing-and-incoming-bt-email-servers",
+        "https://www.theregister.com/2013/05/31/bt_ditches_yahoo/",
+        "https://www.techradar.com/news/internet/see-yahoo-later-bt-ditches-web-giant-as-email-provider-after-10-years-1155492",
+        "https://www.theregister.com/2014/03/13/bt_likely_to_have_breached_data_protection_act_after_email_accounts_were_allegedly_compromised_over_http_and_details_kept_in_log_files/",
+        "https://en.wikipedia.org/wiki/BT_Group",
+        "https://rdap.org/ip/65.20.50.207"
+    ]
 }

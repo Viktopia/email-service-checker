@@ -1,4 +1,62 @@
 {
     "slug": "dreamhost-mail",
-    "noindex": true
+    "summary": [
+        "DreamHost is a web host and domain registrar based in Los Angeles and owned by New Dream Network, LLC. Dallas Bethune, Josh Jones, Michael Rodriguez and Sage Weil founded it in 1996 as undergraduates at Harvey Mudd College in Claremont, California, and it began hosting customer sites in 1997. It hosts more than a million domains. DreamHost was a contributor to OpenStack, and in 2012 it spun off Inktank, the Ceph support company that Red Hat bought in 2014. In 2017 it went to court to narrow a Department of Justice warrant for visitor data from disruptj20.org. Mailboxes come with its hosting and are managed in the DreamHost panel.",
+        "A DreamHost mail domain has two MX records, both at priority 0. Which pair it uses depends on spam filtering: with spam filtering turned on, mail goes to `mx1` and `mx2.mailchannels.net`, and without it to `mx1` and `mx2.dreamhost.com`. When DreamHost runs the DNS it adds the SPF record `v=spf1 mx include:netblocks.dreamhost.com include:relay.mailchannels.net -all`. Adding a custom SPF record removes that default. The DKIM key is a TXT record at `dreamhost._domainkey`. DreamHost also publishes an `autoconfig` CNAME and an `_autodiscover._tcp` SRV record so that mail apps can configure themselves."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "DreamHost (New Dream Network, LLC)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Los Angeles, California"
+        },
+        {
+            "label": "Founded",
+            "value": "1996, at Harvey Mudd College, Claremont, California"
+        }
+    ],
+    "mx": {
+        "context": "What DreamHost-hosted domains publish (checked 2026-12-19). Without spam filtering, the pair is `mx1`/`mx2.dreamhost.com`, as on dreamhost.com itself. With spam filtering on, it is `mx1.mailchannels.net` and `mx2.mailchannels.net`, also at priority 0, which most of the customer domains sampled publish.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "mx1.dreamhost.com"
+            },
+            {
+                "priority": 0,
+                "host": "mx2.dreamhost.com"
+            }
+        ]
+    },
+    "spf": "include:netblocks.dreamhost.com (default record `v=spf1 mx include:netblocks.dreamhost.com include:relay.mailchannels.net -all`)",
+    "dkim": "TXT record at `dreamhost._domainkey.<domain>`, added automatically when the domain uses DreamHost's nameservers. With external DNS, copy the value shown on the domain's DNS Settings page in the DreamHost panel.",
+    "setupDocs": "https://help.dreamhost.com/hc/en-us/articles/215035818",
+    "notes": [
+        "Adding a custom SPF record removes DreamHost's default record. If mail still goes out through DreamHost, the custom record must keep `include:netblocks.dreamhost.com include:relay.mailchannels.net`. Deleting the custom record brings the default back.",
+        "For domains on Google Workspace, the SPF field in the DreamHost panel cannot be edited. DreamHost also does not support wildcard TXT records.",
+        "The `mailchannels.net` MX pair belongs to MailChannels, the filtering service DreamHost uses for spam filtering, so on its own it does not mean the domain is hosted at DreamHost."
+    ],
+    "faq": [
+        {
+            "q": "What are DreamHost's MX records?",
+            "a": "Both records use priority 0. Without spam filtering they are `mx1.dreamhost.com` and `mx2.dreamhost.com`. With spam filtering turned on they are `mx1.mailchannels.net` and `mx2.mailchannels.net`. If your DNS is hosted elsewhere, copy the exact pair shown on the domain's DNS Settings page in the DreamHost panel."
+        },
+        {
+            "q": "What SPF record does DreamHost use?",
+            "a": "DreamHost adds `v=spf1 mx include:netblocks.dreamhost.com include:relay.mailchannels.net -all` automatically. To add another sender such as Google, create one combined record, for example `v=spf1 mx include:netblocks.dreamhost.com include:relay.mailchannels.net include:_spf.google.com -all`. DreamHost says changes can take up to 6 hours to propagate."
+        },
+        {
+            "q": "What is the DKIM selector for DreamHost?",
+            "a": "The selector is `dreamhost`, so the public key is a TXT record at `dreamhost._domainkey.yourdomain.com`. It is added automatically on DreamHost nameservers. Otherwise, copy it from the DNS Settings page to your DNS provider."
+        }
+    ],
+    "sources": [
+        "https://help.dreamhost.com/hc/en-us/articles/215035818",
+        "https://help.dreamhost.com/hc/en-us/articles/216107737",
+        "https://help.dreamhost.com/hc/en-us/articles/216106197",
+        "https://en.wikipedia.org/wiki/DreamHost"
+    ]
 }

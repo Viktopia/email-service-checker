@@ -1,4 +1,67 @@
 {
     "slug": "appriver-zix",
-    "noindex": true
+    "summary": [
+        "AppRiver started in 2002 in Gulf Breeze, Florida, as a two-person operation and grew to more than 270 staff and about 60,000 customers, to whom it sold cloud-based security services and Microsoft Office 365. Zix Corporation, a Dallas email security and encryption firm, agreed to buy it for $275 million in January 2019 and closed the deal in February 2019. OpenText, based in Waterloo, Ontario, then completed its purchase of Zix on 23 December 2021, paying $8.50 a share, about $860 million including Zix's cash and debt. OpenText now presents AppRiver as part of OpenText Cybersecurity, with support from the same team AppRiver customers already dealt with.",
+        "Filtered domains point their MX records at hosts under `arsmtp.com`, a domain served by AppRiver's name servers, `mdns1.appriver.com` and `mdns2.appriver.com`. The hostnames carry the customer's own domain: appriver.com and zix.com publish `<domain>.1.0001.arsmtp.com` at 10 and `<domain>.2.0001.arsmtp.com` at 20, while zixcorp.com uses `zixcorp-com.mx1.arsmtp.com` and `zixcorp-com.mx2.arsmtp.com`. AppRiver accepts the mail, filters it and relays it to wherever the organisation's mailboxes actually live, which the `arsmtp.com` record leaves out of sight. For outbound mail, appriver.com's own SPF record lists `spf1.appriver.com` and `spf2.appriver.com`, which hold AppRiver's sending ranges."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "OpenText, through its purchase of Zix (completed 23 December 2021, about $860 million)"
+        },
+        {
+            "label": "Founded",
+            "value": "2002, in Gulf Breeze, Florida"
+        },
+        {
+            "label": "Acquired by Zix",
+            "value": "February 2019, for $275 million"
+        },
+        {
+            "label": "MX domain",
+            "value": "arsmtp.com"
+        }
+    ],
+    "mx": {
+        "context": "What appriver.com publishes (checked 2026-12-19). zix.com follows the same `<domain>.1.0001` and `.2.0001.arsmtp.com` pattern, and zixcorp.com publishes `zixcorp-com.mx1.arsmtp.com` at 10 and `zixcorp-com.mx2.arsmtp.com` at 20 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "appriver.com.1.0001.arsmtp.com"
+            },
+            {
+                "priority": 20,
+                "host": "appriver.com.2.0001.arsmtp.com"
+            }
+        ]
+    },
+    "spf": "appriver.com's own record uses `include:spf1.appriver.com include:spf2.appriver.com`, the two records that list AppRiver's sending ranges (checked 2026-12-19). Third-party DMARC guides give `include:appriver.com`, but that also pulls in everything appriver.com authorises for itself, including Microsoft 365.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Neither AppRiver nor Zix appears in the MX hostnames themselves; the link is the `arsmtp.com` domain, whose name servers are AppRiver's.",
+        "zix.com's SPF record uses `include:spfa.zixcorp.com include:spfb.zixcorp.com -all`, which cover Zix's own sending ranges (checked 2026-12-19).",
+        "OpenText's own domain does not use AppRiver: opentext.com publishes Proofpoint hosts, `mxa-00102601.gslb.pphosted.com` and `mxb-00102601.gslb.pphosted.com` (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What is arsmtp.com in an MX record?",
+            "a": "It is AppRiver's mail filtering domain. A domain whose MX hosts end in `arsmtp.com`, such as `example.com.1.0001.arsmtp.com`, has its inbound mail filtered by AppRiver, now part of OpenText, before it is relayed to the organisation's real mail server."
+        },
+        {
+            "q": "What SPF record should an AppRiver customer use?",
+            "a": "AppRiver's sending ranges are published at `spf1.appriver.com` and `spf2.appriver.com`, which appriver.com includes in its own record. Some guides suggest `include:appriver.com` instead, which works but also authorises Microsoft 365 and the other services appriver.com sends through."
+        },
+        {
+            "q": "Who owns AppRiver?",
+            "a": "OpenText. Zix Corporation bought AppRiver for $275 million in February 2019, and OpenText completed its roughly $860 million purchase of Zix on 23 December 2021."
+        }
+    ],
+    "sources": [
+        "https://info.opentext.com/appriver-free-trial/",
+        "https://www.opentext.com/about/press-releases/opentext-buys-zix-corporation",
+        "https://dallasnews.com/business/local-companies/2019/01/16/dallas-zix-corp-pays-275-million-to-buy-cybersecurity-firm-nearly-twice-its-size",
+        "https://www.mobilepaymentstoday.com/news/zix-completes-275m-acquisition-of-cloud-based-security-firm-appriver/",
+        "https://support.powerdmarc.com/support/solutions/articles/60000711085-how-to-set-up-spf-for-appriver-owned-by-zix-"
+    ]
 }

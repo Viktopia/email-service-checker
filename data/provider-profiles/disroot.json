@@ -1,4 +1,69 @@
 {
     "slug": "disroot",
-    "noindex": true
+    "summary": [
+        "Disroot is a volunteer-run platform based in Amsterdam, founded in 2015 by Muppeth and Antilopa. Email is one of a bundle of services, alongside Nextcloud storage, XMPP chat, CryptPad and pads, all built on free and open-source software. It moved onto its own hardware in 2016, became a formal foundation in 2017 after the OpenMailbox controversy brought its first large wave of users, and in 2021 received NLnet funding for Lacre, its project for encrypted mail storage. Accounts are free, with a 1 GB mailbox, and the platform is funded by donations.",
+        "The service runs its mail from a single hostname: `disroot.org` is its own MX, IMAP, POP and SMTP server, so the MX answer is simply `10 disroot.org`. Custom domains are a donation perk rather than a paid plan. The owner proves control with a TXT record of the form `disroot.org-example.com`, points MX at `disroot.org.`, and publishes `v=spf1 mx a ptr include:disroot.org -all`, then files a linking request. Disroot reviews requests weekly, and a linked domain serves up to five aliases on the user's existing account or a catch-all."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Disroot foundation (volunteer-run)"
+        },
+        {
+            "label": "Based in",
+            "value": "Amsterdam, Netherlands"
+        },
+        {
+            "label": "Founded",
+            "value": "2015"
+        },
+        {
+            "label": "Mailbox size",
+            "value": "1 GB free; extra storage on request"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Lifetime perk for a donation, linked on request"
+        }
+    ],
+    "mx": {
+        "context": "What disroot.org itself publishes (checked 2026-12-19). Disroot's custom-domain instructions ask linked domains to publish the same single target, written with a trailing dot as `disroot.org.`.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "disroot.org"
+            }
+        ]
+    },
+    "spf": "Linked domains use `v=spf1 mx a ptr include:disroot.org -all`. disroot.org itself publishes `v=spf1 a mx -all` and a DMARC policy of `p=reject` with strict alignment.",
+    "dkim": "The domain-linking steps list no DKIM record; further setup details arrive by email once Disroot processes the request. disroot.org signs its own mail with the selector `mail` (`mail._domainkey.disroot.org`).",
+    "setupDocs": "https://disroot.org/en/perks",
+    "notes": [
+        "IMAP (993, SSL), POP (995, SSL), SMTP (587, STARTTLS) and SMTPS (465, TLS) all use the hostname `disroot.org`, with normal password authentication.",
+        "Attachments are limited to 64 MB. Plus addressing such as `user+tag@disroot.org` works for both sending and receiving without any setup.",
+        "Before linking, the domain needs a TXT record of `disroot.org-` followed by the domain name, which shows Disroot that the requester controls it."
+    ],
+    "faq": [
+        {
+            "q": "What are the Disroot MX records?",
+            "a": "disroot.org publishes a single MX record, 10 disroot.org. A custom domain linked to Disroot points its MX at the same host; enter it as disroot.org. with the trailing dot if your DNS editor would otherwise append your own domain."
+        },
+        {
+            "q": "What SPF record does Disroot need for a custom domain?",
+            "a": "Disroot's instructions give v=spf1 mx a ptr include:disroot.org -all. That record also authorises your domain's own A and MX hosts, so mail sent from your own servers keeps passing alongside mail sent through Disroot."
+        },
+        {
+            "q": "How do I use my own domain with Disroot email?",
+            "a": "Make a donation, then set three DNS records: a TXT record disroot.org-yourdomain.tld, an MX record pointing to disroot.org., and the SPF record. Then submit the domain-linking form with your username, your domain and either up to five aliases or the catch-all option. Requests are reviewed once a week."
+        }
+    ],
+    "sources": [
+        "https://disroot.org/en/about",
+        "https://disroot.org/en/services/email",
+        "https://disroot.org/en/perks",
+        "https://disroot.org/en/forms/domain-linking-form",
+        "https://howto.disroot.org/en/tutorials/email/settings",
+        "https://disroot.org/blog/disnews-25.08",
+        "https://proprivacy.com/email/review/disroot"
+    ]
 }

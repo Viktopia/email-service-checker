@@ -1,4 +1,74 @@
 {
     "slug": "everycloud",
-    "noindex": true
+    "summary": [
+        "EveryCloud Technologies was a London email security company founded in 2009. From its launch it acted as the UK and US representative of Hornetsecurity, the German filtering provider, and sold cloud email filtering and encryption under its own brand. At the time of the sale it had more than 9,000 customers, mostly in the UK, the US and Australia, and over 400 resellers. Hornetsecurity announced on 14 January 2020 that it had completed the purchase of EveryCloud. Chief executive Graham O'Reilly took on the US and UK markets within the Hornetsecurity group, and existing customers stayed on the same platform. `everycloudtech.com` now redirects to hornetsecurity.com.",
+        "EveryCloud's set-up guide gave non-US customers four MX hosts, `mx101` to `mx104.everycloudtech.com` at priorities 10 to 40, and North American customers the same names under `everycloudtech.us`. Those hosts still resolve, and they sit on Hornetsecurity's network: one of `mx101.everycloudtech.com`'s two addresses is the address of `hsmx01.antispameurope.com`, the server hornetsecurity.com uses for its own mail. Outbound mail went through the smart host `outbound.everycloudtech.com`, now a CNAME to `hsrelay01.antispameurope.com`, or `outbound.everycloudtech.us`, which points to `us-relay.hornetsecurity.com`. Senders added `include:spf.everycloudtech.com` or `include:spf.everycloudtech.us` to SPF. An EveryCloud MX therefore means Hornetsecurity filtering in front of a mail server hosted elsewhere."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Hornetsecurity (acquisition announced 14 January 2020)"
+        },
+        {
+            "label": "Founded",
+            "value": "2009, London"
+        },
+        {
+            "label": "Customers at acquisition",
+            "value": "More than 9,000, mainly in the UK, US and Australia"
+        },
+        {
+            "label": "MX domains",
+            "value": "everycloudtech.com, everycloudtech.us, everycloudtech.eu"
+        }
+    ],
+    "mx": {
+        "context": "What a non-US customer domain publishes, per EveryCloud's Essential Set Up Documentation (modified 9 January 2018). North American customers used `mx101` to `mx104.everycloudtech.us` at the same priorities. everycloudtech.com itself publishes these four hosts at 10, 20, 30 and 40, and everycloudtech.us and everycloudtech.eu publish their own `mx101` to `mx104` sets (checked 2026-12-19). An older cPanel guide from 2016 used priorities 0 to 3 for the same `.com` hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx101.everycloudtech.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx102.everycloudtech.com"
+            },
+            {
+                "priority": 30,
+                "host": "mx103.everycloudtech.com"
+            },
+            {
+                "priority": 40,
+                "host": "mx104.everycloudtech.com"
+            }
+        ]
+    },
+    "spf": "include:spf.everycloudtech.com (non-US) or include:spf.everycloudtech.us (North America). Both publish `ip4` ranges directly, including `83.246.65.0/24`, `94.100.128.0/20` and `185.140.204.0/22`, the same delivery ranges Hornetsecurity lists in its own onboarding guide (checked 2026-12-19).",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "EveryCloud asked customers to accept inbound SMTP only from its ranges, `83.246.65.0/24`, `94.100.128.0/20`, `185.140.204.0/22` and `107.170.168.72`, so that mail could not bypass the filter.",
+        "The outbound smart hosts also answered as wildcards, so `<domain>.outbound.everycloudtech.com` and `<domain>.outbound.everycloudtech.us` worked as per-customer relay names."
+    ],
+    "faq": [
+        {
+            "q": "What are the EveryCloud MX records?",
+            "a": "Outside North America, `mx101.everycloudtech.com` (10), `mx102.everycloudtech.com` (20), `mx103.everycloudtech.com` (30) and `mx104.everycloudtech.com` (40). North American customers used the same host names under `everycloudtech.us`."
+        },
+        {
+            "q": "Is EveryCloud part of Hornetsecurity?",
+            "a": "Yes. Hornetsecurity bought EveryCloud, its British distribution partner, in January 2020. The `everycloudtech` MX and relay hosts now resolve to Hornetsecurity servers, and the EveryCloud website redirects to hornetsecurity.com."
+        },
+        {
+            "q": "What SPF record did EveryCloud use?",
+            "a": "`v=spf1 include:spf.everycloudtech.com -all` for customers outside the US, or `include:spf.everycloudtech.us` for US customers. If a domain already had an SPF record, the include was added to it rather than published as a second record."
+        }
+    ],
+    "sources": [
+        "http://web.archive.org/web/20180110230245/http://support.everycloudtech.com:80/support/solutions/articles/4000038125-essential-set-up-documentation",
+        "http://web.archive.org/web/20160425021330/http://support.everycloudtech.com:80/support/solutions/articles/4000040360-updating-mx-records-in-cpanel",
+        "https://prnewswire.com/news-releases/hornetsecurity-continues-expansion-with-acquisition-of-distribution-partner-everycloud-300986079.html",
+        "https://businesscloud.co.uk/news/everycloud-acquired-by-german-distribution-partner/",
+        "https://www.hornetsecurity.com/en/onboarding-information/"
+    ]
 }

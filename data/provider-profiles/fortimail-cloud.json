@@ -1,4 +1,66 @@
 {
     "slug": "fortimail-cloud",
-    "noindex": true
+    "summary": [
+        "FortiMail Cloud is Fortinet's hosted version of FortiMail, its email security product. Fortinet is a cybersecurity company headquartered in Sunnyvale, California, founded in 2000 by the brothers Ken Xie and Michael Xie. Its first product was the FortiGate firewall, launched in 2002, and anti-spam and anti-virus software followed; the company went public in November 2009. FortiMail Cloud customers manage their instances in the portal at fortimailcloud.com, adding each protected domain to an instance together with the SMTP server that should receive its mail. The instance takes the domain's inbound mail, scans it and forwards it to that server, such as Microsoft 365, for which Fortinet publishes an integration guide.",
+        "Instances are named under `fortimailcloud.com`. Fortinet's Microsoft 365 guide uses the domain example.com, served by `example-com-1.fortimailcloud.com` at preference 10 and `example-com-2.fortimailcloud.com` at 20 in the MX records. The unnumbered `example-com.fortimailcloud.com` identifies the instance itself and is the smart host for Microsoft 365's outbound connector. Fortinet's support notes trace the error '550 Domain ... is not a protected domain' to mixing these names up between the inbound and outbound connectors. SPF uses `include:_spf.fortimailcloud.com`, and fortimailcloud.com's own MX follows the same two-host shape, `mail-1` at 10 and `mail-2` at 20."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Fortinet"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Sunnyvale, California, USA"
+        },
+        {
+            "label": "Fortinet founded",
+            "value": "2000, by Ken Xie and Michael Xie"
+        },
+        {
+            "label": "MX domain",
+            "value": "fortimailcloud.com"
+        }
+    ],
+    "mx": {
+        "context": "Fortinet's documented records for the example domain example.com in its Microsoft 365 integration guide. fortimailcloud.com itself publishes `mail-1.fortimailcloud.com` at 10 and `mail-2.fortimailcloud.com` at 20 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "example-com-1.fortimailcloud.com"
+            },
+            {
+                "priority": 20,
+                "host": "example-com-2.fortimailcloud.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.fortimailcloud.com",
+    "dkim": "No shared selector or CNAME. FortiMail generates a key pair for each protected domain under its DKIM settings, using a selector the administrator names. The exported public-key record goes into the domain's DNS zone, and the selector is then activated.",
+    "setupDocs": "https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/b35ad4f6-bef7-11ee-8673-fa163e15d75b/FortiMail_Cloud_Integration_with_Microsoft_365_Using_MX_Records.pdf",
+    "notes": [
+        "Any name under `fortimailcloud.com` resolves, whether or not an instance exists, so a successful lookup of `<name>-1.fortimailcloud.com` does not prove that the instance is real (checked 2026-12-19).",
+        "Fortinet points to `_spf.fortimailcloud.com` as the current list of addresses FortiMail Cloud delivers from; it is a flat list of IPv4 ranges ending in `-all` (checked 2026-12-19).",
+        "Sending internal Microsoft 365 mail through FortiMail Cloud for inspection takes an extra Exchange transport rule as well as the outbound connector."
+    ],
+    "faq": [
+        {
+            "q": "What are the FortiMail Cloud MX records?",
+            "a": "Two hosts for the instance, numbered `-1` and `-2`, at preferences 10 and 20. For example.com Fortinet gives `example-com-1.fortimailcloud.com` and `example-com-2.fortimailcloud.com`. The unnumbered `example-com.fortimailcloud.com` is for the outbound connector, not the MX record."
+        },
+        {
+            "q": "What SPF include does FortiMail Cloud use?",
+            "a": "`include:_spf.fortimailcloud.com`. Add it to the existing SPF record, or publish `v=spf1 include:_spf.fortimailcloud.com -all` if FortiMail Cloud is the only route for outbound mail."
+        },
+        {
+            "q": "Why does a domain's MX record point to fortimailcloud.com?",
+            "a": "Its inbound mail is filtered by Fortinet's FortiMail Cloud. Mail reaches the FortiMail Cloud instance first and is then forwarded to the organisation's mail server, such as Microsoft 365, so the MX record shows Fortinet rather than the service that holds the mailboxes."
+        }
+    ],
+    "sources": [
+        "https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/b35ad4f6-bef7-11ee-8673-fa163e15d75b/FortiMail_Cloud_Integration_with_Microsoft_365_Using_MX_Records.pdf",
+        "https://community.fortinet.com/t5/FortiMail/Technical-Tip-FortiMail-Cloud-with-Office-365-shows-error-550/ta-p/281253",
+        "https://docs.fortinet.com/document/fortimail/6.4.0/cookbook/776656/enabling-dkim-signing-on-fortimail",
+        "https://en.wikipedia.org/wiki/Fortinet"
+    ]
 }

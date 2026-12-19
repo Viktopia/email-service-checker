@@ -1,4 +1,64 @@
 {
     "slug": "juno",
-    "noindex": true
+    "summary": [
+        "Juno began as a free email service in August 1996. It was founded that May in Manhattan by Charles Ardai, Brian Marsh and Clifford Tse, backed by the D. E. Shaw group. Users ran a Juno client that dialled in, swapped mail and downloaded the advertisements that paid for the service; dial-up internet access came later. Juno merged with its rival NetZero in 2001 to form United Online, which the investment bank B. Riley Financial bought on 1 July 2016. Since December 2004, reading Juno mail in a third-party program such as Outlook has needed a paid plan.",
+        "Juno and NetZero share their mail infrastructure under United Online's `untd.com` domain. `juno.com` publishes two MX records at priority 10, `mx.dca.untd.com` and `mx.vgs.untd.com`, and `netzero.net` publishes the same pair. `untd.com` runs its own name servers. The SPF record lists only United Online's `64.136.x.x` ranges and ends in a neutral `?all`, and the domain still carries a Sender ID `spf2.0/pra` record next to it. Juno's own setup guide is POP-only: it tells mail-program users to choose POP rather than IMAP, using `pop.juno.com` and `smtp.juno.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Juno Online Services, part of United Online (B. Riley Financial)"
+        },
+        {
+            "label": "Founded",
+            "value": "May 1996, Manhattan, New York"
+        },
+        {
+            "label": "Free email launched",
+            "value": "August 1996"
+        },
+        {
+            "label": "Sister service",
+            "value": "NetZero (merged 2001; shares the same MX hosts)"
+        }
+    ],
+    "mx": {
+        "context": "What juno.com publishes (checked 2026-12-19); netzero.net publishes the same two hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.dca.untd.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx.vgs.untd.com"
+            }
+        ]
+    },
+    "spf": "juno.com publishes `v=spf1` with eight `ip4` ranges inside `64.136.0.0/18`, ending in `?all`, plus a matching Sender ID record `spf2.0/pra ... ?all`.",
+    "dkim": null,
+    "setupDocs": "https://help.juno.com/support/email/tbird.html",
+    "notes": [
+        "Client settings from Juno: POP `pop.juno.com` 995, SMTP `smtp.juno.com` 465 with SSL and authentication, full Juno address as username. Juno's guide says not to choose IMAP.",
+        "DMARC is `p=none` with `pct=10`, sending aggregate reports to `logs.untd.com`."
+    ],
+    "faq": [
+        {
+            "q": "What are the juno.com MX records?",
+            "a": "juno.com publishes `mx.dca.untd.com` and `mx.vgs.untd.com`, both at priority 10. `untd.com` is the domain of Juno's parent, United Online, and NetZero's `netzero.net` uses the same two hosts."
+        },
+        {
+            "q": "Does Juno email support IMAP?",
+            "a": "Juno's own mail-client guide sets the account up as POP, with `pop.juno.com` on port 995 for incoming mail and `smtp.juno.com` on port 465 with SSL for outgoing, and says not to choose IMAP."
+        },
+        {
+            "q": "What SPF record does juno.com publish?",
+            "a": "A `v=spf1` record listing United Online's `64.136.x.x` ranges and ending in `?all`, which is neutral rather than a soft or hard fail. juno.com also keeps an older Sender ID record (`spf2.0/pra`) with the same ranges."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Juno_Online_Services",
+        "https://en.wikipedia.org/wiki/United_Online",
+        "https://help.juno.com/support/email/tbird.html"
+    ]
 }

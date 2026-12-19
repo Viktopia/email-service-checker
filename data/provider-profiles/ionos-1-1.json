@@ -27,7 +27,7 @@
         }
     ],
     "mx": {
-        "context": "The pair IONOS Germany's help page requires. nauti.de and cats-soft.de, both on IONOS nameservers, publish exactly these at priority 10 (checked 2026-12-19). Other countries use their own suffix (`ionos.co.uk`, `ionos.com`), and `mx00/mx01.kundenserver.de` resolve to the same addresses as the `.de` pair.",
+        "context": "The pair IONOS Germany's help page requires. Customer domains on IONOS nameservers publish exactly these at priority 10 (checked 2026-12-19). Other countries use their own suffix (`ionos.co.uk`, `ionos.com`), and `mx00/mx01.kundenserver.de` resolve to the same addresses as the `.de` pair.",
         "records": [
             {
                 "priority": 10,

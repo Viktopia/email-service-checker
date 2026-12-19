@@ -1,4 +1,69 @@
 {
     "slug": "godaddy-legacy",
-    "noindex": true
+    "summary": [
+        "GoDaddy Inc. is a domain registrar and web host based in Tempe, Arizona. Bob Parsons founded it in Phoenix in 1997 as Jomax Technologies. It became the largest ICANN-accredited registrar in 2005, took the GoDaddy name in 2006 and listed on the New York Stock Exchange in April 2015. Workspace Email was its own mailbox product. By 2020 GoDaddy had stopped adding features to it and was 'retiring Workspace Email', moving each customer to Office 365 Email Essentials, a Microsoft 365 plan it resells. Mail, folders and addresses moved over. Signatures, catch-all addresses, inbox rules and block/allow lists did not.",
+        "The legacy mail hosts sit under `secureserver.net`, GoDaddy's infrastructure domain. Domains still on GoDaddy's own mail platform point `@` at `smtp.secureserver.net` with priority 0 and `mailstore1.secureserver.net` with priority 10, and their SPF record is `v=spf1 include:secureserver.net -all`. GoDaddy said the move to Microsoft 365 needed no DNS changes. Microsoft's guide for GoDaddy DNS keeps the same SPF record and adds an MX of `<domain-key>.mail.protection.outlook.com`. A domain with Microsoft 365 from GoDaddy therefore often has a Microsoft MX and GoDaddy's SPF include, and that include itself lists `spf.protection.outlook.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "GoDaddy Inc."
+        },
+        {
+            "label": "Headquarters",
+            "value": "Tempe, Arizona, USA"
+        },
+        {
+            "label": "Founded",
+            "value": "1997, by Bob Parsons, as Jomax Technologies"
+        },
+        {
+            "label": "Legacy product",
+            "value": "Workspace Email, replaced by Microsoft 365 from GoDaddy"
+        }
+    ],
+    "mx": {
+        "context": "What a domain on GoDaddy's own mail platform publishes, seen on customer domains sampled on 2026-12-19. Host Europe, a GoDaddy company, documents the same two records and priorities. Microsoft 365 from GoDaddy uses `<domain-key>.mail.protection.outlook.com` instead.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "smtp.secureserver.net"
+            },
+            {
+                "priority": 10,
+                "host": "mailstore1.secureserver.net"
+            }
+        ]
+    },
+    "spf": "include:secureserver.net",
+    "dkim": null,
+    "setupDocs": "https://www.godaddy.com/help/add-an-mx-record-19234",
+    "notes": [
+        "GoDaddy adds the MX records automatically when a domain uses GoDaddy nameservers and is connected to one of its email services. It warns that adding, editing or deleting MX records can interrupt the email service on the domain.",
+        "During the move, Workspace webmail stayed available for 14 days, after which GoDaddy removed Workspace Email from the account. Customers kept their remaining term as Office 365 credits.",
+        "GoDaddy's Titan-based Professional Email, as Host Europe runs it, uses `email.secureserver.net` for webmail and `smtpout.secureserver.net` on port 465 for sending.",
+        "`godaddy.com` and `secureserver.net` receive their own mail through Microsoft 365, not through the `secureserver.net` MX hosts (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What are GoDaddy's secureserver.net MX records?",
+            "a": "A domain on GoDaddy's own mail platform uses two MX records at `@`: `smtp.secureserver.net` with priority 0 and `mailstore1.secureserver.net` with priority 10. The lower number is tried first. If the domain has moved to Microsoft 365 from GoDaddy, the MX is `<domain-key>.mail.protection.outlook.com` instead."
+        },
+        {
+            "q": "Is GoDaddy Workspace Email still available?",
+            "a": "No. GoDaddy said it was retiring Workspace Email and moving every Workspace account to Office 365 Email Essentials. It moved the mail and folders, kept the same addresses and the remaining prepaid term, and said no DNS changes were needed. Signatures, catch-all addresses, inbox rules and block/allow lists were not carried over."
+        },
+        {
+            "q": "Why does my GoDaddy Microsoft 365 domain still have include:secureserver.net in its SPF record?",
+            "a": "Microsoft's setup guide for domains on GoDaddy DNS uses `v=spf1 include:secureserver.net -all` as the SPF record. That record leads to `spf-0.secureserver.net`, which lists GoDaddy's sending ranges and `include:spf.protection.outlook.com`, so it covers mail sent from Microsoft 365 too."
+        }
+    ],
+    "sources": [
+        "https://web.archive.org/web/20200923073650/https://www.godaddy.com/help/my-workspace-email-is-moving-to-office-365-32394",
+        "https://web.archive.org/web/20260723022916/https://www.godaddy.com/help/add-an-mx-record-19234",
+        "https://learn.microsoft.com/en-us/microsoft-365/admin/dns/create-dns-records-at-godaddy",
+        "https://www.hosteurope.de/faq/aktionen/email-umstellung/prozess-titan",
+        "https://www.hosteurope.de/faq/aktionen/email-umstellung/aktionen-nach-umstellung",
+        "https://en.wikipedia.org/wiki/GoDaddy"
+    ]
 }
