@@ -1,4 +1,65 @@
 {
     "slug": "charter-spectrum",
-    "noindex": true
+    "summary": [
+        "Spectrum email is the ISP mailbox of Charter Communications, the cable operator founded in St. Louis in 1993 and now based in Stamford, Connecticut. Charter began selling under the Spectrum brand in 2014, and in 2016 it bought Time Warner Cable and Bright House Networks. Those deals brought in the mailboxes of both companies, including the regional `rr.com` addresses of Time Warner Cable's old Road Runner internet service, so one platform now carries `charter.net`, `spectrum.net`, `twc.com`, `brighthouse.com` and many `*.rr.com` domains. Charter completed its merger with Cox Communications on 20 August 2026.",
+        "Inbound mail for these domains is filtered in the cloud. `charter.net`, `spectrum.net`, `twc.com`, `brighthouse.com`, `bresnan.net`, `roadrunner.com` and regional domains such as `nc.rr.com` and `tampabay.rr.com` all publish `chr-east` and `chr-west.mx.a.cloudfilter.net` at equal priority. `cloudfilter.net` is served by Proofpoint name servers, and the hosts resolve to AWS addresses. The bare `rr.com` domain is the odd one out, with two `email.rr.com` hosts of its own. SPF records list Charter IP ranges and end in `~all`. DMARC on `charter.net`, `spectrum.net` and `twc.com` is `p=none`, with aggregate and forensic reports requested."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Charter Communications (Spectrum brand)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Stamford, Connecticut, US"
+        },
+        {
+            "label": "Inherited mail",
+            "value": "Time Warner Cable and Bright House Networks (acquired 2016)"
+        },
+        {
+            "label": "Mail domains",
+            "value": "charter.net, spectrum.net, twc.com, brighthouse.com, bresnan.net, roadrunner.com, regional rr.com domains"
+        }
+    ],
+    "mx": {
+        "context": "What charter.net publishes (checked 2026-12-19); spectrum.net, twc.com, brighthouse.com, bresnan.net, roadrunner.com, nc.rr.com and tampabay.rr.com publish the same two hosts.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "chr-east.mx.a.cloudfilter.net"
+            },
+            {
+                "priority": 10,
+                "host": "chr-west.mx.a.cloudfilter.net"
+            }
+        ]
+    },
+    "spf": "charter.net and spectrum.net each publish a `v=spf1 ip4:...` list of Charter ranges ending in `~all`; twc.com publishes `redirect=a._spf.rr.com`, and rr.com's own policy adds `+mx` before `~all`.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Mozilla's Thunderbird autoconfig database lists `mobile.charter.net` for charter.net, spectrum.net and bresnan.net addresses (IMAP 993 SSL, POP 995 SSL, SMTP 587 SSL), and `mail.twc.com` for rr.com addresses (IMAP 993 SSL, SMTP 587 STARTTLS).",
+        "`rr.com` itself publishes `cdptpa-postmx01.email.rr.com` and `dnvrco-postmx01.email.rr.com` at priority 5, while the regional rr.com subdomains people actually use point to the `cloudfilter.net` hosts."
+    ],
+    "faq": [
+        {
+            "q": "Why do charter.net MX records point to cloudfilter.net?",
+            "a": "Charter routes inbound mail for its consumer domains through `chr-east.mx.a.cloudfilter.net` and `chr-west.mx.a.cloudfilter.net`. The `cloudfilter.net` domain is run on Proofpoint name servers. The same two hosts serve spectrum.net, twc.com, brighthouse.com and the regional rr.com domains."
+        },
+        {
+            "q": "Do Time Warner Cable and Road Runner addresses still receive mail?",
+            "a": "Yes, in DNS they are still live. `twc.com`, `roadrunner.com` and regional domains such as `nc.rr.com` publish the same Charter MX hosts as charter.net, and twc.com's SPF points to the `rr.com` policy."
+        },
+        {
+            "q": "What SPF record does charter.net publish?",
+            "a": "charter.net publishes `v=spf1` followed by a list of Charter `ip4` ranges, including `47.43.16.0/23` and `47.43.20.0/24`, ending in `~all`. It does not include any third-party sender."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Charter_Communications",
+        "https://en.wikipedia.org/wiki/Spectrum_Internet",
+        "https://autoconfig.thunderbird.net/v1.1/charter.net",
+        "https://autoconfig.thunderbird.net/v1.1/rr.com"
+    ]
 }

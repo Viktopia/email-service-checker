@@ -1,4 +1,67 @@
 {
     "slug": "hosteurope",
-    "noindex": true
+    "summary": [
+        "Host Europe is the German hosting brand of Host Europe Group. GoDaddy agreed to buy the group for €1.69 billion in December 2016 and completed the deal in April 2017. The German business began as One-2-One GmbH, founded by Mike Behrendt and Uwe Braun, and was sold to Host Europe plc in 2001. It then passed through PIPEX, Oakley Capital, Montagu Private Equity and, in 2013, Cinven. Its Classic Hosting packages (WebPacks, WebServer, MailServer) include mailboxes, and its shared hosting runs in Cologne. In late 2026 Host Europe began moving those mailboxes to Professional Email powered by Titan, saying that Classic Hosting had reached the end of its development cycle.",
+        "On Classic Hosting, the MX record names a host inside the customer's own domain, `mx0.<domain>`, at priority 50. That name resolves to Host Europe's mail cluster at `80.237.138.5` (`mx0.webpack.hosteurope.de`), and hosteurope.de itself uses `mx0.hosteurope.de`, also at 50. The standard SPF record is `v=spf1 a mx include:spf.server-he.de -all`. Host Europe set it automatically on Classic Hosting domains in January 2024 and began publishing DKIM records on 21 February 2024. Domains moved to Titan get `v=spf1 include:secureserver.net -all`, and domains that only forward mail are pointed at GoDaddy's `smtp.secureserver.net` and `mailstore1.secureserver.net`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Host Europe GmbH (Host Europe Group)"
+        },
+        {
+            "label": "Parent company",
+            "value": "GoDaddy (since April 2017)"
+        },
+        {
+            "label": "Origins",
+            "value": "One-2-One GmbH, founded by Mike Behrendt and Uwe Braun"
+        },
+        {
+            "label": "Mail platform",
+            "value": "Classic Hosting, moving to Professional Email (Titan) from late 2026"
+        }
+    ],
+    "mx": {
+        "context": "Classic Hosting pattern seen on the customer domains sampled, where `mx0.<domain>` resolves to `80.237.138.5` (`mx0.webpack.hosteurope.de`), checked 2026-12-19. Domains moved to Professional Email's forwarding service use `smtp.secureserver.net` (0) and `mailstore1.secureserver.net` (10) instead.",
+        "records": [
+            {
+                "priority": 50,
+                "host": "mx0.<domain>"
+            }
+        ]
+    },
+    "spf": "include:spf.server-he.de (Classic Hosting: `v=spf1 a mx include:spf.server-he.de -all`). After the move to Titan the record becomes `v=spf1 include:secureserver.net -all`.",
+    "dkim": "Host Europe signs outgoing Classic Hosting mail. Since 21 February 2024 it has published the DKIM record automatically for Classic Hosting domains in its own DNS. External domains, third-level domains and domains on other nameservers are excluded. For those, KIS shows the record under Produktverwaltung, Konfigurieren, Domains, Externe Domains, and it has to be added at the DNS provider.",
+    "setupDocs": "https://www.hosteurope.de/faq/domains/verwaltung/spf_dkim_classic_hosting",
+    "notes": [
+        "Domains moved to Titan that still send mail from scripts on Classic Hosting need `v=spf1 a mx include:spf.server-he.de -all` restored. Host Europe says the resulting SPF warning in the Professional Email admin can be ignored.",
+        "After the move to Titan, webmail is at `email.secureserver.net` and SMTP sending goes through `smtpout.secureserver.net` on port 465, the same hosts GoDaddy uses.",
+        "Since 17 November 2008 Host Europe's mail cluster has used its own blocklist, HEIPBL, built from spam traps. Listed IPs are greylisted, and an entry expires after 24 hours unless more than 30 messages have come from that IP.",
+        "Host Europe explains the `_dmarc` TXT record in its FAQ but says it cannot provide support for DMARC."
+    ],
+    "faq": [
+        {
+            "q": "What is the MX record for Host Europe?",
+            "a": "On Classic Hosting the MX points to `mx0.yourdomain.de` with priority 50. That hostname is an A record in your own zone that leads to Host Europe's mail cluster. Domains that Host Europe has moved to its Titan forwarding service use `smtp.secureserver.net` (0) and `mailstore1.secureserver.net` (10)."
+        },
+        {
+            "q": "What SPF record does Host Europe use?",
+            "a": "For Classic Hosting the standard record is `v=spf1 a mx include:spf.server-he.de -all`. Host Europe adds it automatically to domains in its DNS that had no SPF record. After a move to Professional Email (Titan) the record is changed to `v=spf1 include:secureserver.net -all`."
+        },
+        {
+            "q": "Does Host Europe support DKIM?",
+            "a": "Yes. Since 21 February 2024 Host Europe has signed Classic Hosting mail and set the DKIM record automatically for domains on its nameservers. For external domains or other nameservers, copy the record from KIS (Externe Domains) to your DNS provider. Host Europe does not provide DMARC support."
+        }
+    ],
+    "sources": [
+        "https://www.hosteurope.de/faq/domains/verwaltung/spf_dkim_classic_hosting",
+        "https://www.hosteurope.de/faq/domains/verwaltung/spf",
+        "https://www.hosteurope.de/faq/domains/verwaltung/dmarc_record",
+        "https://www.hosteurope.de/faq/e-mail/allgemeines4/informationen-zum-mailcluster-und-heipbl",
+        "https://www.hosteurope.de/faq/aktionen/email-umstellung/allgemeine-fragen",
+        "https://www.hosteurope.de/faq/aktionen/email-umstellung/prozess-titan",
+        "https://www.hosteurope.de/faq/aktionen/email-umstellung/aktionen-nach-umstellung",
+        "https://de.wikipedia.org/wiki/Host_Europe"
+    ]
 }

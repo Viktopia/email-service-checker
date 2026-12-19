@@ -1,4 +1,63 @@
 {
     "slug": "discard-email",
-    "noindex": true
+    "summary": [
+        "Discard.email is a former name of Tempr.email, a disposable inbox service run by appfield.net in Chemnitz, Germany; its founder and operator is Frank Burian. The service began in 2004 as `discardmail.com` and later moved to `spambog.com`. In January 2015 TheDomains reported its relaunch as Discard.email, with an option for users to attach their own domains. It has run as Tempr.email since 2017, and `discard.email` now redirects there. Anyone can open an inbox on one of about 63 domains without registering. Mail stays for 30 days, a free account adds password protection and custom domains, and sending, forwarding and replying need premium access.",
+        "`discard.email` publishes one MX, `mx.discard.email` at priority 10, which resolves to `159.195.62.192`. The current `tempr.email` domain and the older `discardmail.com`, `discardmail.de`, `spambog.com` and `spambog.de` all point their MX at that host. `trashmailr.com`, another domain in the inbox picker, uses `mx.trashmailr.com` at priority 5, which resolves to the same IP. `tempr.email` publishes SPF `v=spf1 a -all`, while `discard.email` has no SPF record. A domain owner who adds a domain through a free account must point its MX records at the service before Tempr.email lists it for other users."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "appfield.net, Chemnitz, Germany"
+        },
+        {
+            "label": "Founded",
+            "value": "2004, as discardmail.com"
+        },
+        {
+            "label": "Current name",
+            "value": "Tempr.email (since 2017)"
+        },
+        {
+            "label": "Message retention",
+            "value": "30 days"
+        }
+    ],
+    "mx": {
+        "context": "What discard.email itself publishes (checked 2026-12-19). `tempr.email`, `discardmail.com`, `discardmail.de`, `spambog.com` and `spambog.de` publish the same host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.discard.email"
+            }
+        ]
+    },
+    "spf": "discard.email publishes no SPF record (checked 2026-12-19). `tempr.email` publishes `v=spf1 a -all`, and `trashmailr.com` publishes `v=spf1 a:mailer01.trashmailr.com -all`.",
+    "dkim": null,
+    "setupDocs": "https://tempr.email/en/#owndomain",
+    "notes": [
+        "`https://discard.email/` returns a permanent redirect to `tempr.email`; the old domains still accept mail.",
+        "`trashmailr.com` publishes `mx.trashmailr.com` at priority 5, which resolves to `159.195.62.192`, the same IP as `mx.discard.email`.",
+        "Owners can also use a domain privately, so it never appears in the public domain list; that needs a free account combined with premium access."
+    ],
+    "faq": [
+        {
+            "q": "What are the Discard.email MX records?",
+            "a": "`discard.email` has one MX record, `mx.discard.email` at priority 10. `tempr.email`, `discardmail.com`, `discardmail.de`, `spambog.com` and `spambog.de` use the same host."
+        },
+        {
+            "q": "Does Discard.email have an SPF record?",
+            "a": "`discard.email` publishes none. Its successor domain `tempr.email` publishes `v=spf1 a -all`, which authorises only the domain's own A record."
+        },
+        {
+            "q": "Can I point my own domain at Discard.email?",
+            "a": "Yes, through Tempr.email. With a free account you add the domain under \"My Domain\" and set its MX records; once they are correct the domain is published for all users. Keeping a domain private to yourself needs premium access."
+        }
+    ],
+    "sources": [
+        "https://tempr.email/en/about.htm",
+        "https://tempr.email/en/",
+        "https://www.thedomains.com/2015/01/29/disposable-email-services-product-to-be-rolled-out-on-discard-email",
+        "https://www.giga.de/extra/email/specials/wegwerf-email-erstellen-anbieter-funktionen",
+        "https://praxistipps.chip.de/wegwerf-email-adressen-diese-anbieter-gibts_1674"
+    ]
 }

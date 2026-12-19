@@ -1,4 +1,64 @@
 {
     "slug": "burner-mail",
-    "noindex": true
+    "summary": [
+        "Burner Mail is an email alias service operated from Romania, and its terms are governed by Romanian law. It launched in June 2018 with browser extensions for Chrome and Firefox. Unlike open throwaway inboxes, it needs an account: each address forwards to the inbox the user signed up with, as ghacks noted in its review that month. The extension adds an icon to email fields and creates an address made of the site's name plus a random string. Users can disable, delete or reply from each address. In June 2026 Burner Mail closed its public free plan, so new users must pay before creating addresses, while existing free accounts keep their limits.",
+        "`burnermail.io` publishes a single MX, `mail.burnermail.io` at priority 10, which resolves to `23.239.2.211`. The alias domain in Burner Mail's FAQ example, `nicoric.com`, points its MX at the same host with priority 1, so mail for generated addresses arrives at that server before it is forwarded. The SPF record on `burnermail.io` authorises that IP and adds includes for Mailgun, Google and `mail.tryninja.io`, ending in `~all`, and DMARC is set to `p=reject`. The FAQ says forwarded mail travels over TLS with SPF and DKIM, and suspected spam is held encrypted for up to 14 days."
+    ],
+    "facts": [
+        {
+            "label": "Operated from",
+            "value": "Romania"
+        },
+        {
+            "label": "Launched",
+            "value": "June 2018"
+        },
+        {
+            "label": "Type",
+            "value": "Paid alias forwarding with Chrome and Firefox extensions"
+        },
+        {
+            "label": "Free plan",
+            "value": "Closed to new users in June 2026"
+        }
+    ],
+    "mx": {
+        "context": "What burnermail.io itself publishes (checked 2026-12-19). `nicoric.com`, the alias domain in Burner Mail's FAQ example, publishes `mail.burnermail.io` at priority 1.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.burnermail.io"
+            }
+        ]
+    },
+    "spf": "burnermail.io publishes `v=spf1 ip4:23.239.2.211 include:mailgun.org include:_spf.google.com include:mail.tryninja.io include:burnermail.io ~all` (checked 2026-12-19). The last include points the record back at its own domain.",
+    "dkim": "burnermail.io publishes an RSA key at `pic._domainkey.burnermail.io` (checked 2026-12-19). Burner Mail's FAQ says it uses DKIM on the mail it forwards.",
+    "setupDocs": null,
+    "notes": [
+        "A domain whose MX is `mail.burnermail.io` is not necessarily `burnermail.io` itself: generated addresses use alias domains such as `nicoric.com`, which route to the same host.",
+        "`burnermail.io` publishes DMARC `v=DMARC1; p=reject` with aggregate and forensic reports sent to `contact@burnermail.io`.",
+        "Premium users can add a PGP public key to a forwarding address, and Burner Mail then encrypts the mail it forwards to that inbox."
+    ],
+    "faq": [
+        {
+            "q": "What are the Burner Mail MX records?",
+            "a": "`burnermail.io` has one MX record, `mail.burnermail.io` at priority 10, which resolves to `23.239.2.211`. The alias domain `nicoric.com` uses the same host at priority 1."
+        },
+        {
+            "q": "What does the Burner Mail SPF record include?",
+            "a": "It authorises `ip4:23.239.2.211`, the address of `mail.burnermail.io`, and includes `mailgun.org`, `_spf.google.com`, `mail.tryninja.io` and `burnermail.io` itself. It ends in `~all`, so mail from other servers is soft-failed."
+        },
+        {
+            "q": "Does Burner Mail use DKIM?",
+            "a": "Yes. Its FAQ lists DKIM among the protections on forwarded mail, and `burnermail.io` publishes a DKIM key under the selector `pic`. Its DMARC policy is `p=reject`."
+        }
+    ],
+    "sources": [
+        "https://burnermail.io/faq",
+        "https://burnermail.io/terms-and-conditions",
+        "https://burnermail.io/blog/why-were-removing-burner-mails-free-plan/",
+        "https://www.ghacks.net/2018/06/07/burner-emails-for-firefox-and-chrome/",
+        "https://www.producthunt.com/posts/burner-mail",
+        "https://addons.mozilla.org/en-US/firefox/addon/burner-emails/"
+    ]
 }

@@ -1,4 +1,61 @@
 {
     "slug": "hostinger",
-    "noindex": true
+    "summary": [
+        "Hostinger is a Lithuanian web hosting company based in Vilnius. It was founded in Kaunas in 2004 as Hosting Media. That company started the free host 000webhost in 2007 and the cPanel brand Hosting24 in 2008, and renamed itself Hostinger in 2011, the year Arnas Stuopelis joined as chief executive. Daugirdas Jankus took over as chief executive in 2023, with Stuopelis moving to chair the board, and 000webhost closed in 2024 after 17 years. Hostinger's own mail service, Hostinger Mail (also called Hostinger Email), is sold as email plans that can be attached to its hosting or to domains registered elsewhere, and is managed in the hPanel control panel.",
+        "A domain on Hostinger Mail has two MX records, `mx1.hostinger.com` at priority 5 and `mx2.hostinger.com` at priority 10, and the SPF record `v=spf1 include:_spf.mail.hostinger.com ~all`. That include hands on to `relay.mail.hostinger.com` and MailChannels' relay. DKIM uses three CNAMEs under `_domainkey`, `hostingermail-a`, `hostingermail-b` and `hostingermail-c`, each pointing to the matching name under `dkim.mail.hostinger.com`, so Hostinger holds and rotates the keys. On Hostinger nameservers hPanel adds these records itself. For an external domain, a banner on the Email Overview page shows red when the MX records are missing and grey when they point to another provider."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Hostinger"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Vilnius, Lithuania"
+        },
+        {
+            "label": "Founded",
+            "value": "2004, in Kaunas, as Hosting Media (renamed Hostinger in 2011)"
+        }
+    ],
+    "mx": {
+        "context": "What a domain on Hostinger Mail publishes, per Hostinger's manual setup guide. Seen on the customer domains sampled, together with the three `hostingermail` DKIM CNAMEs (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 5,
+                "host": "mx1.hostinger.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx2.hostinger.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.mail.hostinger.com",
+    "dkim": "Three CNAME records: `hostingermail-a._domainkey` → `hostingermail-a.dkim.mail.hostinger.com`, and likewise for `hostingermail-b` and `hostingermail-c`. They are added automatically on Hostinger nameservers. With external DNS, add all three at the DNS provider.",
+    "setupDocs": "https://www.hostinger.com/support/8671319-set-up-a-domain-for-hostinger-email-manually/",
+    "notes": [
+        "Hostinger's setup guide suggests starting DMARC with `v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com` at `_dmarc`.",
+        "For a subdomain, the SPF record goes on the subdomain's own name instead of `@`.",
+        "hostinger.com and its sister domains, such as hostinger.co.uk and zyro.com, receive their own mail through Google (`aspmx.l.google.com`), not through `mx1.hostinger.com` (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What are Hostinger's MX records?",
+            "a": "Hostinger Mail uses two MX records on the root domain: `mx1.hostinger.com` with priority 5 and `mx2.hostinger.com` with priority 10. If the domain uses Hostinger nameservers, hPanel adds them. Otherwise add them at your DNS provider, or use the connect banner on hPanel's Email Overview page for an external domain."
+        },
+        {
+            "q": "What is the SPF record for Hostinger Email?",
+            "a": "The default is `v=spf1 include:_spf.mail.hostinger.com ~all` as a TXT record on `@`. A domain may have only one SPF record, so if you also use a marketing service, combine them in one line, such as `v=spf1 include:_spf.mail.hostinger.com include:emailmktprovider.tld ~all`."
+        },
+        {
+            "q": "What are the DKIM records for Hostinger Email?",
+            "a": "Three CNAME records: `hostingermail-a._domainkey`, `hostingermail-b._domainkey` and `hostingermail-c._domainkey`, pointing to `hostingermail-a.dkim.mail.hostinger.com` and its `-b` and `-c` counterparts. Because they are CNAMEs, Hostinger can change the keys without you editing DNS again."
+        }
+    ],
+    "sources": [
+        "https://www.hostinger.com/support/8671319-set-up-a-domain-for-hostinger-email-manually/",
+        "https://www.hostinger.com/support/1583673-what-is-the-spf-record-for-hostinger-email/",
+        "https://en.wikipedia.org/wiki/Hostinger"
+    ]
 }

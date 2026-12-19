@@ -1,4 +1,62 @@
 {
     "slug": "bell-canada-sympatico",
-    "noindex": true
+    "summary": [
+        "Bell email is the mailbox that comes with Bell Internet, the residential internet service of Bell Canada, part of BCE Inc. The service launched as Sympatico on 29 November 1995 and was renamed Bell Internet on 8 August 2008, which is why many older customers still have `@sympatico.ca` addresses alongside newer `@bell.net` ones. Bell subsidiaries NorthernTel, Télébec and Northwestel kept the Sympatico brand for their own internet services. Bell runs webmail at `bell.net`, with contacts, calendar and tasks, and its help pages describe the inbox as ad-free.",
+        "Bell keeps this mail on its own network rather than a webmail giant's. `sympatico.ca` publishes a single MX, `mx.sympatico.ca`, and `bell.net` publishes `mx.bell.net`, both at priority 0 and both resolving to Bell's 209.71.x.x addresses. The two domains share one SPF policy by pointing at `_spf.bell.net` with a `redirect`, and both sign with the selector `selector1`. Client settings mix the two brands: IMAP is `imap.bell.net`, but POP and SMTP still use `pophm.sympatico.ca` and `smtphm.sympatico.ca`. Business customers get a separate `bellnet.ca` service with its own servers."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Bell Canada (BCE Inc.)"
+        },
+        {
+            "label": "Launched",
+            "value": "29 November 1995, as Sympatico"
+        },
+        {
+            "label": "Renamed",
+            "value": "Bell Internet, 8 August 2008"
+        },
+        {
+            "label": "Mail domains",
+            "value": "bell.net, sympatico.ca"
+        }
+    ],
+    "mx": {
+        "context": "What sympatico.ca publishes (checked 2026-12-19); bell.net publishes `mx.bell.net` at priority 0 instead.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "mx.sympatico.ca"
+            }
+        ]
+    },
+    "spf": "sympatico.ca and bell.net both publish `v=spf1 redirect=_spf.bell.net`, which lists Bell IPv4 ranges and ends in `~all`.",
+    "dkim": "sympatico.ca and bell.net each publish a 2048-bit RSA key under the selector `selector1` (TXT at `selector1._domainkey.sympatico.ca` and `selector1._domainkey.bell.net`).",
+    "setupDocs": "https://support.bell.ca/Internet/Email/How-to-use-Bell-Mail",
+    "notes": [
+        "Client settings: IMAP `imap.bell.net` 993 SSL, POP `pophm.sympatico.ca` 995 SSL, SMTP `smtphm.sympatico.ca` 587 with authentication and TLS. The username is the full email address.",
+        "Bell restricts email-client access to bell.net, bellaliant.net and sympatico.ca mailboxes to a short list of countries, including Canada, the US, the UK, France and Germany. Elsewhere Bell points users to webmail.",
+        "Both domains publish DMARC `p=quarantine` with `sp=none`. The business domain `bellnet.ca` is set up differently, with `mxmta.bellnet.ca` as its MX and DMARC `p=none`."
+    ],
+    "faq": [
+        {
+            "q": "What are the sympatico.ca and bell.net MX records?",
+            "a": "`sympatico.ca` publishes one MX, `mx.sympatico.ca`, and `bell.net` publishes one, `mx.bell.net`. Both are at priority 0 and both are Bell's own servers."
+        },
+        {
+            "q": "What SPF record does Bell email use?",
+            "a": "Both `sympatico.ca` and `bell.net` publish `v=spf1 redirect=_spf.bell.net`. The `_spf.bell.net` record lists Bell's sending IP ranges and ends in `~all`, so mail from other servers soft-fails."
+        },
+        {
+            "q": "What are the Bell email IMAP and SMTP servers?",
+            "a": "Bell lists `imap.bell.net` on port 993 with SSL for IMAP, `pophm.sympatico.ca` on port 995 for POP and `smtphm.sympatico.ca` on port 587 for SMTP, with authentication and TLS. The same settings apply to bell.net and sympatico.ca addresses."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Sympatico",
+        "https://support.bell.ca/Internet/Email/How-to-use-Bell-Mail",
+        "https://support.bell.ca/internet/email/manually-update-bell-mail-program-settings",
+        "https://business.bell.ca/Support/small-business/internet/bell-mail/email-server-settings"
+    ]
 }

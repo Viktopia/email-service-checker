@@ -1,4 +1,72 @@
 {
     "slug": "hey",
-    "noindex": true
+    "summary": [
+        "HEY is a paid email service from 37signals, the Chicago software company behind Basecamp and Ruby on Rails. It launched in June 2020, when the company traded as Basecamp, and within days became the centre of a public dispute with Apple over in-app purchase rules for its iOS app. The company went back to the 37signals name in May 2022. HEY is built around its own web and desktop apps: mail from a new sender is held until the user approves that sender, tracking pixels are blocked, and the mailbox cannot be opened in a standalone client such as Thunderbird.",
+        "Personal `@hey.com` addresses are served by `home-mx.app.hey.com`. Custom domains run on HEY for Domains, a separate product with its own account, billed at $10 a month for the first user and $12 for each additional one. HEY shows the MX, SPF and DKIM values for each domain in the account's DNS setup, and has the MX records changed only at the final switchover step. Because MX routes every address on a domain, HEY says the whole company has to move. 37signals' own domain points at `work-mx.app.hey.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "37signals LLC"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Chicago, Illinois, United States"
+        },
+        {
+            "label": "Launched",
+            "value": "June 2020"
+        },
+        {
+            "label": "Custom domains",
+            "value": "HEY for Domains: $10/month first user, $12/month each further user"
+        },
+        {
+            "label": "IMAP/POP access",
+            "value": "Not available; HEY's own apps only"
+        }
+    ],
+    "mx": {
+        "context": "What hey.com publishes for personal HEY addresses, and what 37signals.com publishes for its own HEY-hosted domain (checked 2026-12-19). A HEY for Domains account shows the exact MX records and priorities to publish at its switchover step.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "home-mx.app.hey.com"
+            },
+            {
+                "priority": 10,
+                "host": "work-mx.app.hey.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.hey.com",
+    "dkim": "Per-domain records shown in the HEY for Domains DNS setup; copy the selector and value exactly as HEY lists them. hey.com itself signs with the selector `heymail`.",
+    "setupDocs": "https://www.hey.com/domains/",
+    "notes": [
+        "`_spf.hey.com` currently resolves to `v=spf1 ip4:204.62.114.0/23 -all`. hey.com publishes `v=spf1 include:_spf.hey.com ~all` and a DMARC policy of `p=quarantine`.",
+        "HEY does not import mail from other services. A domain moving to HEY for Domains keeps its addresses, but past mail stays with the old provider.",
+        "HEY recommends starting DMARC at `p=none` and moving to `p=quarantine` once DMARC reports show every legitimate sender passing; mail that fails DMARC on a quarantine policy may land in HEY's Spam."
+    ],
+    "faq": [
+        {
+            "q": "What are the HEY MX records?",
+            "a": "hey.com publishes a single MX record, 10 home-mx.app.hey.com, which handles personal @hey.com addresses. Domains on HEY for Domains publish the records shown in their account's DNS setup; 37signals' own domain, for example, uses 10 work-mx.app.hey.com."
+        },
+        {
+            "q": "What SPF record does HEY for Domains need?",
+            "a": "Add include:_spf.hey.com to the domain's single SPF record, before the final all mechanism. If HEY is the only sender, v=spf1 include:_spf.hey.com ~all is enough; if other services also send for the domain, keep their includes in the same record."
+        },
+        {
+            "q": "Can some staff use HEY for Domains while others stay on Google Workspace?",
+            "a": "No. HEY's help centre says everyone with an address on the domain has to switch, because the domain's MX records can only send incoming mail to one provider. Google Calendar and Drive can still be used alongside HEY."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Hey_(email_service)",
+        "https://en.wikipedia.org/wiki/37signals",
+        "https://www.hey.com/domains/",
+        "https://help.hey.com/article/753-does-our-whole-company-have-to-switch",
+        "https://help.hey.com/article/741-how-did-a-spammer-spoof-my-email-address",
+        "https://www.suped.com/learn/dmarc/how-to-set-up-dmarc-dkim-spf-for-hey"
+    ]
 }

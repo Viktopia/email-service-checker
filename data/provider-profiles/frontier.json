@@ -1,4 +1,66 @@
 {
     "slug": "frontier",
-    "noindex": true
+    "summary": [
+        "Frontier email covers the `frontier.com` and `frontiernet.net` mailboxes of Frontier Communications, a Dallas-based telephone and fibre company that started life in 1935 as Citizens Utilities. Verizon agreed to buy Frontier for $20 billion in September 2024 and completed the purchase on 20 January 2026, so the Frontier help centre now carries a Verizon copyright. Frontier says that since 20 March 2024 its email service and support have been handled by Yahoo, without changes to features or settings. Customers sign in at `login.yahoo.com` and take password resets and other questions to Yahoo's support centre.",
+        "Both mail domains hand inbound mail straight to Yahoo. `frontier.com` and `frontiernet.net` publish `mta5`, `mta6` and `mta7.am0.yahoodns.net` at priority 1, the same hosts as `yahoo.com`. Their SPF records include `_spf.mail.yahoo.com` alongside Frontier's own `_spf.frontier.com` ranges. Because `frontier.com` is also the company's corporate domain, its SPF additionally authorises SendGrid, Marketo, Act-On and a Proofpoint-hosted include. The old client hostnames still resolve inside Frontier's network: `imap.frontier.com` is a CNAME for `mproxy.glb.frontiernet.net` and `smtp.frontier.com` for `relay.glb.frontiernet.net`. `frontier.com` sets DMARC to `p=none` with reports going to Proofpoint, and `frontiernet.net` publishes no DMARC record."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Frontier Communications, owned by Verizon since 20 January 2026"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Dallas, Texas, US"
+        },
+        {
+            "label": "Email handled by Yahoo",
+            "value": "Since 20 March 2024"
+        },
+        {
+            "label": "Mail domains",
+            "value": "frontier.com, frontiernet.net"
+        }
+    ],
+    "mx": {
+        "context": "What frontier.com publishes (checked 2026-12-19); frontiernet.net publishes the same three Yahoo hosts.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mta5.am0.yahoodns.net"
+            },
+            {
+                "priority": 1,
+                "host": "mta6.am0.yahoodns.net"
+            },
+            {
+                "priority": 1,
+                "host": "mta7.am0.yahoodns.net"
+            }
+        ]
+    },
+    "spf": "frontiernet.net publishes `v=spf1 include:_spf.frontier.com include:_spf2.frontier.com include:_spf.mail.yahoo.com ~all`; frontier.com publishes `include:_spf.frontier.com include:_spf.mail.yahoo.com` plus `sendgrid.net`, `mktomail.com`, `icpbounce.com`, a `pphosted.com` include, `_netblocks.act-on.net` and one IPv4 address, ending in `~all`.",
+    "dkim": null,
+    "setupDocs": "https://frontier.com/helpcenter/internet/how-to-use-frontier-email-on-computer",
+    "notes": [
+        "The `s1` and `s2` DKIM selectors on frontier.com are CNAMEs to SendGrid keys. They belong to mail Frontier sends through SendGrid, not to the Yahoo-hosted mailboxes."
+    ],
+    "faq": [
+        {
+            "q": "Why do frontier.com MX records point to Yahoo?",
+            "a": "Frontier's email service has been handled by Yahoo since 20 March 2024. `frontier.com` and `frontiernet.net` both publish Yahoo's `mta5`, `mta6` and `mta7.am0.yahoodns.net` at priority 1, so incoming mail goes straight to Yahoo."
+        },
+        {
+            "q": "Where do I sign in to Frontier email?",
+            "a": "Frontier directs customers to `login.yahoo.com`: enter the full Frontier email address and password there. Yahoo's support centre handles password resets and other email questions."
+        },
+        {
+            "q": "What SPF record does frontiernet.net publish?",
+            "a": "`v=spf1 include:_spf.frontier.com include:_spf2.frontier.com include:_spf.mail.yahoo.com ~all`. It covers Frontier's own sending ranges and Yahoo's, and soft-fails everything else."
+        }
+    ],
+    "sources": [
+        "https://frontier.com/helpcenter/internet/how-to-use-frontier-email-on-computer",
+        "https://en.wikipedia.org/wiki/Frontier_Communications"
+    ]
 }

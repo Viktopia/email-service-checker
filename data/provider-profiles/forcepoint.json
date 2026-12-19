@@ -1,4 +1,74 @@
 {
     "slug": "forcepoint",
-    "noindex": true
+    "summary": [
+        "Forcepoint is a security software company headquartered in Austin, Texas. Phil Trubey founded it in San Diego in 1994 as NetPartners, a network security reseller; it was renamed Websense in 1999 and became Forcepoint in 2016, after Raytheon bought 80% of it in 2015. Francisco Partners bought Forcepoint from Raytheon Technologies, closing the deal on 11 January 2021. On 2 October 2023 Forcepoint's Global Governments and Critical Infrastructure business was sold to TPG and became a separate company, renamed Everfox in January 2024, while Forcepoint kept the commercial business. Its hosted filter, Forcepoint Email Security Cloud, receives a domain's mail, scans it and hands it on to the organisation's own mail gateway.",
+        "Forcepoint Email Security Cloud uses hostnames under `mailcontrol.com`, and every account has its own. Inbound records take the form `custNNNN-1.in.mailcontrol.com` and `custNNNN-2.in.mailcontrol.com`, shown in the cloud portal under Email > Settings > DNS Records & Service IPs, and Forcepoint asks for both at the same preference with no fallback MX. Outbound mail is sent to a matching customer host ending in `out.mailcontrol.com`. Forcepoint also hosts the DKIM keys: a customer publishes two CNAMEs, `fpkeyNNN-1._domainkey` and `fpkeyNNN-2._domainkey`, pointing to the same names under `out.mailcontrol.com`, and the keys rotate every six months."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Francisco Partners (acquisition completed 11 January 2021)"
+        },
+        {
+            "label": "Formerly known as",
+            "value": "NetPartners, then Websense"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Austin, Texas, USA"
+        },
+        {
+            "label": "Government business",
+            "value": "Sold to TPG on 2 October 2023; renamed Everfox in January 2024"
+        },
+        {
+            "label": "MX domain",
+            "value": "mailcontrol.com"
+        }
+    ],
+    "mx": {
+        "context": "What forcepoint.com publishes (checked 2026-12-19). Customer domains get their own `custNNNN-1` and `custNNNN-2.in.mailcontrol.com` hosts from the cloud portal, and Forcepoint's guides ask for both at the same preference, which forcepoint.com's own pair does not follow. forcepoint.net publishes `cluster-a.mailcontrol.com` and `cluster-j.mailcontrol.com`, both at 10 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 100,
+                "host": "cust78413-1.in.mailcontrol.com"
+            },
+            {
+                "priority": 200,
+                "host": "cust78413-2.in.mailcontrol.com"
+            }
+        ]
+    },
+    "spf": "include:mailcontrol.com",
+    "dkim": "Forcepoint manages the key pairs. Each signing domain publishes two CNAMEs, `fpkeyNNN-1._domainkey` and `fpkeyNNN-2._domainkey`, pointing to `fpkeyNNN-1._domainkey.out.mailcontrol.com` and `fpkeyNNN-2._domainkey.out.mailcontrol.com`, where NNN is a number unique to the account.",
+    "setupDocs": "https://help.forcepoint.com/emailsec/en-us/cloud/getting_started/7e69317e-f777-44cd-80e4-b83699233d97.html",
+    "notes": [
+        "Forcepoint asks customers to remove fallback MX records, because spammers send through them to get around the filter on the main route.",
+        "For outbound routing, the mail gateway should use the customer-specific `out.mailcontrol.com` hostname rather than the addresses it resolves to, which can change.",
+        "The second DKIM key, `fpkeyNNN-2`, is only published by Forcepoint six months after the first, but both CNAMEs need to be in place from the start so that rotation needs no further change."
+    ],
+    "faq": [
+        {
+            "q": "Why does my MX record point to mailcontrol.com?",
+            "a": "The domain's mail is filtered by Forcepoint Email Security Cloud. Mail is delivered to `custNNNN-1` or `custNNNN-2.in.mailcontrol.com`, scanned, and then passed to the organisation's own mail gateway, so the MX record does not reveal which mailbox system sits behind it."
+        },
+        {
+            "q": "What SPF include does Forcepoint Email Security Cloud use?",
+            "a": "`include:mailcontrol.com`, added to the domain's existing SPF record or published as `v=spf1 include:mailcontrol.com ~all` for a domain that sends only through Forcepoint. forcepoint.com uses the same include in its own record."
+        },
+        {
+            "q": "How is DKIM set up for Forcepoint email?",
+            "a": "Publish the two CNAMEs listed in the portal under Email > Settings > DNS Records & Service IPs, `fpkeyNNN-1._domainkey` and `fpkeyNNN-2._domainkey`, pointing to the same names under `out.mailcontrol.com`, then enable a DKIM signing rule. Forcepoint holds and rotates the keys."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Forcepoint",
+        "https://www.forcepoint.com/newsroom/2021/francisco-partners-completes-acquisition-forcepoint",
+        "https://www.forcepoint.com/newsroom/2023/tpg-completes-acquisition-forcepoint-global-governments-and-critical-infrastructure",
+        "https://help.forcepoint.com/emailsec/en-us/cloud/getting_started/7e69317e-f777-44cd-80e4-b83699233d97.html",
+        "https://help.forcepoint.com/emailsec/en-us/cloud/getting_started/99eddb5b-d71b-41f3-9dd0-7729ed2aa98c.html",
+        "https://help.forcepoint.com/fpone/cloud-web/onlinehelp/guid-dec7d861-339e-4e66-b15a-c9dda594e081.html",
+        "https://help.forcepoint.com/fpone/cloud-web/onlinehelp/guid-b1190c10-f6b6-44a8-b313-805ae70ec004.html",
+        "https://easydmarc.com/blog/forcepoint-spf-and-dkim-configuration/"
+    ]
 }
