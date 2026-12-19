@@ -1,4 +1,91 @@
 {
     "slug": "comcast-xfinity",
-    "noindex": true
+    "summary": [
+        "Xfinity email is the `comcast.net` mailbox of Comcast Cable Communications, which trades as Xfinity and is based in Philadelphia. Comcast is in the middle of handing the service to Yahoo. From June 2025 it began inviting `comcast.net` users to move their mailboxes to Yahoo Mail, with invitations going out in phases through 2026. The address, messages, folders and contacts move across, but forwarding rules do not, and attachments over 25 MB are left behind. Once a user accepts Yahoo's terms, the mailbox is reachable only through Yahoo. Any account signed in to within the last two years counts as active and can move, including those of former Xfinity customers.",
+        "The move does not show up in the MX records. `comcast.net` still publishes `mx1.mxge.comcast.net` and `mx2.mxge.comcast.net` at priority 5, with six older `mx*a1`, `c1` and `h1.comcast.net` hosts behind them at priority 50, so all inbound mail for the domain still reaches Comcast hosts first. The SPF record does reflect the change: next to Comcast's own ranges it now has `include:_ipspf.yahoo.com`. DMARC is `p=reject` for the domain and its subdomains. Mailboxes not yet moved still use `imap.comcast.net` and `smtp.comcast.net`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Comcast Cable Communications (Xfinity)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Philadelphia, Pennsylvania, US"
+        },
+        {
+            "label": "Platform move",
+            "value": "To Yahoo Mail, invitations from June 2025 through 2026"
+        },
+        {
+            "label": "Mail domain",
+            "value": "comcast.net"
+        }
+    ],
+    "mx": {
+        "context": "What comcast.net publishes (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 5,
+                "host": "mx1.mxge.comcast.net"
+            },
+            {
+                "priority": 5,
+                "host": "mx2.mxge.comcast.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx1a1.comcast.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx1c1.comcast.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx1h1.comcast.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx2a1.comcast.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx2c1.comcast.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx2h1.comcast.net"
+            }
+        ]
+    },
+    "spf": "comcast.net publishes `v=spf1` with three Comcast IPv4 ranges plus `include:_spfv6.comcast.net`, `include:_spf.mdp.comcast.net` and `include:_ipspf.yahoo.com`, ending in `~all`.",
+    "dkim": null,
+    "setupDocs": "https://www.xfinity.com/support/articles/email-client-programs-with-xfinity-email",
+    "notes": [
+        "Before the move: IMAP `imap.comcast.net` 993 SSL (143 if needed), POP `pop3.comcast.net` 995, SMTP `smtp.comcast.net` 587 (465 if needed) with TLS. Third-party access has to be switched on in Xfinity's email settings first, and port 25 is not supported.",
+        "After the move: Yahoo lists IMAP `imap.mail.yahoo.com` 993 and SMTP `smtp.mail.yahoo.com` 587, both SSL/TLS, with the full @comcast.net address as username and a Yahoo app password.",
+        "`xfinity.com` is a separate domain whose MX points to six of the `comcast.net` hosts at priority 5."
+    ],
+    "faq": [
+        {
+            "q": "Why does comcast.net SPF include Yahoo?",
+            "a": "Because comcast.net mailboxes are moving to Yahoo Mail, and moved mailboxes send through Yahoo's servers. comcast.net's SPF keeps Comcast's own ranges and adds `include:_ipspf.yahoo.com` so mail from both platforms passes."
+        },
+        {
+            "q": "What are the comcast.net MX records?",
+            "a": "comcast.net publishes `mx1.mxge.comcast.net` and `mx2.mxge.comcast.net` at priority 5, and six backup hosts (`mx1a1`, `mx1c1`, `mx1h1`, `mx2a1`, `mx2c1`, `mx2h1.comcast.net`) at priority 50. They have not changed to Yahoo hostnames."
+        },
+        {
+            "q": "Do I keep my comcast.net address when moving to Yahoo Mail?",
+            "a": "Yes. Xfinity says the address, messages, folders and contacts stay the same. Forwarding stops, though, and messages with attachments over 25 MB are not moved. After the move you sign in at Yahoo with the full @comcast.net address."
+        }
+    ],
+    "sources": [
+        "https://www.xfinity.com/support/articles/yahoo-email-migration-overview",
+        "https://www.xfinity.com/email",
+        "https://help.yahoo.com/kb/SLN36803.html",
+        "https://www.xfinity.com/support/articles/email-client-programs-with-xfinity-email",
+        "https://en.wikipedia.org/wiki/Xfinity"
+    ]
 }

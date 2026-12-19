@@ -1,4 +1,65 @@
 {
     "slug": "eclipso",
-    "noindex": true
+    "summary": [
+        "eclipso Mail Europe is an owner-run email service based in Bayreuth, Germany. Claus-Peter Beringer founded it in 2003 and is named in the imprint as its founder, owner and operator. It runs on a freemium model with a free basic account and paid Connect, Premium and Business tariffs. These are prepaid for a fixed period and do not renew automatically. Besides mail it offers cloud storage, calendars and contacts, and sends letters, faxes and SMS from the browser. It supports OpenPGP and S/MIME, and OpenPGP end-to-end encryption is free in every tariff, the free one included. eclipso says its servers are only in Germany and run on renewable energy, and that more than 50,000 users have switched to it.",
+        "`eclipso.de`, `eclipso.eu`, `eclipso.at`, `eclipso.ch` and `eclipso.email` all publish the single MX `mail.eclipso.de` at priority 10. That host is at `217.69.254.104`, in a block registered to HL komm in Germany. eclipso.de's SPF is a strict `v=spf1 mx -all`, and DMARC is `p=quarantine` with strict SPF and DKIM alignment. Business customers can bring their own domain. They point its MX at `mail.eclipso.de`, publish `v=spf1 ip4:217.69.254.104 -all`, and add a DKIM CNAME from `mail._domainkey` to `mail._domainkey.eclipso.de`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "eclipso Mail Europe (Claus-Peter Beringer)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Bayreuth, Germany"
+        },
+        {
+            "label": "Founded",
+            "value": "2003"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Business tariff only"
+        }
+    ],
+    "mx": {
+        "context": "What eclipso.de itself publishes (checked 2026-12-19), and the record eclipso's help page gives for a customer's own domain. eclipso.eu, .at, .ch, .net, .me and .email publish the same host.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.eclipso.de"
+            }
+        ]
+    },
+    "spf": "For a customer domain eclipso recommends `v=spf1 ip4:217.69.254.104 -all`. eclipso.de itself publishes `v=spf1 mx -all` (checked 2026-12-19).",
+    "dkim": "A CNAME from `mail._domainkey.<domain>` to `mail._domainkey.eclipso.de`, which holds eclipso's public key. The selector is `mail`.",
+    "setupDocs": "https://www.eclipso.de/faq/e-mail/eclipso-mailserver-mit-eigener-domain-nutzen-mx-record-anpassen",
+    "notes": [
+        "Client settings for all eclipso addresses use `mail.eclipso.de`: POP3 on 995 and IMAP on 993 with SSL/TLS, SMTP on 465 (SSL) or 587 (STARTTLS). Access for mail programs has to be enabled first under Einstellungen → POP3/IMAP/SMTP.",
+        "For custom domains eclipso suggests starting DMARC at `p=none` and moving to `p=quarantine` or `p=reject` after a few days of testing. You tell eclipso the domain and the switch-over time so it can enable the domain on your account.",
+        "Netzwelt's review of the free tier found 4 GB of storage, split into 2 GB for mail and 2 GB of cloud space."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does eclipso use?",
+            "a": "One MX record pointing to `mail.eclipso.de` with priority 10. eclipso's help page also gives an optional A record, `mail.<yourdomain>`, pointing to `217.69.254.104`. A custom domain requires the eclipso Business tariff."
+        },
+        {
+            "q": "How do I set up SPF and DKIM for eclipso?",
+            "a": "For SPF, publish `v=spf1 ip4:217.69.254.104 -all` at the domain root. For DKIM, add a CNAME `mail._domainkey` pointing to `mail._domainkey.eclipso.de`. eclipso also recommends a DMARC record, starting with `p=none`."
+        },
+        {
+            "q": "What are eclipso's IMAP and SMTP server settings?",
+            "a": "Incoming and outgoing mail both use `mail.eclipso.de`. IMAP runs on 993 and POP3 on 995 with SSL/TLS. SMTP runs on 465 with SSL or 587 with STARTTLS. The settings are the same for every eclipso domain ending."
+        }
+    ],
+    "sources": [
+        "https://www.eclipso.de/faq/e-mail/eclipso-mailserver-mit-eigener-domain-nutzen-mx-record-anpassen",
+        "https://www.eclipso.de/pop3-smtp-imap-einstellungen/",
+        "https://www.eclipso.de/ueber_uns/",
+        "https://www.eclipso.de/impressum/",
+        "https://www.eclipso.de/",
+        "https://www.netzwelt.de/e-mail/eclipso-mail-europe-test.html",
+        "https://rdap.org/ip/217.69.254.104"
+    ]
 }

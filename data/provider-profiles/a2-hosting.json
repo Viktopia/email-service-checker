@@ -1,4 +1,60 @@
 {
     "slug": "a2-hosting",
-    "noindex": true
+    "summary": [
+        "A2 Hosting was a web host that Bryan Muthig founded in 2001 in Ann Arbor, Michigan. The name is local shorthand for the city. It sold shared, reseller, VPS and dedicated hosting on cPanel, added VPS plans in 2007 and its Turbo plans in 2014. World Host Group (WHG) bought the company early in 2025, and at the end of April 2025 A2 Hosting rebranded as hosting.com, with a new Hosting Panel at `my.hosting.com`. The `a2hosting.com` site now redirects to hosting.com, which sells mailboxes included with its hosting and a separate Professional Email product built on Titan.",
+        "On hosting.com's cPanel hosting, mail stays on the hosting server, so the MX record names the customer's own domain at priority 0, or a server under `stableserver.net` such as `s10708.lon1.stableserver.net`. `ns1` to `ns4.stableserver.net` are also hosting.com's nameservers. Its SPF guidance requires `include:spf.mysecurecloudhost.com` for web hosting and `include:spf.supercp.com` for reseller hosting, and both of those records hand on to MailChannels' relay. DKIM is enabled per domain in cPanel's Email Deliverability tool. Professional Email uses different records: `mx1.titan.email` at priority 10, `mx2.titan.email` at 20 and `include:spf.titan.email`."
+    ],
+    "facts": [
+        {
+            "label": "Current name",
+            "value": "hosting.com (rebranded from A2 Hosting in April 2025)"
+        },
+        {
+            "label": "Owner",
+            "value": "World Host Group (since early 2025)"
+        },
+        {
+            "label": "Founded",
+            "value": "2001, in Ann Arbor, Michigan, by Bryan Muthig"
+        }
+    ],
+    "mx": {
+        "context": "Pattern on hosting.com cPanel hosting, where mail stays on the hosting server. On the customer domains sampled, the MX is either the domain itself at priority 0 or a `stableserver.net` server at priority 10 (for example `s10708.lon1.stableserver.net`), checked 2026-12-19. Professional Email domains publish `mx1.titan.email` (10) and `mx2.titan.email` (20) instead.",
+        "records": [
+            {
+                "priority": 0,
+                "host": "<domain>"
+            }
+        ]
+    },
+    "spf": "include:spf.mysecurecloudhost.com (web hosting). Reseller hosting uses `include:spf.supercp.com`, and Professional Email uses `v=spf1 include:spf.titan.email ~all`.",
+    "dkim": "On cPanel hosting, open Email Deliverability in cPanel. If DKIM is missing for a domain, the Repair button installs the key. If the domain's DNS is hosted elsewhere, copy the DKIM record from cPanel's Zone Editor to that provider. Professional Email has a separate DKIM setup.",
+    "setupDocs": "https://kb.hosting.com/docs/managing-e-mail-deliverability-settings",
+    "notes": [
+        "Records added in cPanel only take effect when the domain's nameservers point to hosting.com. With Cloudflare or a registrar's DNS, the SPF, DKIM and DMARC values have to be copied there.",
+        "cPanel does not create a DMARC record. hosting.com suggests starting with `v=DMARC1; p=none;` at `_dmarc`.",
+        "`a2hosting.com` and `hosting.com` receive their own mail through Microsoft 365 (`a2hosting-com.mail.protection.outlook.com`, `hosting-com.mail.protection.outlook.com`, checked 2026-12-19), so the company's own MX tells you nothing about customer domains."
+    ],
+    "faq": [
+        {
+            "q": "What are the MX records for A2 Hosting (hosting.com)?",
+            "a": "On cPanel hosting, hosting.com creates the MX record for you. It points at your own domain, or at your server's `stableserver.net` hostname, so mail is delivered to the hosting server. For Professional Email, delete those records and add `mx1.titan.email` at priority 10 and `mx2.titan.email` at priority 20."
+        },
+        {
+            "q": "What SPF include does A2 Hosting (hosting.com) use?",
+            "a": "Web hosting needs `include:spf.mysecurecloudhost.com`, reseller hosting needs `include:spf.supercp.com`, and Professional Email uses `v=spf1 include:spf.titan.email ~all`. A domain can have only one SPF record, so merge any other sender's include into it, for example `v=spf1 +a +mx include:spf.mysecurecloudhost.com include:sendgrid.net ~all`."
+        },
+        {
+            "q": "Why doesn't my A2 Hosting domain show a2hosting.com in its MX records?",
+            "a": "cPanel mail is delivered to the hosting server itself, so the MX names your own domain or a `stableserver.net` server, not an `a2hosting.com` host. Since A2 Hosting became hosting.com in April 2025, its documentation and nameservers use the hosting.com and `stableserver.net` names."
+        }
+    ],
+    "sources": [
+        "https://www.techradar.com/pro/a2-hosting-rebrands-as-hosting-com",
+        "https://webhosting.today/2025/05/02/a2-hosting-has-officially-rebranded-as-hosting-com/",
+        "https://kb.hosting.com/docs/managing-e-mail-deliverability-settings",
+        "https://kb.hosting.com/docs/setting-up-dns-records-for-titan-mail",
+        "https://kb.hosting.com/docs/setting-the-name-servers-dns-for-a-domain",
+        "https://kb.hosting.com/docs/configuring-dns-records-for-email-in-cloudflare"
+    ]
 }

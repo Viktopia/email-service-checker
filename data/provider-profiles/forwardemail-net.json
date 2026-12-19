@@ -1,4 +1,64 @@
 {
     "slug": "forwardemail-net",
-    "noindex": true
+    "summary": [
+        "Forward Email is a custom-domain email service run by Forward Email LLC, a Delaware company, with its servers mainly in Denver, Colorado. Nicholas Baugh registered `forwardemail.net` on 2 October 2017 and launched the service that November from a 634-line Node.js script published on GitHub. It left beta on 23 November 2020. It began as forwarding only, then added outbound SMTP in May 2023, encrypted IMAP mailbox storage in November 2023, and later POP3, CalDAV and CardDAV. Its code is on GitHub under the BUSL-1.1 and MPL-2.0 licences, and DataPacket became its main data centre provider in February 2025.",
+        "A domain using Forward Email publishes `mx1.forwardemail.net` and `mx2.forwardemail.net`, both at priority 0, and SPF `v=spf1 a include:spf.forwardemail.net -all`. On the free plan the aliases themselves live in DNS: TXT records such as `forward-email=hello:user@gmail.com` on the domain name tell the service where to forward, and anyone can read them. Paid plans keep aliases in the account and publish only a `forward-email-site-verification=` TXT record. Outbound SMTP needs DKIM, Return-Path and DMARC records generated per domain. A Forward Email MX can mean plain forwarding or a mailbox hosted by Forward Email."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Forward Email LLC (Delaware, USA)"
+        },
+        {
+            "label": "Founder",
+            "value": "Nicholas Baugh (2017)"
+        },
+        {
+            "label": "Server location",
+            "value": "Mainly Denver, Colorado (DataPacket)"
+        },
+        {
+            "label": "Source code",
+            "value": "github.com/forwardemail/forwardemail.net (BUSL-1.1 and MPL-2.0)"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per Forward Email's FAQ setup steps. forwardemail.net itself publishes the same two hosts at priority 0 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 0,
+                "host": "mx1.forwardemail.net"
+            },
+            {
+                "priority": 0,
+                "host": "mx2.forwardemail.net"
+            }
+        ]
+    },
+    "spf": "include:spf.forwardemail.net. The recommended record is `v=spf1 a include:spf.forwardemail.net -all`; `spf.forwardemail.net` publishes `v=spf1 a:forwardemail.net include:mx1.forwardemail.net include:mx2.forwardemail.net include:smtp.forwardemail.net -all` (checked 2026-12-19).",
+    "dkim": "Not needed for forwarding. To send through Forward Email's SMTP, the domain adds the DKIM, Return-Path and DMARC records shown under My Account → Domains → Settings → Outbound SMTP Configuration, and Forward Email approves outbound SMTP for each domain once they verify.",
+    "setupDocs": "https://forwardemail.net/en/faq",
+    "notes": [
+        "Forward Email advises against mixing its MX hosts with another provider's by priority. For split delivery, the existing mail server should route unmatched addresses to `mx1.forwardemail.net` and `mx2.forwardemail.net` instead.",
+        "Inbound mail from a sender that is not allowlisted and passes neither SPF, DKIM nor DMARC is rejected with a 550 error."
+    ],
+    "faq": [
+        {
+            "q": "What are the Forward Email MX records?",
+            "a": "`mx1.forwardemail.net` and `mx2.forwardemail.net`, both at priority 0, on the root of the domain. Remove any other MX records for the same name."
+        },
+        {
+            "q": "What SPF record does Forward Email need?",
+            "a": "`v=spf1 a include:spf.forwardemail.net -all`. If you also send through Gmail or Google Workspace, add `include:_spf.google.com` to the same record rather than publishing a second SPF record."
+        },
+        {
+            "q": "What is a forward-email TXT record?",
+            "a": "On Forward Email's free plan, forwarding rules are set as TXT records on the domain, such as `forward-email=user@gmail.com` to send everything to one address. They are public, so anyone can look up where the domain forwards. Paid plans store aliases in the account instead and use a `forward-email-site-verification=` TXT record."
+        }
+    ],
+    "sources": [
+        "https://forwardemail.net/en/faq",
+        "https://forwardemail.net/en/about",
+        "https://github.com/forwardemail/forwardemail.net"
+    ]
 }

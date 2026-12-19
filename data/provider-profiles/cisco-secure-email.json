@@ -1,4 +1,71 @@
 {
     "slug": "cisco-secure-email",
-    "noindex": true
+    "summary": [
+        "Cisco Secure Email is Cisco's email security line, and it grew out of IronPort, an email security company that Cisco agreed to buy on 4 January 2007 for $830 million. The IronPort name still appears in the product's anti-spam engine. Cisco has renamed the products since: its hosted service, once called Cloud Email Security (CES), is now Cisco Secure Email Cloud Gateway, and the on-premises Email Security Appliance (ESA) is now Cisco Secure Email Gateway. A Cloud Gateway customer gets a dedicated allocation of Cisco-hosted gateways, spread over two data centres, which accepts the domain's mail, scans it and relays it to the organisation's own mail system.",
+        "Every allocation has a name, either a code such as `hc1234-49` or the customer's own name, and all its hostnames sit under `iphmx.com`. Cisco's DNS guide lists three per allocation: `mx1.<allocation>.iphmx.com` for the inbound MX addresses, `ob1` for a hosted interface, and `esa` for every address the allocation uses. Outside the US the region appears as an extra label: `eu` for the German data centre, `c3s2` for the UK, `ca` for Canada and `ap` for Asia-Pacific. Cisco asks for two MX records, `mx1` and `mx2`, at equal priority. Outbound mail comes from `esa.<allocation>.iphmx.com`, and SPF uses a per-allocation wildcard, `exists:%{i}.spf.<allocation>.iphmx.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Cisco Systems"
+        },
+        {
+            "label": "Formerly known as",
+            "value": "Cloud Email Security (CES); the on-premises product was the Email Security Appliance (ESA)"
+        },
+        {
+            "label": "Origin",
+            "value": "IronPort, acquisition announced 4 January 2007 ($830 million)"
+        },
+        {
+            "label": "MX domain",
+            "value": "iphmx.com"
+        },
+        {
+            "label": "Data centre regions",
+            "value": "US, UK, Germany, Canada, Asia-Pacific"
+        }
+    ],
+    "mx": {
+        "context": "Cisco's documented pattern, shown with the test allocation `hc1234-49` from its load balancer FAQ, which asks for both records at the same priority without fixing a number. Real allocations have the same shape: abbvie.com publishes `mx1` and `mx2.hc3464-92.iphmx.com` at 5, and caltech.edu publishes `mx1` and `mx2.caltech.iphmx.com` at 10 (checked 2026-12-19). Allocations outside the US add the region label, as in `mx1.<allocation>.eu.iphmx.com`.",
+        "records": [
+            {
+                "priority": null,
+                "host": "mx1.hc1234-49.iphmx.com"
+            },
+            {
+                "priority": null,
+                "host": "mx2.hc1234-49.iphmx.com"
+            }
+        ]
+    },
+    "spf": "A wildcard for the allocation, supplied at activation: `exists:%{i}.spf.<allocation>.iphmx.com`. Cisco's example is `v=spf1 exists:%{i}.spf.hc1234-49.iphmx.com ~all`.",
+    "dkim": "No fixed Cisco selector. Signing is set up in a signing profile under Mail Policies > Signing Profiles, with a selector the administrator picks. The gateway generates the TXT record for the public key, which is published at `<selector>._domainkey.<domain>`.",
+    "setupDocs": "https://docs.ces.cisco.com/docs/hostnames",
+    "notes": [
+        "Behind a load balancer, `mx1` and `mx2` each resolve to two addresses, one in each of the allocation's data centres, and connections are shared on a least-connection basis.",
+        "Reverse DNS for every address in an allocation is `esa.<allocation>.iphmx.com`, so received headers show the allocation name rather than the customer's domain.",
+        "cisco.com does not route its own mail through `iphmx.com`: it publishes `alln-mx-01.cisco.com`, `rcdn-mx-01.cisco.com` and `aer-mx-01.cisco.com` at 10, 20 and 30 (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What does iphmx.com mean in an MX record?",
+            "a": "The domain's inbound mail is filtered by Cisco Secure Email Cloud Gateway. The label between `mx1.` and `.iphmx.com` is the customer's allocation, plus a region label outside the US. Cisco scans the mail and relays it to the organisation's own mail server, so the `iphmx.com` record does not show which mailbox service holds the mail."
+        },
+        {
+            "q": "What are the Cisco Secure Email MX records?",
+            "a": "Two hosts for the allocation, `mx1.<allocation>.iphmx.com` and `mx2.<allocation>.iphmx.com`, at the same priority, for example `mx1.hc1234-49.iphmx.com` and `mx2.hc1234-49.iphmx.com`. The exact names are in the welcome letter Cisco sends when the allocation is set up."
+        },
+        {
+            "q": "What SPF record does Cisco Secure Email Cloud Gateway use?",
+            "a": "A wildcard for your allocation, `exists:%{i}.spf.<allocation>.iphmx.com`, which Cisco supplies at activation. A domain that sends only through Cisco would publish something like `v=spf1 exists:%{i}.spf.hc1234-49.iphmx.com ~all`."
+        }
+    ],
+    "sources": [
+        "https://docs.ces.cisco.com/docs/hostnames",
+        "https://docs.ces.cisco.com/docs/ces-load-balancer-faq",
+        "https://docs.ces.cisco.com/docs/acronyms",
+        "https://www.cisco.com/c/en/us/support/docs/security/email-security-appliance/213941-esa-replace-existing-dkim-key-with-no.html",
+        "https://en.wikipedia.org/wiki/List_of_acquisitions_by_Cisco"
+    ]
 }

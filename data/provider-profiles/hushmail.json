@@ -1,4 +1,70 @@
 {
     "slug": "hushmail",
-    "noindex": true
+    "summary": [
+        "Hushmail is an encrypted email service run by Hush Communications Ltd of Vancouver, British Columbia. Cliff Baltzley founded it in 1999, and it uses OpenPGP: mail between Hushmail users, or to anyone with a published key, is encrypted end to end, and other recipients can be sent a password-protected message to collect. Its reputation took a hit in 2007, when it handed cleartext copies of messages to US authorities under a mutual legal assistance treaty. Its business plans add custom domains, catch-all addresses and user administration, and its healthcare plans add HIPAA-compliant encryption, Business Associate Agreements and secure web forms.",
+        "Customer domains point at two MX hosts, `plsmtp1.hushmail.com` and `plsmtp2.hushmail.com`, both at priority 10 in Hushmail's instructions, and any older MX records are removed. The rest of the setup is fixed for every customer: SPF `include:_spf.hushmail.com` with `-all`, a DKIM CNAME from `hush._domainkey` to `_dkim.hushmail.com`, and a DMARC record of `p=quarantine; pct=100`. Hushmail publishes step-by-step pages for common registrars and offers to make the DNS changes itself. Its own domains, `hushmail.com` and `hush.com`, list the same two hosts at priority 100."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Hush Communications Ltd"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Vancouver, British Columbia, Canada"
+        },
+        {
+            "label": "Launched",
+            "value": "1999"
+        },
+        {
+            "label": "Encryption",
+            "value": "OpenPGP"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Business plans"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per Hushmail's 'Use Hushmail with your domain' guide. hushmail.com publishes the same two hosts at priority 100 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "plsmtp1.hushmail.com"
+            },
+            {
+                "priority": 10,
+                "host": "plsmtp2.hushmail.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.hushmail.com",
+    "dkim": "CNAME `hush._domainkey` → `_dkim.hushmail.com`. The selector is `hush` for every customer domain, and the key itself is published at `_dkim.hushmail.com`.",
+    "setupDocs": "https://help.hushmail.com/article/1203-use-hushmail-with-your-domain",
+    "notes": [
+        "`_spf.hushmail.com` resolves to `v=spf1 ip4:65.39.178.0/24 ip4:64.69.70.192/28 -all`, the two ranges Hushmail sends from.",
+        "Mail clients use `imap.hushmail.com` on port 993 and `smtp.hushmail.com` on port 465, or 587 as the alternate, both over SSL/TLS, with the full email address as the username.",
+        "Mail sent from a third-party client goes out unencrypted unless the recipient is a Hushmail user or has set a password for receiving encrypted mail."
+    ],
+    "faq": [
+        {
+            "q": "What are the Hushmail MX records?",
+            "a": "Add two MX records on the root of your domain, plsmtp1.hushmail.com and plsmtp2.hushmail.com, both at priority 10, and delete any other MX records. hushmail.com itself lists the same two hosts at priority 100."
+        },
+        {
+            "q": "What SPF record does Hushmail need?",
+            "a": "Publish v=spf1 include:_spf.hushmail.com -all as a TXT record on the root. If another service also sends for the domain, merge its include into that one record rather than adding a second v=spf1 record."
+        },
+        {
+            "q": "What is the Hushmail DKIM selector?",
+            "a": "The selector is hush. Create a CNAME record named hush._domainkey that points to _dkim.hushmail.com, so Hushmail can sign outgoing mail for your domain. Hushmail's guide pairs this with a DMARC TXT record at _dmarc: v=DMARC1; p=quarantine; pct=100."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Hushmail",
+        "https://help.hushmail.com/article/1203-use-hushmail-with-your-domain",
+        "https://try.hushmail.com/updating-your-domain-settings-for-godaddy",
+        "https://help.hushmail.com/article/673-thunderbird-imap"
+    ]
 }

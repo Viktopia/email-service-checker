@@ -1,4 +1,77 @@
 {
     "slug": "hornetsecurity",
-    "noindex": true
+    "summary": [
+        "Hornetsecurity is a cloud email security company from Hanover, Germany. It was founded in 2007 as antispameurope, with Daniel Hofmann as founder, and took the Hornetsecurity name on 22 January 2015. It grew by buying Avira's managed spam filter business in 2018, the Spanish provider Spamina in 2019, its British partner EveryCloud in January 2020, and later Vade. Its main product is 365 Total Protection, a filtering, backup and compliance bundle for Microsoft 365 that it sells mostly through managed service providers. Proofpoint closed its $1.8 billion purchase on 8 December 2025, and Hornetsecurity now runs as a Proofpoint business unit for MSPs and smaller businesses under Hofmann.",
+        "The pre-rename name is still visible in DNS. Hornetsecurity's European onboarding page gives customers four MX hosts, `mx01` to `mx04.hornetsecurity.com` at priorities 10 to 40, yet hornetsecurity.com itself receives mail through `hsmx01` and `hsmx03.antispameurope.com`. Filtered mail reaches the customer's server from `83.246.65.0/24`, `94.100.128.0/20`, `185.140.204.0/22` and `173.45.18.0/24`. Outbound relaying goes through `relay-cluster-eu01.hornetsecurity.com`, and SPF is `include:spf.hornetsecurity.com`. Customers in the US and Canada use a separate setup with `include:spf.pp-tp.com` and MX values from the control panel. A Hornetsecurity MX does not show which mailbox provider sits behind it; for 365 Total Protection customers that is Microsoft 365."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Proofpoint (acquisition completed 8 December 2025, $1.8 billion)"
+        },
+        {
+            "label": "Founded",
+            "value": "2007, as antispameurope (renamed 22 January 2015)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Hanover, Germany"
+        },
+        {
+            "label": "MX domains",
+            "value": "hornetsecurity.com, antispameurope.com"
+        }
+    ],
+    "mx": {
+        "context": "What a European customer domain publishes, per Hornetsecurity's onboarding page; all four hosts resolve to addresses in `94.100.128.0/20` (checked 2026-12-19). US and Canadian customers take their MX values from Control Panel > Spam & Malware Protection > Settings instead. hornetsecurity.com itself publishes `hsmx03.antispameurope.com` (20) and `hsmx01.antispameurope.com` (30) (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx01.hornetsecurity.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx02.hornetsecurity.com"
+            },
+            {
+                "priority": 30,
+                "host": "mx03.hornetsecurity.com"
+            },
+            {
+                "priority": 40,
+                "host": "mx04.hornetsecurity.com"
+            }
+        ]
+    },
+    "spf": "include:spf.hornetsecurity.com (Europe; the recommended record is `v=spf1 include:spf.hornetsecurity.com ~all`). US and Canadian customers use `include:spf.pp-tp.com`. Both hosts list the same core ranges directly as `ip4` entries (checked 2026-12-19).",
+    "dkim": "Two CNAMEs, `hse1._domainkey` → `hse1._domainkey.hornetsecurity.com` and `hse2._domainkey` → `hse2._domainkey.hornetsecurity.com`. Both targets publish RSA keys (checked 2026-12-19). Signing and inbound DKIM validation are then switched on under Security Settings → Email Authentication in the control panel.",
+    "setupDocs": "https://www.hornetsecurity.com/en/onboarding-information/",
+    "notes": [
+        "Hornetsecurity asks customers to allow its delivery ranges through their firewall and check the delivery server, alias domains and user check in the control panel before changing the MX records.",
+        "The EU relay can also be reached under a white-label name, `<domain>.relay.cloud-security.net`. The US relay is `relay01-hz14.pp-tp.com`."
+    ],
+    "faq": [
+        {
+            "q": "What are the Hornetsecurity MX records?",
+            "a": "For European customers, `mx01.hornetsecurity.com` (10), `mx02.hornetsecurity.com` (20), `mx03.hornetsecurity.com` (30) and `mx04.hornetsecurity.com` (40). Customers in the US and Canada should use the MX values shown in their control panel under Spam & Malware Protection > Settings."
+        },
+        {
+            "q": "What does antispameurope.com in an MX record mean?",
+            "a": "antispameurope was Hornetsecurity's name until January 2015, and some MX hosts still use the old domain; hornetsecurity.com's own MX points to `hsmx01` and `hsmx03.antispameurope.com`. A domain whose MX is under `antispameurope.com` has its inbound mail filtered by Hornetsecurity."
+        },
+        {
+            "q": "What SPF and DKIM records does Hornetsecurity use?",
+            "a": "SPF is `include:spf.hornetsecurity.com` in Europe and `include:spf.pp-tp.com` in the US and Canada. DKIM uses two CNAMEs, `hse1._domainkey` and `hse2._domainkey`, pointing to the same names under `hornetsecurity.com`."
+        }
+    ],
+    "sources": [
+        "https://www.hornetsecurity.com/en/onboarding-information/",
+        "https://www.hornetsecurity.com/en/onboarding-information-usa",
+        "https://www.hornetsecurity.com/en/about-us/",
+        "https://www.hornetsecurity.com/de/pressemitteilung/antispameurope-firmiert-sich-hornetsecurity-um/",
+        "https://www.computerwoche.de/article/2706261/antispameurope-wird-zu-hornetsecurity.html",
+        "https://prnewswire.com/news-releases/hornetsecurity-continues-expansion-with-acquisition-of-distribution-partner-everycloud-300986079.html",
+        "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-hornetsecurity",
+        "https://support.valimail.com/en/articles/8835060-hornetsecurity"
+    ]
 }

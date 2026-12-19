@@ -1,4 +1,67 @@
 {
     "slug": "countermail",
-    "noindex": true
+    "summary": [
+        "CounterMail is a paid encrypted webmail service whose servers are in Sweden. Its support pages say it started in 2009–2010. Messages are encrypted with OpenPGP and 4096-bit keys in the browser before they reach the server. Its web servers have no hard drives and boot from CD-ROM, so they cannot write visitors' IP addresses to disk, and an optional USB key file adds a second login factor. Premium accounts include 4 GB and cost $29 for six months, $49 for a year or $79 for two years. Open sign-up closed in September 2019 because of abuse of free trial accounts, and the services page says the service is closed to new registrations. Bitcoin payments for new accounts stopped in June 2024.",
+        "`countermail.com` publishes one MX, `db1.countermail.com` at priority 1, on an address in a block registered to Adminor AB in Sweden; the secondary domain `cmail.nu` uses the same host at priority 10. For a customer domain CounterMail asks for an MX to `db1.countermail.com` at priority 10 and an SPF record of `v=spf1 include:_spf.countermail.com mx ~all`, where the include lists two adjacent `5.226.34.x` addresses. DKIM is a TXT record at `default._domainkey` containing a fixed public key that CounterMail supplies. Its suggested DMARC record is `p=quarantine` with strict alignment and reports sent to `postmaster@countermail.com`."
+    ],
+    "facts": [
+        {
+            "label": "Server location",
+            "value": "Sweden"
+        },
+        {
+            "label": "Started",
+            "value": "2009–2010"
+        },
+        {
+            "label": "Encryption",
+            "value": "OpenPGP, 4096-bit keys"
+        },
+        {
+            "label": "Custom domains",
+            "value": "Supported with a premium account; $15 one-time fee per domain"
+        }
+    ],
+    "mx": {
+        "context": "What a customer domain publishes, per CounterMail's domain FAQ. countermail.com itself publishes the same host at priority 1 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "db1.countermail.com"
+            }
+        ]
+    },
+    "spf": "include:_spf.countermail.com",
+    "dkim": "A TXT record at `default._domainkey.<domain>` holding the public key given in CounterMail's domain FAQ, the same key countermail.com publishes under `default._domainkey`. After adding it you email `opendkim@countermail.com` so CounterMail can enable signing for the domain.",
+    "setupDocs": "https://support.countermail.com/kb/faq.php?id=25",
+    "notes": [
+        "CounterMail's domain rules say the MX must keep pointing to its server: a domain whose MX points elsewhere is removed from the account within 48 hours. Catch-all addresses are not allowed, and `abuse@` on a customer domain always goes to CounterMail's own abuse account.",
+        "Free trial accounts last 10 days, have 100 MB of storage, can only exchange mail with other secure email and VPN providers, and cannot be used in third-party mail clients.",
+        "The recommended SPF record in full is `v=spf1 include:_spf.countermail.com mx ~all`; `_spf.countermail.com` authorises `5.226.34.35` and `5.226.34.34` (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does CounterMail use for my own domain?",
+            "a": "One MX record pointing to `db1.countermail.com` with priority 10, with all other MX records removed. You need a premium account and the domain option, which is a one-time $15 fee per domain."
+        },
+        {
+            "q": "How do I set up SPF and DKIM for CounterMail?",
+            "a": "For SPF, publish `v=spf1 include:_spf.countermail.com mx ~all` at the domain root. For DKIM, add a TXT record at `default._domainkey` with the public key from CounterMail's domain FAQ, then email `opendkim@countermail.com` so it can be activated."
+        },
+        {
+            "q": "Can I still sign up for CounterMail?",
+            "a": "CounterMail's services page says it is closed to new registrations. Its changelog says general sign-up was closed in September 2019 because of abuse of free trials, and its FAQ says new accounts need an invitation code from an existing user. Premium customers with the domain option can still create users on their own domain."
+        }
+    ],
+    "sources": [
+        "https://countermail.com/?p=services",
+        "https://countermail.com/?p=about",
+        "https://countermail.com/?p=server",
+        "https://countermail.com/?p=changelog&t=20240317",
+        "https://support.countermail.com/kb/faq.php?id=25",
+        "https://support.countermail.com/kb/faq.php?id=246",
+        "https://support.countermail.com/kb/faq.php?id=250",
+        "https://www.techradar.com/pro/countermail",
+        "https://rdap.org/ip/5.226.34.35"
+    ]
 }

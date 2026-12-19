@@ -1,4 +1,68 @@
 {
     "slug": "cox-communications",
-    "noindex": true
+    "summary": [
+        "Cox email is the `cox.net` mailbox once supplied with Cox Communications internet service. Cox was an Atlanta cable company founded in February 1962. It agreed in May 2025 to merge with Charter Communications, and the merger completed on 20 August 2026. Cox stopped giving webmail to new customers in August 2019, and at the end of 2023 it announced that the remaining `cox.net` mailboxes would move to Yahoo Mail. Users keep their `cox.net` address after the move, but they reach it through Yahoo rather than Cox.",
+        "In DNS `cox.net` now looks like a Yahoo domain. Its MX records are `mta5`, `mta6` and `mta7.am0.yahoodns.net`, all at priority 1, which are the same three hosts `yahoo.com` uses, so an MX lookup alone cannot tell the two apart. The SPF record includes `_ipspf.yahoo.com` and `cxr.spf.a.cloudfilter.net`, keeps two Cox `68.230.x` ranges and ends in a neutral `?all`. `_dmarc.cox.net` is a CNAME into Agari's DMARC service, which publishes `p=none` with reports going to Agari and Proofpoint. The old Cox client hostnames `imap.cox.net`, `pop.cox.net` and `smtp.cox.net` no longer resolve."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Cox Communications (merged into Charter Communications, August 2026); mailboxes hosted by Yahoo"
+        },
+        {
+            "label": "Founded",
+            "value": "February 1962"
+        },
+        {
+            "label": "New mailboxes",
+            "value": "Not offered to new customers since August 2019"
+        },
+        {
+            "label": "Mail domain",
+            "value": "cox.net"
+        }
+    ],
+    "mx": {
+        "context": "What cox.net publishes (checked 2026-12-19). These are Yahoo's shared inbound hosts.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mta5.am0.yahoodns.net"
+            },
+            {
+                "priority": 1,
+                "host": "mta6.am0.yahoodns.net"
+            },
+            {
+                "priority": 1,
+                "host": "mta7.am0.yahoodns.net"
+            }
+        ]
+    },
+    "spf": "cox.net publishes `v=spf1 include:_ipspf.yahoo.com include:cxr.spf.a.cloudfilter.net ip4:68.230.240.0/24 ip4:68.230.241.0/24 ?all`.",
+    "dkim": null,
+    "setupDocs": "https://help.yahoo.com/kb/mail/SLN36637.html",
+    "notes": [
+        "Yahoo's settings for moved cox.net mailboxes: IMAP `imap.mail.yahoo.com` 993 SSL/TLS, POP `pop.mail.yahoo.com` 995 SSL/TLS, SMTP `smtp.mail.yahoo.com` 465 SSL/TLS. Mail clients need a Yahoo app password, not the regular account password.",
+        "The `cxr.spf.a.cloudfilter.net` include lists twelve individual IPv4 addresses; `cloudfilter.net` is run on Proofpoint name servers."
+    ],
+    "faq": [
+        {
+            "q": "Why do cox.net MX records point to Yahoo?",
+            "a": "Cox moved its cox.net mailboxes to Yahoo Mail, so inbound mail now goes to Yahoo's `mta5`, `mta6` and `mta7.am0.yahoodns.net`, the same hosts yahoo.com uses. The address stays `@cox.net`."
+        },
+        {
+            "q": "What are the cox.net IMAP and SMTP settings now?",
+            "a": "Yahoo lists `imap.mail.yahoo.com` on port 993 and `smtp.mail.yahoo.com` on port 465, both with SSL/TLS, for cox.net mailboxes that have moved. Use the full cox.net address as the username and a Yahoo app password."
+        },
+        {
+            "q": "What SPF record does cox.net publish?",
+            "a": "`v=spf1 include:_ipspf.yahoo.com include:cxr.spf.a.cloudfilter.net ip4:68.230.240.0/24 ip4:68.230.241.0/24 ?all`. The `?all` ending is neutral, so receivers get no pass or fail signal for unlisted servers."
+        }
+    ],
+    "sources": [
+        "https://www.azfamily.com/2023/12/29/cox-is-ending-webmail-service-shifting-remaining-coxnet-users-yahoo-mail/",
+        "https://help.yahoo.com/kb/mail/SLN36637.html",
+        "https://en.wikipedia.org/wiki/Cox_Communications"
+    ]
 }
