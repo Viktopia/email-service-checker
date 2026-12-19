@@ -1,4 +1,71 @@
 {
     "slug": "telus",
-    "noindex": true
+    "summary": [
+        "TELUS email is powered by Google. Subscribers keep their telus.net addresses while using a Google-hosted inbox. TELUS directs browser users to email.telus.net, which sends them to Google's mail interface for the telus.net domain.",
+        "The DNS result explains why an email checker may return Google Workspace even when a customer pays TELUS. All five public exchanges sit under Google's infrastructure. The provider relationship is visible in account support and the address itself."
+    ],
+    "facts": [
+        {
+            "label": "Address domain",
+            "value": "telus.net"
+        },
+        {
+            "label": "Mail platform",
+            "value": "Google"
+        },
+        {
+            "label": "Web entry",
+            "value": "email.telus.net"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 1,
+                "host": "aspmx.l.google.com"
+            },
+            {
+                "priority": 5,
+                "host": "alt1.aspmx.l.google.com"
+            },
+            {
+                "priority": 5,
+                "host": "alt2.aspmx.l.google.com"
+            },
+            {
+                "priority": 10,
+                "host": "alt3.aspmx.l.google.com"
+            },
+            {
+                "priority": 10,
+                "host": "alt4.aspmx.l.google.com"
+            }
+        ],
+        "context": "Observed at `telus.net` on 2026-12-19. The first choice is aspmx.l.google.com. The four alternate names form two further groups with preferences 5 and 10."
+    },
+    "spf": "The `telus.net` policy starts with `v=spf1 ip4:199.185.220.0/24 ip4:198.161.157.0/24` and ends in `~all`. TELUS lists multiple networks. Do not infer the entire sender policy from the Google MX set.",
+    "dkim": "The TXT record at google._domainkey.telus.net contains a public signing key. Its owner combines a Google selector with the subscriber domain.",
+    "setupDocs": "https://www.telus.com/en/support/article/telus-email-transition-general-info",
+    "notes": [
+        "TELUS provides separate first-time activation and device instructions. Complete activation in a browser before troubleshooting a phone's saved settings."
+    ],
+    "faq": [
+        {
+            "q": "Should I change my address to gmail.com?",
+            "a": "Keep the complete telus.net address. Google operates the mailbox for that domain, so an unrelated Gmail account will open a different inbox."
+        },
+        {
+            "q": "Which account type should I choose on a new device?",
+            "a": "Follow TELUS's Google account setup path and enter the subscriber address in the sign-in form."
+        },
+        {
+            "q": "Where do I start a password reset?",
+            "a": "TELUS directs subscribers to telus.com/reset. Check that you are recovering the intended address if multiple Google accounts are open."
+        }
+    ],
+    "sources": [
+        "https://www.telus.com/en/support/article/telus-email-transition-general-info",
+        "https://www.telus.com/en/support/article/set-up-email-on-devices",
+        "https://www.telus.com/en/support/article/set-up-telus-email-first-time?INTCMP=Tcom_suggested_email_to_firstime"
+    ]
 }

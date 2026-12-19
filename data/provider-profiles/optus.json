@@ -1,4 +1,55 @@
 {
     "slug": "optus",
-    "noindex": true
+    "summary": [
+        "OptusNet email addresses are associated with Optus Internet accounts. Optus identifies the primary address with the Internet username and provides separate help for managing additional addresses. That distinction matters when a household changes the account used to sign in.",
+        "The public route now exposes Atmail's au-east infrastructure. Someone searching for an exchange ending in optusnet.com.au may overlook both records even when the recipient typed a valid OptusNet address."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "OptusNet"
+        },
+        {
+            "label": "Webmail",
+            "value": "webmail.optusnet.com.au"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-10.au-east.atmailcloud.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx-20.au-east.atmailcloud.com"
+            }
+        ],
+        "context": "Observed at `optusnet.com.au` on 2026-12-19. The numbers embedded in the two Atmail names match their advertised preferences. Senders normally try the 10 endpoint before the 20 endpoint."
+    },
+    "spf": "The `optusnet.com.au` policy starts with `v=spf1 ip4:211.29.132.0/23 ip4:211.31.132.0/23` and ends in `~all`. The sender policy lists networks separately from the two inbound Atmail destinations.",
+    "dkim": null,
+    "setupDocs": "https://optus.com.au/support/answer/using_an_email_application_with_optusnet_email_1434",
+    "notes": [
+        "Optus encourages IMAP for email applications. Before removing a POP configuration, check whether older messages exist only on that device."
+    ],
+    "faq": [
+        {
+            "q": "Where can I test an Optus address independently of my phone?",
+            "a": "Use webmail.optusnet.com.au with the complete address and its password. Compare the result with the email application."
+        },
+        {
+            "q": "Does the Atmail hostname mean I need a new address?",
+            "a": "It describes the servers receiving messages for optusnet.com.au. Continue to use the account address issued by Optus."
+        },
+        {
+            "q": "Who manages an additional mailbox?",
+            "a": "Follow Optus's address management instructions for the Internet account. The primary username and additional email addresses have different roles."
+        }
+    ],
+    "sources": [
+        "https://optus.com.au/support/answer/using_an_email_application_with_optusnet_email_1434",
+        "https://optus.com.au/support/answer/how_to_change_or_remove_optusnet_email_addresses_2229",
+        "https://optus.com.au/support/answer/can_t_send_or_receive_email_optusnet_troubleshooting_2084"
+    ]
 }

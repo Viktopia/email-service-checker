@@ -1,4 +1,51 @@
 {
     "slug": "trend-micro-email-security",
-    "noindex": true
+    "summary": [
+        "Trend Micro's cloud email security instructions rely on the exchange assigned during provisioning. Its guides cover both Hosted Email Security and newer Email Security deployments. They use different naming conventions, so an older installation guide can lead an administrator to the wrong target.",
+        "The company domain gives a concrete example of an inbound name under tmes.trendmicro.com. The leftmost label is part of that address. A lookup that saves only the parent suffix loses the detail needed to check the route against the welcome message."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "Trend Micro Email Security"
+        },
+        {
+            "label": "Provisioning",
+            "value": "Welcome message"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mad666.in.tmes.trendmicro.com"
+            }
+        ],
+        "context": "Observed at `trendmicro.com` on 2026-12-19. The mad666 label belongs to this observation. Trend Micro directs customers to wait for the welcome or test message before redirecting production traffic."
+    },
+    "spf": "The `trendmicro.com` policy starts with `v=spf1 mx include:_spf-mix.trendmicro.com` and ends in `-all`. The live policy also references a regional TMES sender list. Inbound and outbound routes need separate checks.",
+    "dkim": "A lookup of selector1._domainkey.trendmicro.com followed a delegation to a Microsoft signing name. A message can use a different platform for signing and filtering.",
+    "setupDocs": "https://docs.trendmicro.com/en-US/documentation/article/trend-micro-email-security-online-help-about-mx-records-and",
+    "notes": [
+        "Before a cutover, record the actual downstream server and existing exchange list. Trend Micro's removal instructions require directing inbound SMTP back to your own system."
+    ],
+    "faq": [
+        {
+            "q": "Why do some instructions mention hes.trendmicro.com?",
+            "a": "The Hosted Email Security guide includes that older namespace. Use the guide and regional assignment for the service provisioned on your account."
+        },
+        {
+            "q": "What should I do if the welcome message never arrived?",
+            "a": "Trend Micro instructs administrators to contact support before changing the live exchange."
+        },
+        {
+            "q": "Does the company MX tell me the customer's region?",
+            "a": "It only describes trendmicro.com. Compare the customer's full record with the destination in its own onboarding message."
+        }
+    ],
+    "sources": [
+        "https://docs.trendmicro.com/en-US/documentation/article/trend-micro-email-security-online-help-about-mx-records-and",
+        "https://docs.trendmicro.com/en-US/documentation/article/hosted-email-security-administrator-guide-about-mx-records-and",
+        "https://docs.trendmicro.com/en-us/documentation/article/hosted-email-security-getting-started-guide-about-mx-records-and"
+    ]
 }

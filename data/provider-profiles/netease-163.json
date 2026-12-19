@@ -1,4 +1,68 @@
 {
     "slug": "netease-163",
-    "noindex": true
+    "summary": [
+        "NetEase 163 Mail uses one set of servers to receive Internet mail and another to synchronize folders with apps. The IMAP guides for this service describe an account-level authorization step. An otherwise correct connection can fail when software submits a regular web password.",
+        "To compare NetEase products, read the exchange from left to right. The 163mx group handles this suffix. A live check of yeah.net instead returned yeahmx01 and yeahmx00 under the same parent, while 126.com had a four-host group starting with 126mx."
+    ],
+    "facts": [
+        {
+            "label": "Account suffix",
+            "value": "163.com"
+        },
+        {
+            "label": "IMAP",
+            "value": "imap.163.com"
+        },
+        {
+            "label": "Submission",
+            "value": "smtp.163.com"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "163mx01.mxmail.netease.com"
+            },
+            {
+                "priority": 10,
+                "host": "163mx02.mxmail.netease.com"
+            },
+            {
+                "priority": 10,
+                "host": "163mx03.mxmail.netease.com"
+            },
+            {
+                "priority": 50,
+                "host": "163mx00.mxmail.netease.com"
+            }
+        ],
+        "context": "Observed at `163.com` on 2026-12-19. All three first-choice exchanges have preference 10. A temporary failure on one still leaves two peers before the preference 50 host."
+    },
+    "spf": "`163.com` publishes `v=spf1 include:spf.mail.163.com -all`. The final hard fail applies after evaluating the included sender policy. The 163mx names alone do not define that list.",
+    "dkim": null,
+    "setupDocs": "https://bloop.email/imap-settings/netease-163",
+    "notes": [
+        "When moving a client, enable IMAP access in the 163 web interface and generate the authorization code before testing incoming and outgoing connections."
+    ],
+    "faq": [
+        {
+            "q": "How do I identify the backup server?",
+            "a": "Use the preference column. Despite its 00 suffix, 163mx00 ranks behind 01, 02 and 03."
+        },
+        {
+            "q": "What username should I enter for IMAP?",
+            "a": "The client guides specify the full 163.com email address along with the authorization code for external access."
+        },
+        {
+            "q": "Does a shared NetEase exchange suffix make 126 and 163 addresses interchangeable?",
+            "a": "The public records describe different recipient domains and pools. They provide no evidence that the same local part belongs to one person."
+        }
+    ],
+    "sources": [
+        "https://bloop.email/imap-settings/netease-163",
+        "https://www.inflowmail.ai/docs/providers/netease163",
+        "https://www.emailchaser.com/smtp-settings/netease-163",
+        "https://mail.163.com"
+    ]
 }

@@ -1,4 +1,52 @@
 {
     "slug": "tuta-tutanota",
-    "noindex": true
+    "summary": [
+        "Tuta Mail retained Tutanota infrastructure after its name change. Checks of tuta.com, tuta.io and tutanota.com all returned mail.tutanota.de at preference zero. The older name in an exchange is therefore consistent with a current Tuta mailbox.",
+        "Tuta's custom domain wizard separates ownership verification, recipient creation and the DNS changes that bring mail into the service. Prepare existing addresses and aliases before switching delivery so that mail for an older alias still has a recipient when the new exchange starts answering."
+    ],
+    "facts": [
+        {
+            "label": "Previous name",
+            "value": "Tutanota"
+        },
+        {
+            "label": "Receiving host",
+            "value": "mail.tutanota.de"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 0,
+                "host": "mail.tutanota.de"
+            }
+        ],
+        "context": "Observed at `tuta.com` on 2026-12-19. Zero is a valid preference for this named host. A null MX would have a single dot in place of the hostname and would indicate that the domain accepts no mail."
+    },
+    "spf": "`tuta.com` publishes `v=spf1 include:spf.tutanota.de -all`. The same policy was visible on tutanota.com. The include continues to use the earlier brand.",
+    "dkim": "The wizard supplies _domainkey CNAMEs so Tuta can maintain the public keys. Publish the exact targets shown for the custom domain.",
+    "setupDocs": "https://tuta.com/support/howto",
+    "notes": [
+        "Tuta also documents MTA-STS for encrypted transport between servers. The live _mta-sts.tuta.com record pointed to _mta-sts.tutanota.com during verification."
+    ],
+    "faq": [
+        {
+            "q": "Where do I begin adding my own domain?",
+            "a": "Open Global settings and select the plus sign under Custom email domains. Complete the ownership check before moving recipients."
+        },
+        {
+            "q": "Should I replace tutanota.de with tuta.com in the MX?",
+            "a": "Keep the assigned name intact. Even Tuta's own newer addresses receive mail through the tutanota.de host."
+        },
+        {
+            "q": "Do DKIM and MTA-STS protect the same thing?",
+            "a": "DKIM authenticates a signature on a message. MTA-STS tells supporting sending servers how to enforce transport security for delivery."
+        }
+    ],
+    "sources": [
+        "https://tuta.com/support/howto",
+        "https://tuta.com/support/domain",
+        "https://tuta.com/blog/dkim-custom-email-domain",
+        "https://tuta.com/de/blog/tutanota-is-now-tuta"
+    ]
 }

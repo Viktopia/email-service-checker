@@ -1,4 +1,51 @@
 {
     "slug": "tucows-opensrs-hover-onlydomains-rebel",
-    "noindex": true
+    "summary": [
+        "Tucows OpenSRS provides a hosted email platform through resellers. A customer's account and billing can be managed under a retail brand while DNS identifies hostedemail.com. Hover documents both its usual configuration and an exception for former VistaPrint customers.",
+        "The OpenSRS reseller guide separates clusters. A b label between cust and hostedemail.com can change which system accepts a domain's mail. Preserve that label when comparing an existing account with a reseller's onboarding instructions."
+    ],
+    "facts": [
+        {
+            "label": "Platform",
+            "value": "OpenSRS Hosted Email"
+        },
+        {
+            "label": "Example reseller",
+            "value": "Hover"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.hover.com.cust.hostedemail.com"
+            }
+        ],
+        "context": "Observed at `hover.com` on 2026-12-19. Hover's own exchange includes its domain before cust. Its help center separately shows a customer-specific cust.b.hostedemail.com route for Enhanced Email cluster B."
+    },
+    "spf": "The `hover.com` policy starts with `v=spf1 include:_spf.hostedemail.com include:support.zendesk.com` and ends in `~all`. The first include references the hosted platform. Hover's other corporate senders need not be authorized on a retail customer's domain.",
+    "dkim": null,
+    "setupDocs": "https://support.opensrs.com/support/solutions/articles/201000063484",
+    "notes": [
+        "Check the cluster in the reseller controls before recreating DNS after a transfer. Match both the assigned exchange and the client connection settings for that cluster."
+    ],
+    "faq": [
+        {
+            "q": "Can I tell which reseller sold a mailbox from hostedemail.com?",
+            "a": "The suffix identifies the platform. Use account records or the billing portal to identify the reseller that supports a particular address."
+        },
+        {
+            "q": "Which Hover customers need the B variant?",
+            "a": "Hover specifically calls out former VistaPrint customers on its Enhanced Email cluster B. Confirm the account before replacing an existing record."
+        },
+        {
+            "q": "Should I change a working record to match hover.com?",
+            "a": "Use the assigned target in the reseller guide. Some targets include the customer's own domain, so a literal copy can refer to another account."
+        }
+    ],
+    "sources": [
+        "https://support.opensrs.com/support/solutions/articles/201000063484",
+        "https://support.hover.com/support/solutions/articles/201000064728-managing-dns-records-at-hover",
+        "https://support.hover.com/support/solutions/articles/201000064756-buying-and-managing-your-email-accounts"
+    ]
 }

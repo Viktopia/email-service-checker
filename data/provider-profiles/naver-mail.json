@@ -1,4 +1,62 @@
 {
     "slug": "naver-mail",
-    "noindex": true
+    "summary": [
+        "Naver Mail provides web access and a separate IMAP and SMTP path for clients such as Thunderbird. Its Korean help center describes application credentials and the account settings that permit external access. These matter when webmail works but a phone repeatedly prompts for a password.",
+        "A lookup for naver.com returns a distinctive sequence. The primary exchange is mx1.mail.naver.com. The next group starts at mx4 and runs through mx6. There is no requirement for the numbers in DNS hostnames to be consecutive."
+    ],
+    "facts": [
+        {
+            "label": "IMAP",
+            "value": "imap.naver.com, 993"
+        },
+        {
+            "label": "SMTP",
+            "value": "smtp.naver.com, 587"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.mail.naver.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx4.mail.naver.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx5.mail.naver.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx6.mail.naver.com"
+            }
+        ],
+        "context": "Observed at `naver.com` on 2026-12-19. The three preference 20 hosts share the fallback role. An administrator looking for mx2 based on an older list could mistakenly report a missing record."
+    },
+    "spf": "The `naver.com` policy starts with `v=spf1 ip4:111.91.135.0/27 ip4:125.209.208.0/20` and ends in `~all`. The full policy enumerates address blocks. Use the complete current TXT response when checking a sending IP.",
+    "dkim": null,
+    "setupDocs": "https://help.naver.com/service/30029/contents/21351",
+    "notes": [
+        "Naver lists SSL for incoming IMAP and TLS for submission on port 587. Check each side separately if synchronization works but outgoing messages stay queued."
+    ],
+    "faq": [
+        {
+            "q": "Can I put mx1.mail.naver.com in Thunderbird?",
+            "a": "Use imap.naver.com for reading. The mx1 host receives mail from other systems."
+        },
+        {
+            "q": "What password does Naver's Thunderbird guide request?",
+            "a": "It specifies an application password. Review the account's IMAP and SMTP access settings as well as the saved credential."
+        },
+        {
+            "q": "Do the fallback hosts hold different users?",
+            "a": "The preference applies to delivery for the whole naver.com suffix. A sender does not select a server from the username."
+        }
+    ],
+    "sources": [
+        "https://help.naver.com/service/30029/contents/21351",
+        "https://help.naver.com/service/30029/contents/21349?osType=PC"
+    ]
 }

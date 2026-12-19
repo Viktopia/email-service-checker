@@ -1,4 +1,52 @@
 {
     "slug": "pair-networks",
-    "noindex": true
+    "summary": [
+        "Pair Networks documents a per-mailbox way to find connection settings. Open the Account Control Center at my.pair.com, locate the mailbox and select its username. This is particularly useful when a hosting account contains multiple domains with different mail arrangements.",
+        "Pair also lets customers configure custom MX records. A website hosted at Pair can therefore receive mail at an independent service. Check the recipient domain before assuming the mail server associated with a hosting plan still handles its messages."
+    ],
+    "facts": [
+        {
+            "label": "Account management",
+            "value": "Account Control Center"
+        },
+        {
+            "label": "Server discovery",
+            "value": "Mailbox Username details"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 100,
+                "host": "mx.pair.com"
+            }
+        ],
+        "context": "Observed at `pair.com` on 2026-12-19. This single exchange represents Pair's own domain. The value 100 has meaning only relative to other records on that name. It does not indicate a slow server or a fallback-only service."
+    },
+    "spf": "The `pair.com` policy starts with `v=spf1 include:spf1.pair.com include:spf2.pair.com` and ends in `~all`. The provider's policy draws on several sender lists. Pair's SPF guide explains how to identify the services a customer actually uses.",
+    "dkim": null,
+    "setupDocs": "https://www.pair.com/support/kb/how-to-find-your-custom-emails-incoming-and-outgoing-servers/",
+    "notes": [
+        "Record the incoming and outgoing settings displayed for the selected mailbox before moving it to a new device."
+    ],
+    "faq": [
+        {
+            "q": "Is mx.pair.com the universal client server?",
+            "a": "Pair directs users to the mailbox details in the control center. Use the incoming and outgoing names listed there for that account."
+        },
+        {
+            "q": "Why can I see a mailbox in the panel while new messages go elsewhere?",
+            "a": "A custom MX can point Internet senders away from Pair even while an old mailbox remains provisioned."
+        },
+        {
+            "q": "Should preference 100 be reduced to 10?",
+            "a": "With only one exchange both values leave the same destination first. Review the complete set before changing priorities."
+        }
+    ],
+    "sources": [
+        "https://www.pair.com/support/kb/how-to-find-your-custom-emails-incoming-and-outgoing-servers/",
+        "https://www.pair.com/support/kb/finding-pair-email-server-name/",
+        "https://www.pair.com/support/kb/custom-dns-mx-records/",
+        "https://blog.pair.com/about-spf-records/"
+    ]
 }

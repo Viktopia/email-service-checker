@@ -1,4 +1,62 @@
 {
     "slug": "mailbox-org",
-    "noindex": true
+    "summary": [
+        "Mailbox.org lets customers receive mail at addresses under a domain they control. Its setup separates proof of domain ownership from mail routing. The security key belongs in DNS first so the service can verify the domain before it receives traffic.",
+        "Look closely at the letters after mx. The provider's own mailbox.org addresses use mx1 through mx4 and a lower preference mx-n host. External domains get a dedicated group with ext in each name. Both groups can identify the same operator."
+    ],
+    "facts": [
+        {
+            "label": "Custom domain route",
+            "value": "mxext pool"
+        },
+        {
+            "label": "Signing delegation",
+            "value": "Four CNAMEs"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mxext1.mailbox.org"
+            },
+            {
+                "priority": 10,
+                "host": "mxext2.mailbox.org"
+            },
+            {
+                "priority": 10,
+                "host": "mxext3.mailbox.org"
+            },
+            {
+                "priority": 10,
+                "host": "mxext4.mailbox.org"
+            }
+        ],
+        "context": "Mailbox lists four equal preferences for external domains. The number at the end of a server name does not set the order. Host addresses checked on 2026-12-19."
+    },
+    "spf": "Mailbox recommends `v=spf1 include:mailbox.org ~all`. The include references the network list maintained at mailbox.org.",
+    "dkim": "Delegate MBO0001 through MBO0004 under _domainkey to their counterparts under _domainkey.mailbox.org. Mailbox can then rotate keys without further zone edits.",
+    "setupDocs": "https://kb.mailbox.org/en/private/custom-domains/using-emails-with-a-custom-domain/",
+    "notes": [
+        "A DNS editor that appends your domain only needs the relative name from the security key. Check the resulting full name if verification stalls."
+    ],
+    "faq": [
+        {
+            "q": "Does adding the security key redirect incoming mail?",
+            "a": "No. It proves control. The MX change is the step that moves delivery to the external pool."
+        },
+        {
+            "q": "Should I add mx-n as a backup?",
+            "a": "Follow the external-domain table. The extra exchange seen on the provider's own domain is outside that set."
+        },
+        {
+            "q": "Which DKIM entry should I publish?",
+            "a": "Publish all four delegations. The selector on an individual signed message tells a recipient which public key to retrieve."
+        }
+    ],
+    "sources": [
+        "https://kb.mailbox.org/en/private/custom-domains/using-emails-with-a-custom-domain/",
+        "https://kb.mailbox.org/en/business/custom-domains/spf-dkim-and-dmarc/"
+    ]
 }

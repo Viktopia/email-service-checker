@@ -1,4 +1,51 @@
 {
     "slug": "transip",
-    "noindex": true
+    "summary": [
+        "TransIP's migration guide groups mail routing, sender authorization and automatic client discovery together. For a customer moving only email, the important distinction is between the transip.email namespace used by hosted mail and the transip.nl address used by the company itself.",
+        "A lookup of transip.nl returned mx.spamfilter.io. Copying that answer into a customer zone would bypass the setup documented for the hosting package. The guide gives one destination and separate records for mail clients to discover settings."
+    ],
+    "facts": [
+        {
+            "label": "Customer mail",
+            "value": "transip.email"
+        },
+        {
+            "label": "Signing",
+            "value": "Three delegated selectors"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.transip.email"
+            }
+        ],
+        "context": "TransIP specifies preference 10 for the domain receiving mail. Check for an older, lower-numbered exchange if the previous host still receives new messages. Host addresses checked on 2026-12-19."
+    },
+    "spf": "The hosting guide uses `v=spf1 include:_spf.transip.email ~all`. That include resolves to a policy referring to the TransIP mail cluster.",
+    "dkim": "The transip-A, transip-B and transip-C selectors under _domainkey point to _dkim-A, _dkim-B and _dkim-C under transip.email. The A delegation was also visible on transip.nl.",
+    "setupDocs": "https://www.transip.nl/knowledgebase/ik-wil-mijn-e-mail-overzetten-naar-transip",
+    "notes": [
+        "TransIP lists autoconfig.transip.email and autodiscover.transip.email for client discovery. These names serve a different function from mx.transip.email."
+    ],
+    "faq": [
+        {
+            "q": "Do I need to move my website to move mail?",
+            "a": "The migration guide gives mail-specific DNS entries. You can update those while keeping the records serving the website in place."
+        },
+        {
+            "q": "What if only the first signing record is present?",
+            "a": "Compare all three selector owners and targets with the hosting guide. A later signature may use B or C."
+        },
+        {
+            "q": "Why does a phone still request manual setup?",
+            "a": "Check the autoconfig and autodiscover entries independently. A working inbound exchange does not configure client software."
+        }
+    ],
+    "sources": [
+        "https://www.transip.nl/knowledgebase/ik-wil-mijn-e-mail-overzetten-naar-transip",
+        "https://www.transip.nl/knowledgebase/527-de-dns-instellingen-van-mijn-webhostingpakket",
+        "https://transip.nl/knowledgebase/email-algemeen/568-e-mails-komen-niet-een-forward-adres"
+    ]
 }

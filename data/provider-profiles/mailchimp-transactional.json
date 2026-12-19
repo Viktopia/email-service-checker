@@ -1,4 +1,56 @@
 {
     "slug": "mailchimp-transactional",
-    "noindex": true
+    "summary": [
+        "Mailchimp Transactional retains the Mandrill name in its DNS and API. An application can receive replies by registering an inbound domain and mapping recipient patterns to webhooks. A support system might put the ticket number in each reply address and send all matches to one handler.",
+        "The DNS lookup gets the message as far as Mailchimp. A separate route decides which application receives it. This distinction matters when the domain check succeeds but the event never appears in the application log."
+    ],
+    "facts": [
+        {
+            "label": "Product",
+            "value": "Mailchimp Transactional"
+        },
+        {
+            "label": "Dispatch rule",
+            "value": "Mailbox pattern"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "9656353.in1.mandrillapp.com"
+            },
+            {
+                "priority": 20,
+                "host": "9656353.in2.mandrillapp.com"
+            }
+        ],
+        "context": "Observed at `mandrillapp.com` on 2026-12-19. The numeric prefix here belongs to this example. Use the inbound domain screen to get your own pair before switching any MX records."
+    },
+    "spf": "`mandrillapp.com` publishes `v=spf1 include:spf.mandrillapp.com ~all`. The return path on a delivered campaign identifies which domain a receiver actually evaluates.",
+    "dkim": null,
+    "setupDocs": "https://mailchimp.com/developer/transactional/guides/set-up-inbound-email-processing",
+    "notes": [
+        "Use a dedicated reply subdomain if people still read mail at the main domain. Test one matching address and one outside the pattern to confirm the scope."
+    ],
+    "faq": [
+        {
+            "q": "Why does Mailchimp show up as Mandrill?",
+            "a": "The transactional service still exposes endpoints under mandrillapp.com, including inbound/check-domain and inbound/add-route."
+        },
+        {
+            "q": "Can one webhook handle multiple ticket addresses?",
+            "a": "Yes. A mailbox pattern such as ticket-* can match several recipient names within the registered domain."
+        },
+        {
+            "q": "How do I distinguish DNS trouble from a route error?",
+            "a": "Run the inbound domain check first. Then list routes, compare the mailbox pattern with the actual recipient and check the destination URL for an inbound event."
+        }
+    ],
+    "sources": [
+        "https://mailchimp.com/developer/transactional/guides/set-up-inbound-email-processing",
+        "https://mailchimp.com/developer/transactional/api/inbound/add-route",
+        "https://mailchimp.com/developer/transactional/api/inbound/check-domain",
+        "https://mailchimp.com/developer/transactional/api/inbound/routes"
+    ]
 }

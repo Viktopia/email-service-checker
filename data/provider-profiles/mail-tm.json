@@ -1,4 +1,53 @@
 {
     "slug": "mail-tm",
-    "noindex": true
+    "summary": [
+        "Mail.tm offers temporary inboxes through a browser and a REST API. A developer testing a signup flow can discover an available domain, create an account there and fetch the confirmation message without configuring a mail server.",
+        "There are three names involved in a lookup. The website is mail.tm, the API lives at api.mail.tm and the domain after the @ comes from a changing pool. Query that last name to see where the confirmation will arrive."
+    ],
+    "facts": [
+        {
+            "label": "Domain discovery",
+            "value": "GET /domains"
+        },
+        {
+            "label": "Mailbox access",
+            "value": "Bearer token"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.smtp.is"
+            }
+        ],
+        "context": "Observed at `euploading.com` on 2026-12-19. The public domains endpoint returned this active domain during the check. Its exchange uses smtp.is, while mail.tm itself pointed to mx.yandex.net."
+    },
+    "spf": "`euploading.com` publishes `v=spf1 ip4:1.0.0.1 -all`. This narrow policy concerns senders using the sample domain. It says nothing about which sites can send confirmations to the inbox.",
+    "dkim": null,
+    "setupDocs": "https://docs.mail.tm/",
+    "notes": [
+        "Save the address alongside its account credentials. A fresh domains request is a list of available suffixes and cannot recover an existing account."
+    ],
+    "faq": [
+        {
+            "q": "Can I hardcode euploading.com in a test?",
+            "a": "Fetch /domains at runtime and choose an active entry. The pool can change independently of the API hostname."
+        },
+        {
+            "q": "How do I read a verification link?",
+            "a": "Exchange the account credentials at /token, list /messages with the bearer token and request the individual message by ID to read its body."
+        },
+        {
+            "q": "Why does a lookup miss Mail.tm?",
+            "a": "Neither the visible suffix nor the MX in this sample contains mail.tm. Compare the suffix with the current domains response before drawing conclusions."
+        }
+    ],
+    "sources": [
+        "https://docs.mail.tm/",
+        "https://docs.mail.tm/api/domains",
+        "https://docs.mail.tm/api/messages",
+        "https://docs.mail.tm/getting-started/authentication",
+        "https://api.mail.tm/domains"
+    ]
 }

@@ -1,4 +1,55 @@
 {
     "slug": "migadu",
-    "noindex": true
+    "summary": [
+        "Migadu hosts mail for custom domains and exposes the required DNS entries through its administration API. That inventory is useful for comparing a zone managed in code with the records Migadu expects for a particular domain.",
+        "Migadu also supports subdomain addressing. The wildcard MX example in its guide serves addresses below a domain. Someone checking only the main name can miss that second layer of delivery entirely."
+    ],
+    "facts": [
+        {
+            "label": "Routing",
+            "value": "Two exchanges"
+        },
+        {
+            "label": "DNS inventory",
+            "value": "Domain API"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "aspmx1.migadu.com"
+            },
+            {
+                "priority": 20,
+                "host": "aspmx2.migadu.com"
+            }
+        ],
+        "context": "Use the pair on the name that receives mail. Migadu's own company address uses mx.migadu.com, which differs from the customer hosts in the API example. Host addresses checked on 2026-12-19."
+    },
+    "spf": "The live migadu.com policy uses `include:spf.migadu.com`. Check the domain inventory for the complete customer policy.",
+    "dkim": "Migadu returns key1, key2 and key3 CNAMEs. Their targets incorporate the customer domain before _domainkey.migadu.com, so replace the sample name throughout.",
+    "setupDocs": "https://www.migadu.com/api/",
+    "notes": [
+        "Compare the owner and target separately when reviewing generated DNS. A generic key1 owner can legitimately point at a much longer customer-specific target."
+    ],
+    "faq": [
+        {
+            "q": "Why does the guide use an asterisk?",
+            "a": "It describes routing for subdomain addresses. Ordinary addresses directly at the parent still depend on that parent's MX set."
+        },
+        {
+            "q": "Can I automate checks for multiple domains?",
+            "a": "Retrieve each domain's DNS record list from the API and compare type, owner, value and MX preference against public answers."
+        },
+        {
+            "q": "Is aspmx2 the server for a second mailbox?",
+            "a": "Both servers accept the same domain. Preference 20 gives aspmx2 a fallback role when aspmx1 is unavailable."
+        }
+    ],
+    "sources": [
+        "https://www.migadu.com/api/",
+        "https://www.migadu.com/guides/subdomain_addressing/",
+        "https://www.migadu.com/support/"
+    ]
 }

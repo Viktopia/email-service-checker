@@ -1,4 +1,51 @@
 {
     "slug": "retarus",
-    "noindex": true
+    "summary": [
+        "Retarus Email Security can process mail entering and leaving an organization. The administrator manual describes a hierarchy of customer, domain, profile and user settings. Two recipients behind the same exchange can therefore see different handling for similar messages.",
+        "A distinctive numerical label appears in the company's own European MX. Preserve that label when comparing records with a deployment worksheet. Checking just the retarus.com suffix would miss an exchange assigned to a different destination."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "Retarus Email Security"
+        },
+        {
+            "label": "User tools",
+            "value": "Online quarantine and digest"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-78950368.mail.eu.retarus.com"
+            }
+        ],
+        "context": "Observed at `retarus.com` on 2026-12-19. The number and eu component identify this particular example. Ask for the assigned route before onboarding another domain."
+    },
+    "spf": "`retarus.com` publishes `v=spf1 include:_spf.retarus.com include:stspg-customer.com -all`. Here the provider includes its own sender list alongside a status service. Customers can choose outbound filtering separately from inbound delivery.",
+    "dkim": null,
+    "setupDocs": "https://docs.retarus.com/seg/retarus-email-security-administrator-manual",
+    "notes": [
+        "When investigating missing messages, compare an individual's online quarantine with the daily digest. Check inherited policy settings before changing a whole domain."
+    ],
+    "faq": [
+        {
+            "q": "Can DNS tell me which quarantine policy was applied?",
+            "a": "The exchange receives mail for a domain. The policy hierarchy in Retarus can narrow handling down to a profile or user after receipt."
+        },
+        {
+            "q": "What if only messages to one branch are delayed?",
+            "a": "Review location-specific delivery routes and rewriting rules. Retarus documents routing to dedicated locations after filtering."
+        },
+        {
+            "q": "Does a European inbound hostname prove that outgoing mail uses Retarus?",
+            "a": "No. Check the organization's outbound connector or a sent message. Retarus offers that direction as a separate routing choice."
+        }
+    ],
+    "sources": [
+        "https://docs.retarus.com/seg/retarus-email-security-administrator-manual",
+        "https://www.retarus.com/products/email-security/",
+        "https://docs.retarus.com/seg/retarus-email-security-data-center-operations-cust"
+    ]
 }

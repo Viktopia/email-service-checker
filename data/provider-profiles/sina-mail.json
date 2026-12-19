@@ -1,4 +1,59 @@
 {
     "slug": "sina-mail",
-    "noindex": true
+    "summary": [
+        "Sina's free email service uses one group of receiving servers across several address suffixes. Live queries for sina.com, sina.cn and sina.com.cn all returned the same three freemx hosts under sinamail.sina.com.cn.",
+        "The distinction between addresses becomes important in a mail application. Sina publishes separate incoming names for its .cn and .com accounts. Copying the tail of a public MX into the client would obscure that distinction."
+    ],
+    "facts": [
+        {
+            "label": "Related domains",
+            "value": "sina.com, sina.com.cn, sina.cn"
+        },
+        {
+            "label": "Client protocol",
+            "value": "POP or IMAP"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "freemx1.sinamail.sina.com.cn"
+            },
+            {
+                "priority": 10,
+                "host": "freemx2.sinamail.sina.com.cn"
+            },
+            {
+                "priority": 10,
+                "host": "freemx3.sinamail.sina.com.cn"
+            }
+        ],
+        "context": "Observed at `sina.com` on 2026-12-19. All three names have preference 10. The freemx label identifies this observed pool even when the recipient address ends in the much shorter sina.cn."
+    },
+    "spf": "`sina.com` publishes `v=spf1 include:spf.sinamail.sina.com.cn -all`. The include uses the same sinamail.sina.com.cn namespace as the receiving pool.",
+    "dkim": null,
+    "setupDocs": "https://help.sina.com.cn/comquestiondetail/view/158/",
+    "notes": [
+        "Sina's mobile guide asks for the full address as the username. Check the saved suffix when moving between two accounts with similar names."
+    ],
+    "faq": [
+        {
+            "q": "Which IMAP server goes with sina.cn?",
+            "a": "The mobile guide lists imap.sina.cn. It also lists pop.sina.cn for a client set up to download via POP."
+        },
+        {
+            "q": "What does the .com account use?",
+            "a": "Sina lists imap.sina.com or pop.sina.com for incoming access and smtp.sina.com for sending."
+        },
+        {
+            "q": "Does the common MX make my .cn address an alias of .com?",
+            "a": "Shared hosts only show that the domains accept delivery at the same machines. Confirm additional addresses inside the account."
+        }
+    ],
+    "sources": [
+        "https://help.sina.com.cn/comquestiondetail/view/158/",
+        "https://mail.sina.com.cn/mobile.html",
+        "https://help.sina.com.cn/comquestiondetail/view/1573/"
+    ]
 }

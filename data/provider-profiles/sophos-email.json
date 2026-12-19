@@ -1,4 +1,54 @@
 {
     "slug": "sophos-email",
-    "noindex": true
+    "summary": [
+        "Sophos Gateway accepts mail at an exchange assigned to the protected domain, checks it and relays it to the configured destination. In Sophos Central the Inbound Settings view provides both the public MX values and the delivery IP addresses that the receiving system should expect.",
+        "With Google Workspace behind Sophos, the vendor describes a separate routing name under the customer domain. That name can retain Google's exchange list while the public domain points to Sophos. This avoids sending accepted mail back through the gateway."
+    ],
+    "facts": [
+        {
+            "label": "Deployment",
+            "value": "Sophos Gateway"
+        },
+        {
+            "label": "Control panel",
+            "value": "Gateway Domains"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx-01-eu-west-1.prod.hydra.sophos.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx-02-eu-west-1.prod.hydra.sophos.com"
+            }
+        ],
+        "context": "Observed at `sophos.com` on 2026-12-19. The pair carries eu-west-1 in both names and shares a preference. Use the region and targets listed for the protected domain."
+    },
+    "spf": "`sophos.com` publishes `v=spf1 redirect=sophos.com.spf.sophosdmarc.net`. This redirects evaluation to a separate policy. Inbound gateway configuration by itself does not enable outbound relaying.",
+    "dkim": "The company's k1 selector resolves via dkim.mcsv.net. This illustrates why a marketing message can have a different signer from the inbound gateway.",
+    "setupDocs": "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/GlobalSettings/ProductsServices/Email/GatewayDomain/index.html",
+    "notes": [
+        "In the Google example the gateway delivers through routing-mx under the domain on port 25. Confirm that lookup separately when mail loops."
+    ],
+    "faq": [
+        {
+            "q": "Which Sophos values go in public DNS?",
+            "a": "Use the MX records in Inbound Settings. The delivery IP list helps the downstream service recognize traffic arriving from Sophos."
+        },
+        {
+            "q": "Can users keep their Google mailboxes?",
+            "a": "Yes. In the documented gateway setup Google continues to hold mail after Sophos has inspected it."
+        },
+        {
+            "q": "Why do I see two records with the same number?",
+            "a": "These two regional hosts are peers. Do not assign one a fallback role unless the settings for your domain say to."
+        }
+    ],
+    "sources": [
+        "https://docs.sophos.com/central/customer/help/en-US/ManageYourProducts/GlobalSettings/ProductsServices/Email/GatewayDomain/index.html",
+        "https://docs.sophos.com/central/customer/help/en-Us/ManageYourProducts/EmailSecurity/SophosGateway/ExternalServices/ConfigureGoogle/index.html"
+    ]
 }

@@ -1,4 +1,55 @@
 {
     "slug": "spamtitan",
-    "noindex": true
+    "summary": [
+        "SpamTitan Cloud administrators configure a domain and its destination before moving live traffic. The help center provides a test action in the domain options so an operator can check delivery while the original public route still works.",
+        "SpamTitan groups cloud servers into clusters. Its support team uses the exchange names to help identify the relevant cluster and corresponding IP addresses. Save both names when reporting a problem with a firewall or downstream mail server."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "SpamTitan Cloud"
+        },
+        {
+            "label": "Validation",
+            "value": "Domain delivery test"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": null,
+                "host": "cloud15.spamtitan.com"
+            },
+            {
+                "priority": null,
+                "host": "cloud16.spamtitan.com"
+            }
+        ],
+        "context": "SpamTitan uses these two cloud hosts as examples. Take the actual pair from your account. The corporate spamtitan.com zone itself points to titanhq.com. Host addresses checked on 2026-12-19."
+    },
+    "spf": null,
+    "dkim": null,
+    "setupDocs": "https://helpdesk.spamtitan.com/support/solutions/articles/4000186892-step-6-change-your-mx-records",
+    "notes": [
+        "The cPanel instructions cover local routing in addition to public DNS. If a website on the same server cannot reach a mailbox after migration, review its Mail Exchanger setting."
+    ],
+    "faq": [
+        {
+            "q": "How can I check the destination before changing DNS?",
+            "a": "Add the domain in SpamTitan and use the test control in its Options column. Confirm that a test message reaches the intended server."
+        },
+        {
+            "q": "What can cause a too many hops rejection?",
+            "a": "A destination that resolves back to the filter can circulate a message. Check the relay destination and local routing rules together."
+        },
+        {
+            "q": "Which IP list should I give the mail administrator?",
+            "a": "Find the cluster corresponding to the assigned MX pair in SpamTitan's cloud server guide. Another cluster's list may exclude legitimate deliveries."
+        }
+    ],
+    "sources": [
+        "https://helpdesk.spamtitan.com/support/solutions/articles/4000186892-step-6-change-your-mx-records",
+        "https://helpdesk.spamtitan.com/support/solutions/articles/4000186888",
+        "https://helpdesk.spamtitan.com/support/solutions/articles/4000186932"
+    ]
 }

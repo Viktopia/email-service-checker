@@ -1,4 +1,55 @@
 {
     "slug": "spaceship-email-forwarding",
-    "noindex": true
+    "summary": [
+        "Spaceship offers email forwarding alongside URL redirects in its domain management tools. One sends messages to a destination inbox and the other directs web visitors to another URL. A working web redirect gives no information about the mail configuration.",
+        "Spacemail is the company's hosted mailbox product. Its documentation specifies mx1.spacemail.com and mx2.spacemail.com at preference zero. The efwd hosts below indicate a different service even though both products can be managed through the same account."
+    ],
+    "facts": [
+        {
+            "label": "Product",
+            "value": "Free Email Forwarding"
+        },
+        {
+            "label": "Management",
+            "value": "Domain Manager or Domain Portfolio"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": null,
+                "host": "mx1.efwd.spaceship.net"
+            },
+            {
+                "priority": null,
+                "host": "mx2.efwd.spaceship.net"
+            }
+        ],
+        "context": "Both forwarding hostnames resolved in DNS. Check the zone created by Spaceship for the priorities assigned to your domain. Host addresses checked on 2026-12-19."
+    },
+    "spf": "The forwarding namespace has a TXT policy at spf.efwd.spaceship.net. The separate Spacemail guide uses spf.spacemail.com for hosted senders.",
+    "dkim": null,
+    "setupDocs": "https://www.spaceship.com/blog/dd-domain-name-portfolio-management/",
+    "notes": [
+        "Spaceship's terms specify a forwarding limit of 500 messages per hour per domain and allow queuing. Investigate combined traffic across aliases when delays coincide with a burst."
+    ],
+    "faq": [
+        {
+            "q": "Do I get a Spacemail login with a redirect?",
+            "a": "Forwarding delivers to an existing inbox. A hosted Spacemail mailbox has its own configuration and login."
+        },
+        {
+            "q": "Where can I manage several domains together?",
+            "a": "Spaceship lists Domain Portfolio as well as the individual Domain Manager for configuring email forwarding."
+        },
+        {
+            "q": "Should I add the Spacemail pair as extra backups?",
+            "a": "Those targets are intended for hosted mailboxes. A message reaching one would need a configured recipient there rather than just a forwarding rule."
+        }
+    ],
+    "sources": [
+        "https://www.spaceship.com/blog/dd-domain-name-portfolio-management/",
+        "https://www.spaceship.com/knowledgebase/spacemail-dns-records-third-party-domain/",
+        "https://www.spaceship.com/legal/universal-terms-of-service-agreement/"
+    ]
 }

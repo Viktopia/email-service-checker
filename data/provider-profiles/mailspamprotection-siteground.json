@@ -1,4 +1,59 @@
 {
     "slug": "mailspamprotection-siteground",
-    "noindex": true
+    "summary": [
+        "MailSpamProtection appears in SiteGround's instructions for pointing incoming mail at its hosting service. The antispam hosts are the public entry point. A business can therefore have a SiteGround mailbox even though none of its three published exchanges contains the word SiteGround.",
+        "The digits in the hostnames happen to follow the preferences in SiteGround's table. If a zone editor puts every row at the default preference, all three names may resolve while delivery behaves differently from the documented order."
+    ],
+    "facts": [
+        {
+            "label": "Filtering tier",
+            "value": "MailSpamProtection"
+        },
+        {
+            "label": "Preference levels",
+            "value": "10, 20, 30"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx10.antispam.mailspamprotection.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx20.antispam.mailspamprotection.com"
+            },
+            {
+                "priority": 30,
+                "host": "mx30.antispam.mailspamprotection.com"
+            }
+        ],
+        "context": "Observed at `siteground.com` on 2026-12-19. SiteGround's own zone matches its published customer settings. The mx10 host is preferred, followed by mx20 and mx30."
+    },
+    "spf": "The corporate site includes _spf.siteground.com and _spf.google.com. Check the customer domain's Email Authentication panel before authorizing senders.",
+    "dkim": "Site Tools exposes DKIM separately under Email, Authentication. The antispam server names do not supply a selector.",
+    "setupDocs": "https://www.siteground.com/kb/point-mail-service",
+    "notes": [
+        "A website move can leave mail behind. Compare the MX set at the authoritative DNS provider with the intended email service before changing name servers."
+    ],
+    "faq": [
+        {
+            "q": "Is MailSpamProtection a second mailbox subscription?",
+            "a": "These hosts are part of the inbound path documented for SiteGround email. Their presence alone gives no indication of a separate account."
+        },
+        {
+            "q": "Why do I see three antispam hosts?",
+            "a": "They give sending servers alternatives if the preferred host is unreachable. Each handles the same recipient domain."
+        },
+        {
+            "q": "Can I point only my website elsewhere?",
+            "a": "Yes. Preserve the three MX rows and the domain's authentication records when updating the web address."
+        }
+    ],
+    "sources": [
+        "https://www.siteground.com/kb/point-mail-service",
+        "https://www.siteground.com/kb/manage-dns-records-site-tools",
+        "https://www.siteground.com/kb/configure-spf-dkim-dmarc-records"
+    ]
 }

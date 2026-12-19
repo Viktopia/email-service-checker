@@ -1,4 +1,50 @@
 {
     "slug": "10mail",
-    "noindex": true
+    "summary": [
+        "DropMail names 10mail.org as an example of a domain available for creating temporary addresses in its API. A test system can request a session, use the generated address to receive mail and inspect the resulting messages without maintaining a permanent user mailbox.",
+        "The 10mail.org and 10mail.xyz zones each name an exchange under their own suffix. During the check both exchange names resolved to the same two IPv4 addresses, 78.47.124.133 and 94.130.108.80. The shared infrastructure explains why two distinct suffixes can look so similar."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "DropMail"
+        },
+        {
+            "label": "Address model",
+            "value": "Temporary session"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.10mail.org"
+            }
+        ],
+        "context": "Observed at `10mail.org` on 2026-12-19. The .xyz zone separately listed mx.10mail.xyz at preference 10. DropMail's own dropmail.me domain listed mx.dropmail.me."
+    },
+    "spf": "`10mail.org` publishes `v=spf1 +mx +a -all`. The .xyz domain published the same policy. The a and mx mechanisms refer to each domain's own DNS answers.",
+    "dkim": null,
+    "setupDocs": "https://dropmail.me/api",
+    "notes": [
+        "The API exposes domain availability by channel. Consult the current domain list before writing a test that requires a particular suffix."
+    ],
+    "faq": [
+        {
+            "q": "Does 10mail mean every address expires after ten minutes?",
+            "a": "Use the session's expiresAt field to determine its lifetime. A domain name cannot tell you how much time an individual session has left."
+        },
+        {
+            "q": "What happens if a test queries an expired session?",
+            "a": "The DropMail API documents a null result for an expired session. Check that condition separately from an active inbox with no messages."
+        },
+        {
+            "q": "Can I reuse a specific test address?",
+            "a": "The API supports restoring an address into a new session using its saved restoreKey. Keep that value private if later messages could contain sensitive links."
+        }
+    ],
+    "sources": [
+        "https://dropmail.me/api",
+        "https://dropmail.me/en/"
+    ]
 }

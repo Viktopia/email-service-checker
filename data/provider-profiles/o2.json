@@ -1,4 +1,63 @@
 {
     "slug": "o2",
-    "noindex": true
+    "summary": [
+        "O2 Germany's mail domains illustrate how a provider can mix branded and shared infrastructure. The o2online.de domain publishes a first choice under its own name followed by three exchanges in the megamailservers.eu namespace.",
+        "Compare this with o2mail.de. In the same check, that domain started with mx1c52.megamailservers.eu at preference 10, then used the same three fallback targets. A lookup that examines only the first host will see two apparently different providers."
+    ],
+    "facts": [
+        {
+            "label": "Scope",
+            "value": "O2 Germany"
+        },
+        {
+            "label": "Related domain",
+            "value": "o2mail.de"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.o2online.de"
+            },
+            {
+                "priority": 100,
+                "host": "mx2c52.megamailservers.eu"
+            },
+            {
+                "priority": 110,
+                "host": "mx3c52.megamailservers.eu"
+            },
+            {
+                "priority": 120,
+                "host": "mx4c52.megamailservers.eu"
+            }
+        ],
+        "context": "Observed at `o2online.de` on 2026-12-19. The jump from 10 to 100 separates the preferred server from three successive alternatives. The c52 portion stays constant across the shared hosts."
+    },
+    "spf": "The `o2online.de` policy starts with `v=spf1 ip4:82.113.101.0/24 ip4:212.23.125.184` and ends in `-all`. This observation applies specifically to o2online.de. Query o2mail.de separately for mail claiming that address.",
+    "dkim": null,
+    "setupDocs": "https://hilfe.o2online.de/mein-o2-o2-online-e-mail-37/wie-komme-ich-auf-die-imap-seite-ohne-passwort-676634",
+    "notes": [
+        "O2 community support threads distinguish webmail access from a mail application's stored password. Start with the complete German address when investigating a login problem."
+    ],
+    "faq": [
+        {
+            "q": "Does this table apply to O2 in the UK?",
+            "a": "It covers the German o2online.de zone. The UK domain has a separate DNS configuration."
+        },
+        {
+            "q": "Why do European hosting names appear in an O2 lookup?",
+            "a": "O2 publishes those destinations directly as backup routes. A delivery there can follow the ordinary preference order."
+        },
+        {
+            "q": "Can I use these records to reset an IMAP password?",
+            "a": "No. Test webmail and follow the account recovery steps discussed by O2 support. Changing the incoming exchange in a client cannot restore access."
+        }
+    ],
+    "sources": [
+        "https://hilfe.o2online.de/mein-o2-o2-online-e-mail-37/wie-komme-ich-auf-die-imap-seite-ohne-passwort-676634",
+        "https://hilfe.o2online.de/mein-o2-o2-online-e-mail-37/email-imap-passwort-zuruecksetzen-663578",
+        "https://webmail.o2mail.de/"
+    ]
 }

@@ -1,4 +1,51 @@
 {
     "slug": "purelymail",
-    "noindex": true
+    "summary": [
+        "Purelymail's custom domain instructions combine a single receiving host with a sender policy and three delegated signing keys. The service uses the same preference and exchange on its own domain, giving administrators a useful reference when checking a new zone.",
+        "The guide also includes records for automatic client configuration. A device failing to discover its settings is a different symptom from a remote sender receiving a bounce. Look at the discovery entries for the former and the MX and recipient setup for the latter."
+    ],
+    "facts": [
+        {
+            "label": "Exchange",
+            "value": "mailserver.purelymail.com"
+        },
+        {
+            "label": "Signing selectors",
+            "value": "purelymail1 through purelymail3"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 50,
+                "host": "mailserver.purelymail.com"
+            }
+        ],
+        "context": "Observed at `purelymail.com` on 2026-12-19. Purelymail specifies preference 50. If an older provider still has preference 10, normal delivery will continue to favor it."
+    },
+    "spf": "`purelymail.com` publishes `v=spf1 include:_spf.purelymail.com ~all`. This is also the policy in the custom domain instructions for customers sending exclusively through Purelymail.",
+    "dkim": "Each purelymailN._domainkey CNAME maps to keyN.dkimroot.purelymail.com for N from 1 to 3. The numeric suffix must match on both sides.",
+    "setupDocs": "https://mta-sts.purelymail.com/docs/domainDocs",
+    "notes": [
+        "Purelymail has separate instructions for using external spam filtering. In that arrangement the publicly visible exchange may belong to the filter."
+    ],
+    "faq": [
+        {
+            "q": "Why is there only one MX entry?",
+            "a": "The provider publishes a single service name for direct delivery. Follow that configuration instead of inventing a second host."
+        },
+        {
+            "q": "Do the three key records go on the root?",
+            "a": "Each belongs at its own selector under _domainkey. The SPF TXT record belongs at the sending domain."
+        },
+        {
+            "q": "Will switching to an external filter require replacing the signing keys?",
+            "a": "An inbound filter changes how mail arrives. Keep the Purelymail signing delegations while Purelymail continues to sign outgoing messages."
+        }
+    ],
+    "sources": [
+        "https://mta-sts.purelymail.com/docs/domainDocs",
+        "https://support.purelymail.com/support/solutions/articles/159000360245-setting-up-your-custom-domain-dns-records-mx-spf-dkim-dmarc-",
+        "https://support.purelymail.com/support/solutions/articles/159000437391-using-external-mx-spam-filtering-services-spamhero-mxguarddog-"
+    ]
 }

@@ -1,4 +1,51 @@
 {
     "slug": "mailroute",
-    "noindex": true
+    "summary": [
+        "MailRoute sits between sending servers and the destination that holds a company's mail. Its DNS instructions give customers one public exchange. MailRoute also documents a hosted mail product, so identifying the filter alone does not settle where users sign in.",
+        "For a filtering deployment, record the current destination before editing the zone. The filter needs a way to reach that server after public senders begin using MailRoute. Sending filtered messages back through the same public lookup risks a loop."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "Inbound filtering"
+        },
+        {
+            "label": "DNS target",
+            "value": "mail.mailroute.net"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.mailroute.net"
+            }
+        ],
+        "context": "MailRoute's instructions specify this fully qualified name. The company's own mailroute.net domain used mail.mroute.net when checked, a shorter spelling that is easy to copy by mistake. Host addresses checked on 2026-12-19."
+    },
+    "spf": "The mailroute.net policy includes spf.mailroute.net and support services. Receiving filtered mail does not establish that a customer sends through those systems.",
+    "dkim": null,
+    "setupDocs": "https://mailroute.net/docs/setup/namesecure-com",
+    "notes": [
+        "In editors that treat a target as relative, the terminal dot keeps the zone name from being appended to mail.mailroute.net."
+    ],
+    "faq": [
+        {
+            "q": "Does a single MX mean a single IP address?",
+            "a": "MX preferences apply to names. Resolve mail.mailroute.net separately to see the addresses available from your resolver."
+        },
+        {
+            "q": "Should I keep the old exchange at a higher number?",
+            "a": "MailRoute instructs customers to replace the old records. A publicly listed direct route can let senders skip filtering."
+        },
+        {
+            "q": "What should I test after changing the record?",
+            "a": "Send from an outside account, then compare MailRoute's handling with arrival in the destination mailbox. That checks both delivery steps."
+        }
+    ],
+    "sources": [
+        "https://mailroute.net/docs/setup/namesecure-com",
+        "https://mailroute.net/learn/what-are-mx-records",
+        "https://support.mailroute.net/hc/en-us/articles/42283676913427-Hosted-Mail-Setup-New-Customers"
+    ]
 }

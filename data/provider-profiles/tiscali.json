@@ -1,4 +1,70 @@
 {
     "slug": "tiscali",
-    "noindex": true
+    "summary": [
+        "Tiscali's Italian support guide recommends IMAP for readers who need access from more than one device. The service also lists POP3 settings and requires authenticated SMTP for outgoing mail. All three client names differ from the exchanges seen in a lookup.",
+        "The public receiving group has four etb servers at one preference and a single imp host at a higher number. Seeing different etb names in successive delivery reports is consistent with normal distribution among the first four entries."
+    ],
+    "facts": [
+        {
+            "label": "IMAP over SSL",
+            "value": "993"
+        },
+        {
+            "label": "POP3 over SSL",
+            "value": "995"
+        },
+        {
+            "label": "SMTP over SSL",
+            "value": "465"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "etb-1.mail.tiscali.it"
+            },
+            {
+                "priority": 10,
+                "host": "etb-2.mail.tiscali.it"
+            },
+            {
+                "priority": 10,
+                "host": "etb-3.mail.tiscali.it"
+            },
+            {
+                "priority": 10,
+                "host": "etb-4.mail.tiscali.it"
+            },
+            {
+                "priority": 50,
+                "host": "imp-5.mail.tiscali.it"
+            }
+        ],
+        "context": "Observed at `tiscali.it` on 2026-12-19. The imp-5 host has preference 50. The four etb targets each have preference 10, so none is a dedicated primary ahead of its three peers."
+    },
+    "spf": "The `tiscali.it` policy starts with `v=spf1 ip4:213.205.33.0/24 ip4:213.205.37.192/27` and ends in `-all`. The full policy includes further address ranges. Use that complete answer to investigate a sender outside the first two networks.",
+    "dkim": "A public key was returned for mail._domainkey.tiscali.it. Check the selector on the actual message before using this record.",
+    "setupDocs": "https://assistenza.tiscali.it/servizi/guida/parametri-mail/",
+    "notes": [
+        "For encrypted submission Tiscali specifies smtp.tiscali.it on port 465 and the same credentials used for the mailbox."
+    ],
+    "faq": [
+        {
+            "q": "Which server should I use on both my phone and laptop?",
+            "a": "Use imap.tiscali.it on port 993 to synchronize the mailbox. The provider explains the limitations of simultaneous access with POP."
+        },
+        {
+            "q": "Where does an existing POP account connect?",
+            "a": "Tiscali lists pop.tiscali.it on port 995 with SSL. Check locally downloaded folders before switching protocols."
+        },
+        {
+            "q": "Why does incoming mail work while sending asks for a password?",
+            "a": "Enable authentication on the outgoing SMTP connection as well. The working incoming session does not automatically configure it."
+        }
+    ],
+    "sources": [
+        "https://assistenza.tiscali.it/servizi/guida/parametri-mail/",
+        "https://assistenza.tiscali.it/servizi/guida/posta-ios/"
+    ]
 }

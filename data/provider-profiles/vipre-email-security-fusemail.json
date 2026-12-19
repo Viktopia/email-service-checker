@@ -1,4 +1,54 @@
 {
     "slug": "vipre-email-security-fusemail",
-    "noindex": true
+    "summary": [
+        "VIPRE Email Security Cloud publishes regional gateway instructions. The US example uses two different parent domains, mailanyone.net and mx25.net. Searching only for VIPRE or the older FuseMail name can miss this deployment even when both exchanges are correct.",
+        "The console's Inbound Routing section is the reference for an individual customer. The UK setup illustrates why this matters. Its table extends to four entries, alternating between the two suffixes, whereas the US example uses the pair below."
+    ],
+    "facts": [
+        {
+            "label": "Product",
+            "value": "VIPRE Email Security Cloud"
+        },
+        {
+            "label": "Example region",
+            "value": "USA"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "usa.mx1.mailanyone.net"
+            },
+            {
+                "priority": 20,
+                "host": "usa.mx2.mx25.net"
+            }
+        ],
+        "context": "The first US target belongs to mailanyone.net and the second to mx25.net. Separately, fusemail.com itself returned two electric.net names. A brand lookup cannot substitute for the regional table. Host addresses checked on 2026-12-19."
+    },
+    "spf": "Fusemail.com includes spf.mailanyone.net in its own policy. That list resolves to sending networks. A customer receiving filtered mail should check outbound service use independently.",
+    "dkim": null,
+    "setupDocs": "https://vipre.helpjuice.com/email-security-cloud-onboarding/email-security-cloud-guided-setup",
+    "notes": [
+        "The VIPRE end user guide covers quarantine and personal allow and deny lists. Compare these settings for the affected recipient when another mailbox receives the same correspondence."
+    ],
+    "faq": [
+        {
+            "q": "Where can I confirm the correct region?",
+            "a": "Open Inbound Routing in the Email Security Cloud console and compare the complete exchange names with the region selected in Guided Setup."
+        },
+        {
+            "q": "Should the second US host end in mailanyone.net too?",
+            "a": "VIPRE specifies usa.mx2.mx25.net at preference 20. Repeating the first suffix would change the target."
+        },
+        {
+            "q": "What if a lookup reports a different security brand?",
+            "a": "Compare the raw exchange names with the tenant's routing page. A service may retain older infrastructure names or share a parent domain with another product."
+        }
+    ],
+    "sources": [
+        "https://vipre.helpjuice.com/email-security-cloud-onboarding/email-security-cloud-guided-setup",
+        "https://vipre.helpjuice.com/en_US/email-security-end-user-guide"
+    ]
 }

@@ -1,4 +1,67 @@
 {
     "slug": "namecheap-email-forwarding",
-    "noindex": true
+    "summary": [
+        "Namecheap's free forwarding maps addresses at a registered domain to existing inboxes. A small organization can send enquiries for several roles to one account while publishing separate addresses for sales and support.",
+        "The public DNS and the private forwarding rules do different jobs. The eforward exchanges accept mail for the domain. Namecheap then looks up the recipient in the redirect configuration. Changing one destination can leave every DNS answer unchanged."
+    ],
+    "facts": [
+        {
+            "label": "Address limit",
+            "value": "100 forwarding addresses"
+        },
+        {
+            "label": "DNS options",
+            "value": "BasicDNS, PremiumDNS, FreeDNS"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "eforward1.registrar-servers.com"
+            },
+            {
+                "priority": 10,
+                "host": "eforward2.registrar-servers.com"
+            },
+            {
+                "priority": 10,
+                "host": "eforward3.registrar-servers.com"
+            },
+            {
+                "priority": 15,
+                "host": "eforward4.registrar-servers.com"
+            },
+            {
+                "priority": 20,
+                "host": "eforward5.registrar-servers.com"
+            }
+        ],
+        "context": "The first three exchanges share preference 10. Hosts four and five provide successive fallback levels. Namecheap documents this set in its DNS API notes. Host addresses checked on 2026-12-19."
+    },
+    "spf": null,
+    "dkim": null,
+    "setupDocs": "https://www.namecheap.com/support/knowledgebase/article.aspx/308/2214/how-to-set-up-free-email-forwarding/",
+    "notes": [
+        "Check both the mail mode in Advanced DNS and the individual redirect under the domain's management page. Saving an alias cannot override an unrelated set of custom MX records."
+    ],
+    "faq": [
+        {
+            "q": "Can I sign in to a forwarded address?",
+            "a": "Read the message in its destination account. An alias has no separate inbox password supplied by this service."
+        },
+        {
+            "q": "How can I distinguish it from Private Email?",
+            "a": "The forwarding group uses eforward hosts under registrar-servers.com. Namecheap's hosted mailbox service uses mx1 and mx2 under privateemail.com."
+        },
+        {
+            "q": "Why does only one alias fail?",
+            "a": "If another alias on the same domain works, compare the recipient spelling and saved destination before replacing shared records."
+        }
+    ],
+    "sources": [
+        "https://www.namecheap.com/support/knowledgebase/article.aspx/308/2214/how-to-set-up-free-email-forwarding/",
+        "https://github.com/namecheap/go-namecheap-sdk/blob/master/docs/namecheap-api-v2.md",
+        "https://www.namecheap.com/support/knowledgebase/article.aspx/923/10/what-is-your-basicdns/"
+    ]
 }

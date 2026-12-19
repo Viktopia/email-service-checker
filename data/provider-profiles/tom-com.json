@@ -1,4 +1,55 @@
 {
     "slug": "tom-com",
-    "noindex": true
+    "summary": [
+        "TOM publishes different configuration guides for free personal addresses, VIP accounts and company mail. All three products share the TOM name. The hostname between the protocol label and tom.com is a practical way to spot a client configured for the wrong product.",
+        "The free account guide lists pop.tom.com and smtp.tom.com. The VIP phone instructions add vip to the hostnames, while the enterprise Foxmail instructions use qy. Check the account type before copying settings between a work device and a personal one."
+    ],
+    "facts": [
+        {
+            "label": "Free mail",
+            "value": "tom.com"
+        },
+        {
+            "label": "VIP service",
+            "value": "vip.tom.com"
+        },
+        {
+            "label": "Enterprise servers",
+            "value": "qy.tom.com namespace"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "tommx.tom.com"
+            }
+        ],
+        "context": "Observed at `tom.com` on 2026-12-19. The public tom.com zone returned a single receiving name. This snapshot says nothing about an organization's own domain enrolled in the enterprise service."
+    },
+    "spf": null,
+    "dkim": null,
+    "setupDocs": "https://mail.tom.com/webmail-static/help/tomcom/helpcenter.html",
+    "notes": [
+        "The free mailbox help center lists encrypted connections on port 995 for POP3, 993 for IMAP and 465 for SMTP. Match the protocol as well as the server."
+    ],
+    "faq": [
+        {
+            "q": "What should I enter for a free account using IMAP?",
+            "a": "Use imap.tom.com with the encrypted IMAP port. The tommx host handles delivery between mail systems."
+        },
+        {
+            "q": "Where does a VIP mailbox send mail?",
+            "a": "The VIP setup guide specifies smtp.vip.tom.com. It pairs this with the VIP incoming servers on a phone."
+        },
+        {
+            "q": "Why does a business tutorial mention smtp.qy.tom.com?",
+            "a": "That guide covers the enterprise product. Its qy namespace distinguishes it from both the free and VIP client settings."
+        }
+    ],
+    "sources": [
+        "https://mail.tom.com/webmail-static/help/tomcom/helpcenter.html",
+        "https://mail.tom.com/webmail-static/help/vipcom/vip_setting_phone_khd.html",
+        "https://qiye.tom.com/webmail-static/help/companycom/qy_setting_foxmail_set.html"
+    ]
 }

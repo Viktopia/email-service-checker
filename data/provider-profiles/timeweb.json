@@ -1,4 +1,54 @@
 {
     "slug": "timeweb",
-    "noindex": true
+    "summary": [
+        "Timeweb's Russian mail setup guide separates adding a domain to the hosting panel from pointing its DNS at Timeweb. An administrator using external nameservers can create the mailboxes in Timeweb and publish the required records at the existing DNS operator.",
+        "The server numbers are particularly important here. A query for timeweb.ru itself returned mx3 and mx4 at preferences 10 and 20. The customer instructions instead specify mx1 and mx2. The two pairs have the same ordering but different destinations."
+    ],
+    "facts": [
+        {
+            "label": "Customer exchanges",
+            "value": "mx1 and mx2"
+        },
+        {
+            "label": "DNS management",
+            "value": "Domains and SSL"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.timeweb.ru"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.timeweb.ru"
+            }
+        ],
+        "context": "Use the customer pair from the mail setup guide. Confirm both rows under the domain that appears in recipient addresses. Host addresses checked on 2026-12-19."
+    },
+    "spf": "The documented Timeweb-only example is `v=spf1 include:_spf.timeweb.ru ~all`. The provider also gives an example combining Mail.ru and Timeweb in one policy.",
+    "dkim": "Timeweb describes automatic DKIM setup for its mail service. For externally hosted DNS, check the domain's published key against the panel. A dkim selector was visible on timeweb.ru.",
+    "setupDocs": "https://timeweb.com/ru/docs/domeny/resursnye-zapisi-domena-dns-zapisi/nastrojka-dns-zapisej/mx-spf-dkim-dmarc/",
+    "notes": [
+        "The panel's Domains and SSL section lists individual domains and their DNS settings. Check which name servers are authoritative before editing a local copy."
+    ],
+    "faq": [
+        {
+            "q": "Why did adding the domain leave the old inbox receiving mail?",
+            "a": "The public MX records may still point at the previous host. Adding the domain in the panel prepares Timeweb to receive it."
+        },
+        {
+            "q": "Which records apply if a second service sends notifications?",
+            "a": "Review the combined SPF example and authorize only the actual sending systems. Inbound routing can stay with Timeweb."
+        },
+        {
+            "q": "Should I use mx3 and mx4 for redundancy?",
+            "a": "Those names were observed on Timeweb's own zone. The published customer configuration already supplies a fallback at mx2."
+        }
+    ],
+    "sources": [
+        "https://timeweb.com/ru/docs/domeny/resursnye-zapisi-domena-dns-zapisi/nastrojka-dns-zapisej/mx-spf-dkim-dmarc/",
+        "https://timeweb.com/ru/docs/chasto-zadavaemye-voprosy/pochta-faq/"
+    ]
 }

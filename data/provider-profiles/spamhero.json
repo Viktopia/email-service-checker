@@ -1,4 +1,64 @@
 {
     "slug": "spamhero",
-    "noindex": true
+    "summary": [
+        "SpamHero's setup process starts by identifying the current mail host and testing whether it responds. This captures a destination for filtered mail before the public exchange list is changed. An existing third-party filter can complicate discovery because its address may be the only one visible.",
+        "The company's own zone shows how specific the hostnames can be. The domain appears with a hyphen in the first label and each preference has a corresponding p label. The first name ends in .com while the remaining three end in .net."
+    ],
+    "facts": [
+        {
+            "label": "Role",
+            "value": "Spam filtering"
+        },
+        {
+            "label": "Delivery option",
+            "value": "Alternate port"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "spamhero-com.p10.spamhero.com"
+            },
+            {
+                "priority": 20,
+                "host": "spamhero-com.p20.spamhero.net"
+            },
+            {
+                "priority": 30,
+                "host": "spamhero-com.p30.spamhero.net"
+            },
+            {
+                "priority": 40,
+                "host": "spamhero-com.p40.spamhero.net"
+            }
+        ],
+        "context": "Observed at `spamhero.com` on 2026-12-19. Compare every suffix against the exact account instructions. Reconstructing the names by incrementing a number on the first row would produce incorrect targets."
+    },
+    "spf": "`spamhero.com` publishes `v=spf1 include:spf.spamhero.com ip4:45.33.47.85 ~all`. The extra IPv4 entry is specific to this observed policy.",
+    "dkim": null,
+    "setupDocs": "https://www.spamhero.com/support/194788/What_are_MX_records_How_do_I_change_them",
+    "notes": [
+        "SpamHero documents delivering filtered messages on an alternate port. Public senders still use the published SpamHero exchanges, so a downstream port change need not alter this table."
+    ],
+    "faq": [
+        {
+            "q": "What if my previous provider also filtered mail?",
+            "a": "Check the destination discovered at setup. It may point to the retiring filter instead of the system that stores the mail."
+        },
+        {
+            "q": "Why do I see an MX warning after a change?",
+            "a": "Compare the current records with the assigned list and check for older answers still cached by sending servers."
+        },
+        {
+            "q": "Where can I find a message that never reached my inbox?",
+            "a": "Check SpamHero's quarantine first. For a released message, test the configured delivery host and port."
+        }
+    ],
+    "sources": [
+        "https://www.spamhero.com/support/194788/What_are_MX_records_How_do_I_change_them",
+        "https://www.spamhero.com/support/78318/article",
+        "https://www.spamhero.com/support/120084/Why_am_I_Getting_a_Warning_About_the_MX_Records",
+        "https://www.spamhero.com/support/78139/Deliver_filtered_mail_on_an_alternate_port"
+    ]
 }
