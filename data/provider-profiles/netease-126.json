@@ -1,0 +1,67 @@
+{
+    "slug": "netease-126",
+    "summary": [
+        "NetEase's 126 Mail has its own login and client endpoints, but the public exchange names end in mxmail.netease.com. The digits at the beginning of each exchange are especially useful when comparing this service with the company's 163 and Yeah addresses.",
+        "NetEase also shares an outbound sender policy across brands. Seeing 163.com inside a TXT record for 126.com is expected. For troubleshooting a particular account, preserve the full address rather than substituting the domain found in that policy."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "NetEase 126 Mail"
+        },
+        {
+            "label": "POP endpoint",
+            "value": "pop.126.com"
+        },
+        {
+            "label": "Submission",
+            "value": "smtp.126.com"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "126mx01.mxmail.netease.com"
+            },
+            {
+                "priority": 10,
+                "host": "126mx02.mxmail.netease.com"
+            },
+            {
+                "priority": 10,
+                "host": "126mx03.mxmail.netease.com"
+            },
+            {
+                "priority": 50,
+                "host": "126mx00.mxmail.netease.com"
+            }
+        ],
+        "context": "Observed at `126.com` on 2026-12-19. Hosts ending in 01, 02 and 03 share first preference. The 00 host has the highest number in the preference column and is tried later."
+    },
+    "spf": "`126.com` publishes `v=spf1 include:spf.mail.163.com -all`. The include delegates address checks to the same list referenced by 163.com.",
+    "dkim": null,
+    "setupDocs": "https://help.mail.126.com/faqDetail.do?code=d7a5dc8471cd0c0e8b4b8f4f8e49998b374173cfe9171305fa1ce630d7f67ac286624f309a1a7089",
+    "notes": [
+        "The 126 help center places client authorization under Settings, POP3/SMTP/IMAP. Save the generated code when it appears because the page displays it only once."
+    ],
+    "faq": [
+        {
+            "q": "Why does a lookup say NetEase instead of 126?",
+            "a": "The exchange suffix identifies the operator. Read the 126mx prefix to distinguish this pool from its siblings."
+        },
+        {
+            "q": "Which host should a POP client use?",
+            "a": "NetEase's 126 guide pairs pop.126.com with smtp.126.com. None of the four public exchanges appears in that pair."
+        },
+        {
+            "q": "Can I retrieve a client code I forgot to save?",
+            "a": "The setup instructions describe a single display. Generate a fresh authorization code in webmail and update the affected client."
+        }
+    ],
+    "sources": [
+        "https://help.mail.126.com/faqDetail.do?code=d7a5dc8471cd0c0e8b4b8f4f8e49998b374173cfe9171305fa1ce630d7f67ac286624f309a1a7089",
+        "https://mail.126.com/help/club_hygn_11.htm",
+        "https://mail.126.com/help/client_04.htm"
+    ]
+}

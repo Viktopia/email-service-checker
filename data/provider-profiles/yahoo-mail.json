@@ -1,0 +1,74 @@
+{
+    "slug": "yahoo-mail",
+    "summary": [
+        "Yahoo Mail went live on 8 October 1997, the day Yahoo announced it was buying Four11 for $92 million in stock; the new service was built on Four11's RocketMail webmail. It is now run by Yahoo Inc., the company formed on 1 September 2021 when funds managed by Apollo Global Management bought 90% of Verizon's media business for about $5 billion, with Verizon keeping 10%. New accounts get `yahoo.com` or `myyahoo.com` addresses. Country domains such as `yahoo.co.uk`, `yahoo.fr` and `yahoo.it`, and the older `ymail.com` and `rocketmail.com`, are closed to new sign-ups but kept for existing users. Yahoo Japan's mail at `yahoo.co.jp` is a separate service.",
+        "`yahoo.com` publishes three MX hosts at priority 1, `mta5`, `mta6` and `mta7.am0.yahoodns.net`; `myyahoo.com` and `yahoo.com.au` use the same three at priority 10. The European country domains point instead at `europe.mta.mail.yahoo.com`, and `ymail.com`, `rocketmail.com` and `yahoo.ca` at `yahoo.mta.mail.yahoo.com`; both names are CNAMEs into Yahoo's `yahoo.cloud` zone. SPF is `v=spf1 redirect=_spf.mail.yahoo.com`, a record listing `34.2.64.0/19` plus `ptr:yahoo.com` and `ptr:yahoo.net`. DKIM keys sit at the `s2048` and `s1024` selectors, and `_dmarc.yahoo.com` is `p=reject`. ISP mailboxes such as AT&T's `att.net` also run on Yahoo Mail, behind their own `yahoodns.net` MX names."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Yahoo Inc."
+        },
+        {
+            "label": "Owners",
+            "value": "Apollo Global Management (90%) and Verizon (10%), since September 2021"
+        },
+        {
+            "label": "Launched",
+            "value": "8 October 1997, built on Four11's RocketMail"
+        },
+        {
+            "label": "Address domains",
+            "value": "yahoo.com and myyahoo.com for new accounts; country domains, ymail.com and rocketmail.com kept for existing users"
+        },
+        {
+            "label": "Mail infrastructure",
+            "value": "`yahoodns.net`, with some country domains on `mail.yahoo.com` names"
+        }
+    ],
+    "mx": {
+        "context": "What yahoo.com itself publishes (checked 2026-12-19). myyahoo.com and yahoo.com.au list the same hosts at priority 10; yahoo.co.uk, yahoo.fr, yahoo.de, yahoo.it and yahoo.es use `europe.mta.mail.yahoo.com`, and ymail.com, rocketmail.com and yahoo.ca use `yahoo.mta.mail.yahoo.com`.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mta5.am0.yahoodns.net"
+            },
+            {
+                "priority": 1,
+                "host": "mta6.am0.yahoodns.net"
+            },
+            {
+                "priority": 1,
+                "host": "mta7.am0.yahoodns.net"
+            }
+        ]
+    },
+    "spf": "yahoo.com publishes `v=spf1 redirect=_spf.mail.yahoo.com`, and the country domains, ymail.com and rocketmail.com do the same. `_spf.mail.yahoo.com` is `v=spf1 ip4:34.2.64.0/19 ptr:yahoo.com ptr:yahoo.net ?all`. Yahoo Mail doesn't host customer domains, so there is no include for your own domain; Yahoo's small-business email moved to Verizon Small Business Essentials in early 2022.",
+    "dkim": "yahoo.com publishes a 2048-bit RSA key at `s2048._domainkey.yahoo.com` and a 1024-bit key at `s1024._domainkey.yahoo.com`. Its DMARC record is `v=DMARC1; p=reject; pct=100`, and the country domains also publish `p=reject`.",
+    "setupDocs": "https://help.yahoo.com/kb/SLN4075.html",
+    "notes": [
+        "IMAP is `imap.mail.yahoo.com` on port 993 with SSL; SMTP is `smtp.mail.yahoo.com` on port 465 or 587 with SSL. Yahoo asks for a generated app password rather than the account password.",
+        "Since February 2024 Yahoo requires bulk senders to Yahoo addresses to pass SPF and DKIM, publish DMARC of at least `p=none` with From-domain alignment, support one-click unsubscribe and keep spam complaints below 0.3%. All senders need SPF or DKIM and valid forward and reverse DNS.",
+        "The `europe.mta.mail.yahoo.com` and `yahoo.mta.mail.yahoo.com` MX names are CNAMEs into `yahoo.cloud`, not `yahoodns.net`, so a lookup of yahoo.co.uk or ymail.com shows different hostnames from yahoo.com."
+    ],
+    "faq": [
+        {
+            "q": "What are the Yahoo Mail MX records?",
+            "a": "yahoo.com publishes `mta5.am0.yahoodns.net`, `mta6.am0.yahoodns.net` and `mta7.am0.yahoodns.net`, all at priority 1. You don't set these yourself: Yahoo Mail only receives mail for Yahoo's own domains, not for customer domains."
+        },
+        {
+            "q": "Why does yahoo.co.uk show a different MX from yahoo.com?",
+            "a": "Yahoo's European country domains (yahoo.co.uk, yahoo.fr, yahoo.de, yahoo.it, yahoo.es) publish `europe.mta.mail.yahoo.com`, while ymail.com, rocketmail.com and yahoo.ca publish `yahoo.mta.mail.yahoo.com`. Both are Yahoo names that resolve into its `yahoo.cloud` zone, and all of them share the same `_spf.mail.yahoo.com` SPF record."
+        },
+        {
+            "q": "What SPF, DKIM and DMARC do I need to deliver to Yahoo Mail?",
+            "a": "Yahoo's sender requirements ask every sender for SPF or DKIM. Bulk senders need both, plus a DMARC record of at least `p=none` that passes with the From domain aligned to SPF or DKIM, a one-click List-Unsubscribe header and a spam rate under 0.3%. Yahoo also recommends DKIM keys of at least 1024 bits."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Yahoo_Mail",
+        "https://en.wikipedia.org/wiki/Yahoo_Inc._(2017%E2%80%93present)",
+        "https://help.yahoo.com/kb/SLN4075.html",
+        "https://senders.yahooinc.com/best-practices/"
+    ]
+}

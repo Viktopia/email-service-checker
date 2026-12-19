@@ -1,0 +1,51 @@
+{
+    "slug": "spamgourmet",
+    "summary": [
+        "Spamgourmet lets an account owner create disposable addresses while filling in a form. The address itself contains a label, a message allowance and the username. The owner can therefore give different sites different addresses without opening the management page for each one.",
+        "For example, tickets.3.reader uses tickets as the label and requests three forwarded messages for the user reader. The service calls messages it consumes after the allowance runs out eaten messages. Advanced controls let account owners change how particular senders are treated."
+    ],
+    "facts": [
+        {
+            "label": "Address format",
+            "value": "word.count.user"
+        },
+        {
+            "label": "Delivery",
+            "value": "Count-limited forwarding"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "gourmet7.spamgourmet.com"
+            }
+        ],
+        "context": "Observed at `spamgourmet.com` on 2026-12-19. Every label shares the same public destination. The counter and protected forwarding address live inside Spamgourmet."
+    },
+    "spf": "`spamgourmet.com` publishes `v=spf1 mx ip4:216.75.62.102 ip4:216.75.62.81 ip4:216.75.62.100 -all`. The mx mechanism makes the current exchange relevant to evaluating the domain's own outbound policy.",
+    "dkim": null,
+    "setupDocs": "https://www.spamgourmet.com/index.pl?lang=en",
+    "notes": [
+        "Advanced mode includes trusted senders, watchwords and reply masking. Check those settings if one correspondent behaves differently from the rest."
+    ],
+    "faq": [
+        {
+            "q": "Do I need to register each new word?",
+            "a": "Once the forwarding account is confirmed, the service can recognize a new disposable address from its first incoming message."
+        },
+        {
+            "q": "Can I see what happened after the counter reached zero?",
+            "a": "The optional Eaten Message Log provides information about discarded mail. Check whether logging was enabled for the account."
+        },
+        {
+            "q": "Will replying expose the protected address?",
+            "a": "Review the reply address masking setting before responding. The public MX cannot tell you whether the account has masking turned on."
+        }
+    ],
+    "sources": [
+        "https://www.spamgourmet.com/index.pl?lang=en",
+        "https://www.spamgourmet.com/index.pl?advanced=1",
+        "https://www.spamgourmet.com/index.pl?printpage=faq.html"
+    ]
+}

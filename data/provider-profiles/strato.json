@@ -1,0 +1,51 @@
+{
+    "slug": "strato",
+    "summary": [
+        "STRATO's German DNS guide lists smtpin.rzone.de as the receiving service for its standard mail setup. The rzone.de suffix is easy to overlook when checking for a hosting company whose website and client servers use strato.de.",
+        "STRATO distinguishes changing the mail destination from deleting a mailbox. Its documentation explains that existing mailboxes and stored messages can remain readable after an MX change. That can make a migration look successful in a mail reader even while new deliveries go elsewhere."
+    ],
+    "facts": [
+        {
+            "label": "Inbound service",
+            "value": "smtpin.rzone.de"
+        },
+        {
+            "label": "Client access",
+            "value": "IMAP or POP3"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": null,
+                "host": "smtpin.rzone.de"
+            }
+        ],
+        "context": "The customer target differs from the corporate strato.de domain, which returned smtp.google.com at preference 1 during this check. Host addresses checked on 2026-12-19."
+    },
+    "spf": "STRATO publishes a sender list at _spf.strato.com. The strato.de corporate policy includes it alongside an IONOS corporate list.",
+    "dkim": null,
+    "setupDocs": "https://www.strato.de/faq/domains/wie-kann-ich-bei-strato-meine-dns-eintraege-verwalten/",
+    "notes": [
+        "STRATO's quick start material lists imap.strato.de and pop3.strato.de for reading messages and smtp.strato.de for submission. The extra letters in smtpin matter."
+    ],
+    "faq": [
+        {
+            "q": "Where do I change the destination?",
+            "a": "In the STRATO login open Domains, then Domainverwaltung and select the DNS settings for the relevant name."
+        },
+        {
+            "q": "Why can I still read yesterday's email after moving away?",
+            "a": "Changing the exchange affects new deliveries. Copy old folders while the original mailbox remains accessible."
+        },
+        {
+            "q": "Can a checker miss a STRATO mailbox?",
+            "a": "Yes. A lookup restricted to names ending in strato.de will miss the documented rzone.de exchange."
+        }
+    ],
+    "sources": [
+        "https://www.strato.de/faq/domains/wie-kann-ich-bei-strato-meine-dns-eintraege-verwalten/",
+        "https://www.strato.de/faq/files/de/E-Mail_Schnellstart.pdf#page=37",
+        "https://www.strato.de/mail/e-mail-adresse-erstellen/"
+    ]
+}

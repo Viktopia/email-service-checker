@@ -1,0 +1,68 @@
+{
+    "slug": "amazon-ses",
+    "summary": [
+        "Amazon Simple Email Service (SES) is the email platform of Amazon Web Services. AWS announced it on 25 January 2011 as a sending service built on the systems Amazon's own sites used for their mail, and it added inbound processing in September 2015. Developers send through the SES API, its SMTP interface or the AWS SDKs, and pay by the volume of mail sent and received. Incoming mail is handled by receipt rules, which can store a message in an S3 bucket, publish it to an SNS topic, trigger a Lambda function, hand it to Amazon WorkMail or return a bounce.",
+        "Receiving in SES is tied to one AWS Region. A domain that hands its mail to SES publishes a single MX with priority 10 pointing at that Region's endpoint, for example `inbound-smtp.eu-west-1.amazonaws.com`. AWS lists 23 Regions with a receiving endpoint, and neither GovCloud Region has one. Outbound, a custom MAIL FROM subdomain carries exactly one MX, `10 feedback-smtp.<region>.amazonses.com`, which collects bounces and complaints, plus `v=spf1 include:amazonses.com ~all`. Easy DKIM adds three CNAMEs, each mapping a token under `_domainkey` to the same token under `dkim.amazonses.com` or a Region-specific DKIM domain."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Amazon Web Services"
+        },
+        {
+            "label": "Launched",
+            "value": "25 January 2011 (sending); email receiving added September 2015"
+        },
+        {
+            "label": "Receiving Regions",
+            "value": "23 AWS Regions; not available in AWS GovCloud (US-East or US-West)"
+        },
+        {
+            "label": "Infrastructure domains",
+            "value": "amazonses.com (sending, bounces, DKIM); amazonaws.com (inbound endpoints)"
+        }
+    ],
+    "mx": {
+        "context": "These are inbound records, not a mailbox. A domain publishes this MX so SES accepts its mail and applies receipt rules, per AWS's guide to publishing an MX record for SES receiving. US East (N. Virginia) shown; other Regions use `inbound-smtp.<region>.amazonaws.com`, such as `inbound-smtp.us-west-2.amazonaws.com` or `inbound-smtp.eu-central-1.amazonaws.com`. AWS notes that these hosts are not IMAP or POP3 servers and can't be set up in a mail client. The endpoints for us-east-1, us-west-2, eu-west-1, eu-west-2, eu-central-1, ca-central-1 and ap-southeast-2 resolve to A records, and `amazonses.com` publishes MX `10 feedback-smtp.us-east-1.amazonses.com` (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "inbound-smtp.us-east-1.amazonaws.com"
+            }
+        ]
+    },
+    "spf": "None needed by default: SES uses a subdomain of `amazonses.com` as the MAIL FROM domain, so SPF passes on that. With a custom MAIL FROM subdomain, publish `v=spf1 include:amazonses.com ~all` on that subdomain, together with its MX `10 feedback-smtp.<region>.amazonses.com`. `amazonses.com` publishes a list of `ip4` ranges ending in `-all` (checked 2026-12-19).",
+    "dkim": "Easy DKIM: three CNAMEs of the form `<token>._domainkey.<domain>` → `<token>.dkim.amazonses.com`. Regions with their own DKIM domain, such as Milan, Zurich and Tel Aviv, use `<token>.dkim.<region>.amazonses.com`, and the API returns the right zone as `SigningHostedZone`. Keys are 2048-bit by default, with 1024-bit as an option. BYODKIM lets you publish your own key instead.",
+    "setupDocs": "https://docs.aws.amazon.com/ses/latest/dg/receiving-email-mx-record.html",
+    "notes": [
+        "The custom MAIL FROM subdomain must have exactly one MX record, and AWS says it shouldn't be a subdomain you also send from or receive mail on. If its MX isn't found, SES either falls back to its default `amazonses.com` MAIL FROM or rejects the message with `MailFromDomainNotVerified`, depending on the Behavior on MX failure setting.",
+        "The same `feedback-smtp` MX and `include:amazonses.com` record also appear on domains set up for Resend, whose domain API returns them for the `send` subdomain."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does Amazon SES use for receiving email?",
+            "a": "`10 inbound-smtp.<region>.amazonaws.com`, where `<region>` is the AWS Region where your receipt rules are set up, for example `inbound-smtp.us-east-1.amazonaws.com`. Receiving only works in the 23 Regions AWS lists with a receiving endpoint."
+        },
+        {
+            "q": "What is feedback-smtp.us-east-1.amazonses.com?",
+            "a": "It is the MX that SES asks you to publish on a custom MAIL FROM subdomain, such as `bounce.example.com`, so that bounce and complaint reports reach SES. The Region in the name matches the Region you send from. It does not receive ordinary mail for your domain."
+        },
+        {
+            "q": "What SPF record does Amazon SES need?",
+            "a": "None if you keep the default MAIL FROM domain, which is a subdomain of `amazonses.com`. With a custom MAIL FROM subdomain, publish `v=spf1 include:amazonses.com ~all` on that subdomain. That is what aligns SPF with your own domain for DMARC."
+        }
+    ],
+    "sources": [
+        "https://docs.aws.amazon.com/ses/latest/dg/receiving-email-mx-record.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/receiving-email.html",
+        "https://docs.aws.amazon.com/general/latest/gr/ses.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/mail-from.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-spf.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html",
+        "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html",
+        "https://aws.amazon.com/blogs/aws/introducing-the-amazon-simple-email-service/",
+        "https://aws.amazon.com/blogs/aws/new-receive-and-process-incoming-email-with-amazon-ses/",
+        "https://resend.com/docs/api-reference/domains/create-domain"
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "slug": "microsoft-365",
+    "summary": [
+        "Microsoft 365 is Microsoft's subscription suite whose business mail runs on Exchange Online. Microsoft announced it as Office 365 on 19 October 2010, released it on 28 June 2011, and gave customers of its predecessor, the Business Productivity Online Suite (BPOS), 12 months to move across. The Microsoft 365 name was announced on 30 March 2020 and took effect on 21 April 2020. Every tenant gets an `onmicrosoft.com` domain, and Microsoft maintains that domain's SPF and DKIM records itself. Organisations then add their own domains in the Microsoft 365 admin centre.",
+        "A custom domain's MX value is copied from the admin centre, and Microsoft recommends priority 0. The host is an MX token, the domain with dots turned into dashes, under `mail.protection.outlook.com`, so github.com publishes `github-com.mail.protection.outlook.com`. SPF is `v=spf1 include:spf.protection.outlook.com -all`, and Microsoft recommends the hard fail. DKIM uses two CNAMEs, `selector1._domainkey` and `selector2._domainkey`, and an optional `autodiscover` CNAME lets Outlook find the mailbox settings. Domains that opt in to inbound DNSSEC and SMTP DANE get a different MX under the signed `mx.microsoft` zone, for example `contosotest-com.o-v1.mx.microsoft`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Microsoft"
+        },
+        {
+            "label": "Launched",
+            "value": "28 June 2011 as Office 365"
+        },
+        {
+            "label": "Renamed Microsoft 365",
+            "value": "21 April 2020"
+        },
+        {
+            "label": "Mail service",
+            "value": "Exchange Online"
+        }
+    ],
+    "mx": {
+        "context": "Per-domain pattern from Microsoft's DNS setup guide: the MX token is the domain with dots replaced by dashes (Microsoft's example: contosotest.com becomes contosotest-com). github.com publishes `github-com.mail.protection.outlook.com` at 0 and microsoft.com publishes `microsoft-com.mail.protection.outlook.com` at 10 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 0,
+                "host": "<domain-with-dashes>.mail.protection.outlook.com"
+            }
+        ]
+    },
+    "spf": "v=spf1 include:spf.protection.outlook.com -all. Microsoft recommends `-all` alongside DKIM and DMARC, and advises against flattening this include because its sending addresses change. `spf.protection.outlook.com` lists ranges such as `40.92.0.0/15`, `40.107.0.0/16` and `52.100.0.0/15` and ends in `-all` (checked 2026-12-19).",
+    "dkim": "Two CNAMEs, `selector1._domainkey` and `selector2._domainkey`. Custom domains added since May 2025 point to `selector1-<domain-with-dashes>._domainkey.<initial-domain-prefix>.<partition>-v1.dkim.mail.microsoft`. Older domains keep the earlier form, such as `selector1-contoso-com._domainkey.contoso.onmicrosoft.com`. The signature shows `s=selector1-<domain-with-dashes>`, and keys can be rotated to 2048 bits.",
+    "setupDocs": "https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+    "notes": [
+        "Inbound DNSSEC is opt-in. `Enable-DnssecForVerifiedDomain` returns a host like `<mx-token>.<subdomain>.mx.microsoft`. Microsoft's procedure adds it at priority 20, swaps it to 0, then deletes the old `mail.protection.outlook.com` record. The `mx.microsoft` zone is DNSSEC-signed (DS record present, checked 2026-12-19).",
+        "In April 2026 the Exchange team said it had no plans to sign `mail.protection.outlook.com` with DNSSEC. It also said automatic `mx.microsoft` provisioning for new domains was delayed to the second half of 2026, so the admin centre still hands out `mail.protection.outlook.com` values by default.",
+        "Microsoft's DNS guide says Exchange Online only supports MX TTLs below 6 hours (21,600 seconds) and suggests 3600."
+    ],
+    "faq": [
+        {
+            "q": "What is the Microsoft 365 MX record?",
+            "a": "It is `<mx-token>.mail.protection.outlook.com`, where the token is your domain with the dots replaced by dashes. contoso.com becomes `contoso-com.mail.protection.outlook.com`. Copy the exact value from the admin centre (Settings > Domains > DNS records) and set it to the highest priority, normally 0."
+        },
+        {
+            "q": "What is mx.microsoft in an MX record?",
+            "a": "It is the DNSSEC-signed zone Microsoft uses for domains that have turned on inbound DNSSEC and SMTP DANE. Running `Enable-DnssecForVerifiedDomain` returns the new host, for example `contosotest-com.o-v1.mx.microsoft`, which replaces the `mail.protection.outlook.com` record once mail is confirmed to flow."
+        },
+        {
+            "q": "What SPF and DKIM records does Microsoft 365 need?",
+            "a": "SPF is `v=spf1 include:spf.protection.outlook.com -all`, merged into one record with any other senders. DKIM needs CNAMEs at `selector1._domainkey` and `selector2._domainkey`, pointing to the targets the admin centre or Defender portal shows for that domain. Then enable DKIM signing for the domain."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Microsoft_365",
+        "https://learn.microsoft.com/en-us/microsoft-365/admin/get-help-with-domains/create-dns-records-at-any-dns-hosting-provider",
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure",
+        "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure",
+        "https://learn.microsoft.com/en-us/purview/how-smtp-dane-works",
+        "https://techcommunity.microsoft.com/blog/exchange/modernizing-dns-security-for-exchange-online-mail-flow/4514248"
+    ]
+}

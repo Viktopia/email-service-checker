@@ -1,0 +1,54 @@
+{
+    "slug": "pobox",
+    "summary": [
+        "Pobox built its service around long-lived email addresses and forwarding. Fastmail's migration guide explains where Pobox users can now manage those addresses, delivery groups and message handling after the old interface was retired.",
+        "The transition is visible in DNS. A message addressed to pobox.com reaches the same Messaging Engine host family associated with Fastmail. The retained address can look exactly as it did before migration even though both the settings interface and the receiving infrastructure have changed."
+    ],
+    "facts": [
+        {
+            "label": "Current platform",
+            "value": "Fastmail"
+        },
+        {
+            "label": "Legacy service",
+            "value": "Pobox forwarding"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "in1-smtp.messagingengine.com"
+            },
+            {
+                "priority": 20,
+                "host": "in2-smtp.messagingengine.com"
+            }
+        ],
+        "context": "Observed at `pobox.com` on 2026-12-19. The in1 host has first preference and in2 provides fallback. The final destination of an individual forwarded address stays private."
+    },
+    "spf": "`pobox.com` publishes `v=spf1 include:spf.messagingengine.com ~all`. The reference to messagingengine.com supplies a second link to Fastmail independently of the incoming route.",
+    "dkim": null,
+    "setupDocs": "https://www.fastmail.com/help/articles/9822848635919/",
+    "notes": [
+        "When recreating an old workflow, separate delivery by address from actions based on message contents. Fastmail's transition guide maps these to different settings."
+    ],
+    "faq": [
+        {
+            "q": "Did an existing pobox.com address have to change?",
+            "a": "Fastmail migrated Pobox accounts with their addresses. The new exchange suffix alone is no reason to update correspondents."
+        },
+        {
+            "q": "Where do I look for an old delivery group?",
+            "a": "Start with the forwarding by address section of Fastmail's Pobox guide and check the destinations assigned to the specific address."
+        },
+        {
+            "q": "Can DNS tell whether a message ends up in a Fastmail folder?",
+            "a": "The public pair is the entry point. A forwarding choice or a rule can send the message elsewhere after acceptance."
+        }
+    ],
+    "sources": [
+        "https://www.fastmail.com/help/articles/9822848635919/",
+        "https://www.fastmail.com/blog/sunsetting-pobox/"
+    ]
+}

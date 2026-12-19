@@ -1,0 +1,62 @@
+{
+    "slug": "n-able-mail-assure",
+    "summary": [
+        "N-able Mail Assure filters inbound mail before passing accepted messages to the destination configured for the domain. Its administrator guide lists a global set of exchanges alongside regional alternatives. This makes a search for the brand name alone unreliable.",
+        "The regional variants insert a location into the first label. For example, mx1-eu and mx1-us identify different choices even though the rest of the hostname is identical. Compare the entire set against the selected service region."
+    ],
+    "facts": [
+        {
+            "label": "Product",
+            "value": "N-able Mail Assure"
+        },
+        {
+            "label": "Verification",
+            "value": "MX Verification Tool"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.mtaroutes.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.mtaroutes.com"
+            },
+            {
+                "priority": 30,
+                "host": "mx3.mtaroutes.com"
+            },
+            {
+                "priority": 40,
+                "host": "mx4.mtaroutes.com"
+            }
+        ],
+        "context": "These are the global records from N-able's MX guide. The regional tables also specify a TTL of 300 seconds. Keep the group assigned to the domain. Host addresses checked on 2026-12-19."
+    },
+    "spf": null,
+    "dkim": null,
+    "setupDocs": "https://documentation.n-able.com/mail-assure/userguide/Content/B_Admin%20Level/domains/mx-records.htm",
+    "notes": [
+        "N-able warns about exchanges with high preference numbers that still point directly at the destination. Senders can choose them deliberately and avoid the filtering service."
+    ],
+    "faq": [
+        {
+            "q": "Why is there no N-able label in the result?",
+            "a": "The documented global hosts use mtaroutes.com. A match restricted to older service suffixes can overlook them."
+        },
+        {
+            "q": "Can I use one US host as a backup for the EU group?",
+            "a": "Use the complete regional set supplied for your deployment. A mixed list can change where a message enters the service during an outage."
+        },
+        {
+            "q": "How can I check a migration in the console?",
+            "a": "Run the MX Verification Tool and compare its result with the public records, including any remaining entries for the previous destination."
+        }
+    ],
+    "sources": [
+        "https://documentation.n-able.com/mail-assure/userguide/Content/B_Admin%20Level/domains/mx-records.htm",
+        "https://documentation.n-able.com/mail-assure/userguide/Content/B_Admin%20Level/domains/mx-verification-tool.htm"
+    ]
+}

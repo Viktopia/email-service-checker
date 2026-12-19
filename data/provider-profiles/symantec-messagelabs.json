@@ -1,0 +1,54 @@
+{
+    "slug": "symantec-messagelabs",
+    "summary": [
+        "Broadcom's Email Security.cloud still uses MessageLabs hostnames for inbound filtering. Each pair encodes a provisioned cluster and a region. The second host adds an a immediately after the cluster number, before the dot separating it from the regional label.",
+        "Broadcom's troubleshooting article starts with missing inbound events in the security portal. A mistake in a single secondary record can create an intermittent problem because most deliveries follow the correct primary path until it becomes unavailable."
+    ],
+    "facts": [
+        {
+            "label": "Product",
+            "value": "Broadcom Email Security.cloud"
+        },
+        {
+            "label": "Route components",
+            "value": "Cluster and region"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "cluster6.eu.messagelabs.com"
+            },
+            {
+                "priority": 20,
+                "host": "cluster6a.eu.messagelabs.com"
+            }
+        ],
+        "context": "Observed at `messagelabs.com` on 2026-12-19. This is cluster 6 in the eu namespace. Broadcom's instructions use placeholders for both parts. Match the allocation for your domain before editing a record."
+    },
+    "spf": "`messagelabs.com` publishes `v=spf1 include:spf.messagelabs.com ip4:35.242.169.159 ip4:35.205.92.9 ~all`. The include and additional network entries belong to the observed zone. Check your outbound configuration separately.",
+    "dkim": null,
+    "setupDocs": "https://knowledge.broadcom.com/external/article?legacyId=howto124390",
+    "notes": [
+        "Compare the full target after the DNS editor saves it. Broadcom lists an incomplete fully qualified name among causes of failed delivery."
+    ],
+    "faq": [
+        {
+            "q": "What is the difference between cluster6 and cluster6a?",
+            "a": "In this pair the unsuffixed exchange has preference 10 and the a variant takes preference 20. Both belong to the same region."
+        },
+        {
+            "q": "What if an incoming message never appears in the portal?",
+            "a": "Compare the sender's recorded delivery host with both assigned names. A stale exchange could have directed it elsewhere."
+        },
+        {
+            "q": "Can two customers safely copy each other's MX records?",
+            "a": "Only the service allocation tells you which cluster and region to use. The shared messagelabs.com ending is insufficient."
+        }
+    ],
+    "sources": [
+        "https://knowledge.broadcom.com/external/article?legacyId=howto124390",
+        "https://knowledge.broadcom.com/external/article/161419/mail-exchanger-mx-record-setup-with-emai.html"
+    ]
+}

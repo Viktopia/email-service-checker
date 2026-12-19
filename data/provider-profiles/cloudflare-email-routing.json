@@ -1,0 +1,72 @@
+{
+    "slug": "cloudflare-email-routing",
+    "summary": [
+        "Cloudflare Email Routing is a free forwarding feature for domains on Cloudflare, the San Francisco company founded in 2009 by Matthew Prince, Lee Holloway and Michelle Zatlyn. Cloudflare announced it during Birthday Week on 27 September 2021. It ran as a private and then an open beta and left beta on 25 October 2022, when Cloudflare said it handled mail for more than 550,000 inboxes. Each rule sends one custom address to one verified destination address or to an Email Worker, with limits of 200 rules and 200 addresses. It only receives mail. Replies go out from the destination mailbox, not from the custom address.",
+        "Turning Email Routing on adds three MX records at the zone apex, `route1.mx.cloudflare.net`, `route2.mx.cloudflare.net` and `route3.mx.cloudflare.net`. Cloudflare assigns their priorities, which vary by zone. It also adds SPF `v=spf1 include:_spf.mx.cloudflare.net ~all` and a DKIM TXT key at `cf2024-1._domainkey`. Forwarded mail leaves from `104.30.0.0/19`, with the envelope sender rewritten using SRS and a second DKIM signature from `email.cloudflare.net`. A Cloudflare MX on a domain therefore means its mail is being forwarded, and the real mailbox is hosted somewhere else. Cloudflare locks these records after onboarding, and only the root MX, SPF and DKIM records can be unlocked."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Cloudflare, Inc. (San Francisco)"
+        },
+        {
+            "label": "Announced",
+            "value": "27 September 2021 (Birthday Week)"
+        },
+        {
+            "label": "Out of beta",
+            "value": "25 October 2022"
+        },
+        {
+            "label": "Price",
+            "value": "Free"
+        }
+    ],
+    "mx": {
+        "context": "What Cloudflare adds to a zone, per its Email Routing DNS records page. Cloudflare sets the priorities itself; one customer zone we checked had 69, 71 and 8 (checked 2026-12-19). Cloudflare's postmaster page uses `amir`, `linda` and `isaac.mx.cloudflare.net` as examples, and those resolve to the same `162.159.205.x` addresses.",
+        "records": [
+            {
+                "priority": null,
+                "host": "route1.mx.cloudflare.net"
+            },
+            {
+                "priority": null,
+                "host": "route2.mx.cloudflare.net"
+            },
+            {
+                "priority": null,
+                "host": "route3.mx.cloudflare.net"
+            }
+        ]
+    },
+    "spf": "include:_spf.mx.cloudflare.net",
+    "dkim": "A TXT record at `cf2024-1._domainkey.<domain>` holding a public key that Cloudflare provides. Email Routing also signs forwarded mail as `email.cloudflare.net` with the same `cf2024-1` selector. Cloudflare's sending product uses a separate selector, `cf-bounce`.",
+    "setupDocs": "https://developers.cloudflare.com/email-routing/setup/email-routing-dns-records/",
+    "notes": [
+        "Onboarding fails with error 2008 while other providers' MX records remain on the domain, so they have to be removed first. Disabling Email Routing removes the MX, SPF and DKIM records it added.",
+        "`_spf.mx.cloudflare.net` publishes `v=spf1 ip4:104.30.0.0/19 ip6:2405:8100:c000::/38 ~all` (checked 2026-12-19), which matches the outbound prefixes on Cloudflare's postmaster page.",
+        "Email Routing enforces the sender's DMARC policy and requires mail to pass SPF or carry a valid DKIM signature before it forwards it."
+    ],
+    "faq": [
+        {
+            "q": "What are the Cloudflare Email Routing MX records?",
+            "a": "Three MX records on the root of the domain: `route1.mx.cloudflare.net`, `route2.mx.cloudflare.net` and `route3.mx.cloudflare.net`. Cloudflare adds them and picks the priorities automatically, so the numbers differ between zones."
+        },
+        {
+            "q": "What SPF record does Cloudflare Email Routing need?",
+            "a": "`v=spf1 include:_spf.mx.cloudflare.net ~all`. If the domain already has an SPF record, add `include:_spf.mx.cloudflare.net` to it rather than publishing a second `v=spf1` record, and stay within SPF's limit of 10 DNS lookups."
+        },
+        {
+            "q": "What is the Cloudflare Email Routing DKIM selector?",
+            "a": "`cf2024-1`. Email Routing publishes a TXT key at `cf2024-1._domainkey.<domain>`. If that record lingers after you stop using Email Routing, Cloudflare's Disable Email Routing API call removes it."
+        }
+    ],
+    "sources": [
+        "https://developers.cloudflare.com/email-routing/setup/email-routing-dns-records/",
+        "https://developers.cloudflare.com/email-routing/postmaster/",
+        "https://developers.cloudflare.com/email-routing/limits/",
+        "https://blog.cloudflare.com/introducing-email-routing/",
+        "https://blog.cloudflare.com/email-routing-leaves-beta/",
+        "https://en.wikipedia.org/wiki/Cloudflare"
+    ]
+}

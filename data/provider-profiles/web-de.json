@@ -1,0 +1,66 @@
+{
+    "slug": "web-de",
+    "summary": [
+        "WEB.DE went online in 1995 as the Deutsches Internet Verzeichnis, an edited web directory with 2,500 entries, built by the brothers Matthias and Michael Greve at their company Cinetic Medientechnik. Spun out in January 1999 and floated in February 2000, it grew into a communications portal built around the free FreeMail service and the paid WEB.DE Club. United Internet bought the portal for €330 million, with the federal cartel office approving the deal in May 2005. In August 2010 the WEB.DE GmbH was renamed 1&1 Mail & Media GmbH. As of 2024 only GMX held a larger market share among German email providers.",
+        "WEB.DE's MX setup does not follow the `mx00`/`mx01` naming used by its sister brands. The domain publishes two hosts, `mx-ha02.web.de` and `mx-ha03.web.de`, both at priority 100. SPF is a single `redirect=_spf.web.de`, and that record authorises WEB.DE's own `mout`, `mout-xforward` and `mout-bounce` relays plus two `1and1.com` hosts. Both MX hosts resolve into the `212.227.15.x` range that also carries GMX's inbound servers. Mail clients use `imap.web.de` and `smtp.web.de`, and IMAP or POP3 access stays off until the user enables it in the WEB.DE settings."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "1&1 Mail & Media GmbH (United Internet)"
+        },
+        {
+            "label": "Online since",
+            "value": "1995, as a web directory"
+        },
+        {
+            "label": "Founders",
+            "value": "Matthias and Michael Greve"
+        },
+        {
+            "label": "Acquired by United Internet",
+            "value": "2005, for €330 million"
+        }
+    ],
+    "mx": {
+        "context": "What web.de itself publishes (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 100,
+                "host": "mx-ha02.web.de"
+            },
+            {
+                "priority": 100,
+                "host": "mx-ha03.web.de"
+            }
+        ]
+    },
+    "spf": "web.de publishes `v=spf1 redirect=_spf.web.de`; `_spf.web.de` lists `a:mout.web.de`, `a:mout-xforward.web.de`, `a:mout-bounce.web.de`, `a:mout-csbulk.1and1.com` and `a:mout-cscorp.1and1.com`, ending in `~all` (checked 2026-12-19).",
+    "dkim": null,
+    "setupDocs": "https://hilfe.web.de/pop-imap/imap/imap-serverdaten.html",
+    "notes": [
+        "Client settings: IMAP `imap.web.de` port 993 (SSL), with 143 plus STARTTLS as a fallback; SMTP `smtp.web.de` port 587 (STARTTLS) or 465 (SSL). WEB.DE no longer accepts TLS 1.0 or 1.1.",
+        "web.de publishes DMARC `p=quarantine` with aggregate reports to `dmarcreport@web.de` (checked 2026-12-19).",
+        "WEB.DE was accredited as a De-Mail provider in 2013 and shut that service down in May 2025."
+    ],
+    "faq": [
+        {
+            "q": "What are the web.de MX records?",
+            "a": "web.de publishes two MX records with equal priority 100: `mx-ha02.web.de` and `mx-ha03.web.de`. Both are run by 1&1 Mail & Media, which also operates GMX."
+        },
+        {
+            "q": "What is the SPF record for web.de?",
+            "a": "web.de's TXT record is `v=spf1 redirect=_spf.web.de`. The policy at `_spf.web.de` allows `mout.web.de`, `mout-xforward.web.de` and `mout-bounce.web.de`, plus `mout-csbulk.1and1.com` and `mout-cscorp.1and1.com`, and soft-fails everything else with `~all`."
+        },
+        {
+            "q": "What are the WEB.DE IMAP and SMTP settings?",
+            "a": "WEB.DE's help pages give `imap.web.de` on port 993 with SSL for incoming mail and `smtp.web.de` on port 587 with STARTTLS for outgoing mail. Port 465 with SSL also works for SMTP. You have to switch on POP3/IMAP in the WEB.DE settings before a mail client can connect."
+        }
+    ],
+    "sources": [
+        "https://de.wikipedia.org/wiki/Web.de",
+        "https://en.wikipedia.org/wiki/United_Internet",
+        "https://web.de/impressum/",
+        "https://hilfe.web.de/pop-imap/imap/imap-serverdaten.html"
+    ]
+}

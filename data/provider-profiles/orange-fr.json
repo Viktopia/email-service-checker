@@ -1,0 +1,64 @@
+{
+    "slug": "orange-fr",
+    "summary": [
+        "Orange.fr mail, branded Mail Orange, is the mailbox Orange gives French customers under `@orange.fr`. Orange S.A. was called France Télécom until 2013 and is based in Issy-les-Moulineaux, outside Paris. Its consumer internet business began as Wanadoo, launched by France Télécom on 2 May 1996. Under France Télécom's \"Next\" plan the Orange brand replaced Wanadoo on 1 June 2006; Orange offered free migration from `@wanadoo.fr` in 2007, but French Wikipedia notes that Wanadoo addresses still work alongside Orange ones. The French state, through the APE, is listed as holding about 23% of the group.",
+        "`orange.fr` and `wanadoo.fr` publish the same two inbound hosts, `smtp-in.orange.fr` and `smtp-in2.orange.fr`, both at priority 10, so senders spread load across them rather than treating one as a backup. They sit in Orange's `80.12.x.x` address space. The `orange.fr` SPF record chains three includes, `_spf_gp.orange.fr`, `spffed-ip.orange.com` and `_spf_other.orange.fr`, and ends in `-all`. The shared group include, `spffed-ip.orange.com`, is itself a short list of `80.12.210.x` and `80.12.126.x` addresses with its own `-all`; `wanadoo.fr` has its own equivalent chain. Both domains set DMARC to `p=quarantine` with `sp=quarantine`. Desktop clients use `imap.orange.fr` and `smtp.orange.fr`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Orange S.A. (France Télécom S.A. until 2013)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Issy-les-Moulineaux, France"
+        },
+        {
+            "label": "Predecessor brand",
+            "value": "Wanadoo (2 May 1996 to 1 June 2006)"
+        },
+        {
+            "label": "Legacy domain served",
+            "value": "wanadoo.fr"
+        }
+    ],
+    "mx": {
+        "context": "Published by orange.fr (checked 2026-12-19). wanadoo.fr lists the same pair at the same equal priority.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "smtp-in.orange.fr"
+            },
+            {
+                "priority": 10,
+                "host": "smtp-in2.orange.fr"
+            }
+        ]
+    },
+    "spf": "Consumer service; orange.fr publishes `v=spf1 include:_spf_gp.orange.fr include:spffed-ip.orange.com include:_spf_other.orange.fr -all` (checked 2026-12-19). wanadoo.fr uses the same pattern with `_spf_gp.wanadoo.fr` and `_spf_other.wanadoo.fr`.",
+    "dkim": null,
+    "setupDocs": null,
+    "notes": [
+        "Client settings, as listed by Mailbird: IMAP `imap.orange.fr` port 993 SSL, SMTP `smtp.orange.fr` port 465 SSL, POP3 `pop.orange.fr` port 995 SSL, with the full Orange address as username. All three hostnames resolve into Orange's `80.12.24.0` range.",
+        "The orange.fr TXT answer is too large for a plain UDP DNS query; some lookup tools need TCP to see the SPF record."
+    ],
+    "faq": [
+        {
+            "q": "What are the orange.fr MX records?",
+            "a": "`orange.fr` publishes `smtp-in.orange.fr` and `smtp-in2.orange.fr`, both at priority 10. Because the priorities are equal, sending servers may deliver to either. `wanadoo.fr` publishes exactly the same two hosts."
+        },
+        {
+            "q": "Are wanadoo.fr addresses still handled by Orange?",
+            "a": "Yes. Orange replaced the Wanadoo brand in June 2006, but `@wanadoo.fr` mailboxes kept working. In DNS, `wanadoo.fr` points its MX at Orange's `smtp-in.orange.fr` servers and has its own SPF and `p=quarantine` DMARC record."
+        },
+        {
+            "q": "What is the Orange SPF record?",
+            "a": "`orange.fr` uses `v=spf1 include:_spf_gp.orange.fr include:spffed-ip.orange.com include:_spf_other.orange.fr -all`. The included records list Orange IPv4 addresses, and the `-all` ending tells receivers to fail mail from anywhere else."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Orange_S.A.",
+        "https://fr.wikipedia.org/wiki/Wanadoo",
+        "https://www.getmailbird.com/setup/fr/access-orange-fr-via-imap-smtp"
+    ]
+}

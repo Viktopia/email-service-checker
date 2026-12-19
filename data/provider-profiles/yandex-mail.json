@@ -1,0 +1,63 @@
+{
+    "slug": "yandex-mail",
+    "summary": [
+        "Yandex Mail (Яндекс Почта) is the free email service of Yandex, the Moscow internet company co-founded by Arkady Volozh; it opened on 26 June 2000. In 2009 Yandex added Yandex.Mail for domain, letting organisations host up to a thousand addresses on their own domain, and in September 2020 that was replaced by Yandex 360, which bundles Mail with Disk, Calendar and other tools. Ownership changed in July 2024: Nebius Group, the Dutch holding company formerly called Yandex N.V., sold its Russian businesses to a consortium of Russian investors for about US$5.3 billion, a sale driven by sanctions and foreign-ownership limits after Russia's invasion of Ukraine.",
+        "Personal addresses on `yandex.ru`, `yandex.com` and `ya.ru` publish a single MX, `mx.yandex.ru`, and SPF that redirects to `_spf.yandex.ru`, a chain of IPv4 and IPv6 includes ending in `~all`. Business customers of Yandex 360 point their own domain at a different name, `mx.yandex.net` with priority 10, and Yandex's setup guide asks them to delete any other MX records first. Their SPF is `v=spf1 redirect=_spf.yandex.net`, and DKIM goes in a TXT record at `mail._domainkey` holding a key generated in the admin panel. Both MX names currently resolve to the same address, `77.88.21.249`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Yandex (Moscow, Russia)"
+        },
+        {
+            "label": "Launched",
+            "value": "26 June 2000"
+        },
+        {
+            "label": "Business product",
+            "value": "Yandex 360 for Business (replaced Yandex.Mail for domain in September 2020)"
+        },
+        {
+            "label": "Ownership change",
+            "value": "Russian assets sold by Nebius Group to a Russian investor consortium, July 2024"
+        }
+    ],
+    "mx": {
+        "context": "The record Yandex 360 for Business tells customers to publish on their own domain. For personal mail, yandex.ru, yandex.com and ya.ru publish `mx.yandex.ru` at priority 10 instead (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.yandex.net"
+            }
+        ]
+    },
+    "spf": "Business domains publish `v=spf1 redirect=_spf.yandex.net`, per Yandex 360's setup guide; `_spf.yandex.net` in turn redirects to `_spf.yandex.ru`, a list of Yandex IPv4 and IPv6 includes ending in `~all` (checked 2026-12-19).",
+    "dkim": "Selector `mail`: Yandex 360 customers publish a TXT record at `mail._domainkey.<domain>` with the unique key from their admin panel. Yandex's own domains publish keys at `mail._domainkey.yandex.ru` and `mail._domainkey.yandex.com`.",
+    "setupDocs": "https://www.yandex.com/support/yandex-360/business/admin/en/mail/start",
+    "notes": [
+        "If a domain is delegated to Yandex's name servers, Yandex 360 creates the MX, SPF and DKIM records automatically.",
+        "Per Yandex's help, personal accounts connect over IMAP at `imap.yandex.com` (or `imap.ya.ru` outside Russia) on port 993 and SMTP at `smtp.yandex.com` on port 465, using an app password. Yandex no longer develops its POP3 support.",
+        "yandex.ru and yandex.com publish DMARC `p=none`, so failing mail is reported rather than rejected."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does Yandex 360 for Business need?",
+            "a": "One MX record on the root (`@`) pointing to `mx.yandex.net` with priority 10. Yandex asks you to remove all other MX records; if your DNS panel cannot take 10, any non-zero priority works. Changes can take up to 72 hours to show."
+        },
+        {
+            "q": "What is the Yandex SPF record?",
+            "a": "For a custom domain on Yandex 360 it is `v=spf1 redirect=_spf.yandex.net`. Yandex's own consumer domains use `v=spf1 redirect=_spf.yandex.ru`; both lead to the same list of Yandex sending addresses."
+        },
+        {
+            "q": "Who owns Yandex Mail after 2024?",
+            "a": "In July 2024 Nebius Group, the Netherlands-based former parent, sold Yandex's Russian operations to a consortium of Russian investors. Wikipedia names Alexander Chachava, Pavel Prass, Lukoil, Alexander Ryazanov and senior management as the stakeholders."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Yandex_Mail",
+        "https://en.wikipedia.org/wiki/Yandex",
+        "https://www.yandex.com/support/yandex-360/business/admin/en/mail/start",
+        "https://yandex.com/support/business/domains/dns/mx.html",
+        "https://yandex.com/support/yandex-360/customers/mail/en/mail-clients/others"
+    ]
+}

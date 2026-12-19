@@ -1,0 +1,58 @@
+{
+    "slug": "namebright-mail",
+    "summary": [
+        "NameBright sells mailboxes for registered domains and offers forwarding for addresses that should deliver elsewhere. Its email help center separates buying a plan, creating individual mailboxes and configuring software to read them.",
+        "The registrar and the mail platform have different public routes. Namebright.com itself lists two emailsrvr.com hosts. Looking at namebrightmail.com instead reveals the mail1 and mail2 pair below. Use the domain after the customer's @ sign to check a specific deployment."
+    ],
+    "facts": [
+        {
+            "label": "Web access",
+            "value": "www.namebrightmail.com"
+        },
+        {
+            "label": "Secure POP3",
+            "value": "995"
+        },
+        {
+            "label": "Secure SMTP",
+            "value": "465"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail1.namebrightmail.com"
+            },
+            {
+                "priority": 10,
+                "host": "mail2.namebrightmail.com"
+            }
+        ],
+        "context": "Observed at `namebrightmail.com` on 2026-12-19. Both hosts have equal preference. Their numbering gives no indication which will handle a particular delivery."
+    },
+    "spf": "`namebrightmail.com` publishes `v=spf1 ip4:66.35.35.26 ip4:66.35.35.28 ip4:66.35.35.29 ip4:66.35.35.30 -all`. These four addresses apply to the platform domain. A domain registered at NameBright can have an entirely different sending policy.",
+    "dkim": null,
+    "setupDocs": "https://help.namebright.com/guides/email/configure-an-email-client/",
+    "notes": [
+        "For an encrypted client connection the provider documents POP3.NameBrightMail.com and SMTP.NameBrightMail.com. Neither mail1 nor mail2 is listed as the client endpoint."
+    ],
+    "faq": [
+        {
+            "q": "Where can I check a mailbox before setting up software?",
+            "a": "Open www.namebrightmail.com and sign into webmail. This separates account issues from a local POP configuration problem."
+        },
+        {
+            "q": "Does every domain purchased at NameBright use this service?",
+            "a": "Registration and email are separate choices. Check whether a plan and mailbox exist for the exact address."
+        },
+        {
+            "q": "Why can I receive but not send?",
+            "a": "POP and SMTP use separate connections. Check the outgoing hostname and the secured SMTP port independently of the POP settings."
+        }
+    ],
+    "sources": [
+        "https://help.namebright.com/guides/email/configure-an-email-client/",
+        "https://help.namebright.com/faqs/email/"
+    ]
+}

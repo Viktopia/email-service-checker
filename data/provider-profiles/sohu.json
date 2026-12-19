@@ -1,0 +1,58 @@
+{
+    "slug": "sohu",
+    "summary": [
+        "Sohu's Chinese webmail service publishes two preferred servers directly under sohu.com. A third server uses the deeper h.a.sohu.com namespace. Looking only for numbered hosts would leave out part of the delivery configuration.",
+        "The service's published terms also distinguish account activity from message storage. They discuss use through the web or POP3 and describe cleanup of older messages. When investigating missing history, check account use as well as the path taken by recent mail."
+    ],
+    "facts": [
+        {
+            "label": "Product",
+            "value": "Sohu Mail"
+        },
+        {
+            "label": "Preferred exchanges",
+            "value": "sohumx1 and sohumx2"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 5,
+                "host": "sohumx1.sohu.com"
+            },
+            {
+                "priority": 5,
+                "host": "sohumx2.sohu.com"
+            },
+            {
+                "priority": 10,
+                "host": "sohumx.h.a.sohu.com"
+            }
+        ],
+        "context": "Observed at `sohu.com` on 2026-12-19. The unnumbered host takes preference 10. In this set that is a fallback because both numbered hosts have the lower value 5."
+    },
+    "spf": "`sohu.com` publishes `v=spf1 include:spf.sohu.com -all`. The sender list is maintained separately at spf.sohu.com.",
+    "dkim": "Public key material was visible at both default._domainkey.sohu.com and mail._domainkey.sohu.com. Inspect the s field on a particular signature to choose between selectors.",
+    "setupDocs": "https://se.mail.sohu.com/help/protocol",
+    "notes": [
+        "Sohu's published agreement mentions 90 days of inactivity and separate handling of trash and sent items. Keep independent copies of important correspondence."
+    ],
+    "faq": [
+        {
+            "q": "Which Sohu exchange comes first?",
+            "a": "Either of the two preference 5 names can receive an initial attempt. The digits in their names do not break the tie."
+        },
+        {
+            "q": "Does a populated DNS zone prove an old inbox is intact?",
+            "a": "No. Domain-level delivery can continue while an individual account has been inactive or a folder has been cleaned up."
+        },
+        {
+            "q": "Why might two DKIM lookups both return keys?",
+            "a": "Sohu publishes more than one selector. Only the one named by a message's signature is relevant to checking that message."
+        }
+    ],
+    "sources": [
+        "https://se.mail.sohu.com/help/protocol",
+        "https://mail.sohu.com/"
+    ]
+}

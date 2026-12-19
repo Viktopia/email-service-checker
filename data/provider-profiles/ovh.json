@@ -1,0 +1,83 @@
+{
+    "slug": "ovh",
+    "summary": [
+        "OVHcloud, formerly OVH, is a French hosting and cloud company based in Roubaix. Octave Klaba founded it in November 1999 with three family members, and it has been listed on Euronext Paris since its October 2021 IPO. Alongside servers and cloud products it sells email for domain owners in several tiers: MX Plan, which comes with its web hosting plans or on its own, Zimbra, Email Pro, Hosted Exchange and Private Exchange. Which of these is available depends on the region: Europe/Africa gets all of them, Canada/Americas gets MX Plan and Exchange, and Asia/Pacific only MX Plan.",
+        "The shared offers all use one set of MX records. In Europe/Africa OVHcloud's guide lists `mx0.mail.ovh.net` to `mx4.mail.ovh.net` at priorities 1, 5, 50, 100 and 200. Canada/Americas and Asia/Pacific use the same pattern under `mail.ovh.ca`. Email Pro, although it is built on Exchange, uses these same hosts; only Private Exchange and Dedicated Exchange have their own values. The SPF guide gives `v=spf1 include:mx.ovh.com ~all`, or `include:mx.ovh.ca` outside Europe. DKIM is set up per domain as two CNAMEs pointing into `dkim.mail.ovh.net`, with selectors such as `ovhex123456-selector1` that encode the offer."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "OVHcloud (formerly OVH)"
+        },
+        {
+            "label": "Founded",
+            "value": "November 1999, by Octave Klaba"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Roubaix, France"
+        },
+        {
+            "label": "Listed",
+            "value": "Euronext Paris, since October 2021"
+        },
+        {
+            "label": "Email offers",
+            "value": "MX Plan, Zimbra, Email Pro, Hosted Exchange, Private Exchange"
+        }
+    ],
+    "mx": {
+        "context": "The Europe/Africa values OVHcloud's MX guide gives for MX Plan, Zimbra, Email Pro and Hosted Exchange. ovhcloud.com itself publishes `mx0` to `mx3.mail.ovh.net` at 1, 5, 50 and 100 (checked 2026-12-19). Canada/Americas and Asia/Pacific use `mx0` to `mx4.mail.ovh.ca` with the same priorities.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "mx0.mail.ovh.net"
+            },
+            {
+                "priority": 5,
+                "host": "mx1.mail.ovh.net"
+            },
+            {
+                "priority": 50,
+                "host": "mx2.mail.ovh.net"
+            },
+            {
+                "priority": 100,
+                "host": "mx3.mail.ovh.net"
+            },
+            {
+                "priority": 200,
+                "host": "mx4.mail.ovh.net"
+            }
+        ]
+    },
+    "spf": "include:mx.ovh.com (Europe/Africa) or include:mx.ovh.ca (Canada/Americas, Asia/Pacific). OVHcloud's guide gives `v=spf1 include:mx.ovh.com ~all` as the minimum record for its shared offers. `mx.ovh.com` itself authorises `ptr:mail-out.ovh.net`, `ptr:mail.ovh.net` and two IPv4 addresses, ending in `?all`. Private Exchange uses the server's own `ip4`/`ip6` addresses instead.",
+    "dkim": "Two CNAME records per domain, shown in the DKIM panel of the OVHcloud Console or returned by the API. They take the form `<selector>._domainkey.<domain>` → `<selector>._domainkey.<id>.<xx>.dkim.mail.ovh.net`. Selector names carry the offer: `ovhmo…-selector1/2` for MX Plan, `ovhex…` for Exchange and `ovhemp…` for Email Pro. On OVHcloud's DNS, Exchange adds the records itself.",
+    "setupDocs": "https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-zone-mx",
+    "notes": [
+        "ovh.com's own domain still publishes an older pair, `mx1.ovh.net` (1) and `mx2.ovh.net` (5) (checked 2026-12-19), not the `mail.ovh.net` hosts OVHcloud gives customers.",
+        "The SPF form in the OVHcloud Console has an 'Include OVH email servers' box, ticked by default, which inserts `include:mx.ovh.com`. Customers outside Europe have to untick it and add `mx.ovh.ca` instead.",
+        "ovhcloud.com publishes DMARC `p=quarantine`; ovh.com publishes `p=none` (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What are the OVHcloud MX records?",
+            "a": "For MX Plan, Zimbra, Email Pro and Hosted Exchange in Europe/Africa, OVHcloud lists five MX records: `mx0.mail.ovh.net` (1), `mx1.mail.ovh.net` (5), `mx2.mail.ovh.net` (50), `mx3.mail.ovh.net` (100) and `mx4.mail.ovh.net` (200). Customers in Canada/Americas and Asia/Pacific use the same names under `mail.ovh.ca`. Private and Dedicated Exchange have their own values."
+        },
+        {
+            "q": "What SPF record should I use for OVH email?",
+            "a": "OVHcloud's guide gives `v=spf1 include:mx.ovh.com ~all` for its shared email offers in Europe/Africa and `v=spf1 include:mx.ovh.ca ~all` in the other zones. If other services also send for the domain, add their includes to that one record instead of publishing a second SPF record."
+        },
+        {
+            "q": "How do I set up DKIM for an OVHcloud email domain?",
+            "a": "Open the DKIM panel for the domain on the MX Plan or Exchange page of the OVHcloud Console, or use the `/email/domain`, `/email/exchange` or `/email/pro` API. Configuring DKIM creates two selectors and shows two CNAME records pointing into `dkim.mail.ovh.net`. Add both to the DNS zone, wait for them to propagate, then enable DKIM. OVHcloud says activation takes between 30 minutes and 24 hours."
+        }
+    ],
+    "sources": [
+        "https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-zone-mx",
+        "https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-zone-spf",
+        "https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-zone-dkim",
+        "https://docs.ovhcloud.com/en/guides/web-cloud/email-and-collaborative-solutions/landing-page-email-offers",
+        "https://en.wikipedia.org/wiki/OVHcloud"
+    ]
+}

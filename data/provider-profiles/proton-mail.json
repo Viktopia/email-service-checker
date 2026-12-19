@@ -1,0 +1,71 @@
+{
+    "slug": "proton-mail",
+    "summary": [
+        "Proton Mail is an end-to-end encrypted email service that Andy Yen, Jason Stockman and Wei Sun opened as a public beta on 16 May 2014. It is run by Proton AG of Plan-les-Ouates, Geneva, which belongs to the non-profit Proton Foundation and also runs Proton VPN, Drive, Pass and Calendar. An Indiegogo campaign in summer 2014 raised US$550,377. The service left beta in March 2016, added the short `pm.me` domain in 2018 and `proton.me` addresses in April 2022, the month Proton bought SimpleLogin. Proton reported 100 million accounts in April 2023. Its mail is hosted in data centres in Switzerland, Germany and Norway.",
+        "A custom domain needs a paid plan. Proton's setup guides give two MX records, `mail.protonmail.ch` at priority 10 and `mailsec.protonmail.ch` at 20, while Proton's own `protonmail.com`, `protonmail.ch` and `pm.me` publish the same hosts at 5 and 10. Ownership is proved with a `protonmail-verification=` TXT record at the root. SPF is `include:_spf.protonmail.ch`. DKIM uses three CNAMEs, `protonmail`, `protonmail2` and `protonmail3._domainkey`, whose per-domain targets end in `.domains.proton.ch`, so Proton rotates the keys itself. Proton recommends a DMARC policy of `p=quarantine`, which is also what `proton.me` publishes."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Proton AG"
+        },
+        {
+            "label": "Owner",
+            "value": "Proton Foundation (non-profit)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Plan-les-Ouates, Geneva, Switzerland"
+        },
+        {
+            "label": "Launched",
+            "value": "16 May 2014 (public beta)"
+        },
+        {
+            "label": "Custom domains",
+            "value": "All paid Proton Mail plans"
+        }
+    ],
+    "mx": {
+        "context": "What Proton's Cloudflare and Namecheap guides tell a custom domain to publish; proton.me publishes the same two hosts at 10 and 20 (checked 2026-12-19). protonmail.com, protonmail.ch and pm.me list them at 5 and 10.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.protonmail.ch"
+            },
+            {
+                "priority": 20,
+                "host": "mailsec.protonmail.ch"
+            }
+        ]
+    },
+    "spf": "include:_spf.protonmail.ch, usually published as `v=spf1 include:_spf.protonmail.ch ~all`, which is what proton.me, protonmail.ch and pm.me use. Proton's docs use `~all` and warn that `-all` can reject forwarded mail. `_spf.protonmail.ch` lists Proton's IPv4 ranges and includes `_spf2.protonmail.ch`.",
+    "dkim": "Three CNAME records, `protonmail._domainkey`, `protonmail2._domainkey` and `protonmail3._domainkey`, with targets copied from the DKIM tab under Settings → Domain names. The targets are per domain: proton.me's own point to `protonmail.domainkey.<id>.domains.proton.ch` and its numbered siblings. Domains that set up DKIM with a manual TXT key must delete that record before adding the CNAMEs.",
+    "setupDocs": "https://proton.me/support/custom-domain",
+    "notes": [
+        "Create every address in Proton Mail before changing the MX records. After the switch Proton accepts mail only for addresses that exist in the account, and mail for any other address is not delivered.",
+        "On Cloudflare the DKIM CNAMEs must be set to DNS only; Proton says proxied records won't propagate. Some registrars also reject the trailing dot on CNAME values, which can be dropped.",
+        "proton.me's DMARC record is `v=DMARC1; p=quarantine; fo=1; aspf=s; adkim=s;`, with strict SPF and DKIM alignment."
+    ],
+    "faq": [
+        {
+            "q": "What are the Proton Mail MX records for a custom domain?",
+            "a": "Two records: `mail.protonmail.ch` at priority 10 and `mailsec.protonmail.ch` at priority 20. Remove the old provider's MX records, or make sure `mail.protonmail.ch` has the lowest priority number. The Domain names page in Proton's settings shows a green tick once it sees the change."
+        },
+        {
+            "q": "Why does Proton Mail use CNAME records for DKIM?",
+            "a": "The CNAMEs (`protonmail`, `protonmail2` and `protonmail3._domainkey`) point at keys that Proton hosts, so it can retire and recreate keys on a schedule without you editing DNS. Proton asks you to keep all three so one active key is always available, and starts signing your mail once it detects them."
+        },
+        {
+            "q": "What SPF record does Proton Mail need?",
+            "a": "Add `include:_spf.protonmail.ch` to a single SPF TXT record at the root, for example `v=spf1 include:_spf.protonmail.ch ~all`. If you already have an SPF record, add the include to it rather than publishing a second one."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Proton_Mail",
+        "https://proton.me/support/custom-domain",
+        "https://proton.me/support/anti-spoofing-custom-domain",
+        "https://proton.me/support/custom-domain-cloudflare",
+        "https://proton.me/support/custom-domain-namecheap"
+    ]
+}

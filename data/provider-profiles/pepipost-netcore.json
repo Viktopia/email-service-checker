@@ -1,0 +1,51 @@
+{
+    "slug": "pepipost-netcore",
+    "summary": [
+        "Pepipost appears in Netcore's Email API documentation and older WordPress integration instructions. It provides a sending path for application messages. A site can use it for notifications while staff receive replies through a completely separate mailbox provider.",
+        "Netcore recommends considering a dedicated sending subdomain. This gives the application a distinct DNS name for sender authentication and reputation management. An MX lookup at the parent may reveal nothing about how a password reset email was sent."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "Netcore Email API"
+        },
+        {
+            "label": "Integration",
+            "value": "WP Mail SMTP"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 5,
+                "host": "mx1.pepipost.com"
+            }
+        ],
+        "context": "Observed at `pepipost.com` on 2026-12-19. The table is a snapshot of the service's own domain. Use the DNS values supplied during sending-domain setup for your application."
+    },
+    "spf": "`pepipost.com` publishes `v=spf1 ip4:175.158.64.0/19 ip4:202.162.224.0/19 include:nczc.asia include:spf.mx1.clearpostal.com ~all`. Netcore's DNS instructions describe updating an existing policy when other senders already use the domain.",
+    "dkim": "A live TXT lookup returned a public key at default._domainkey.pepipost.com. A customer signature can use a different selector.",
+    "setupDocs": "https://emailbrazilianportuguesedocs.netcorecloud.com/docs/how-to-do-pepipost-dns-settings-with-godaddy",
+    "notes": [
+        "For WordPress, compare the configured From address with the domain authenticated in Netcore. Check the return path separately when investigating bounces."
+    ],
+    "faq": [
+        {
+            "q": "Does mx1.pepipost.com prove a website sends through the API?",
+            "a": "It shows where pepipost.com receives mail. Inspect an actual notification's headers and the application's mailer settings for sending evidence."
+        },
+        {
+            "q": "Why set a return path?",
+            "a": "Delivery failures use the envelope sender. Netcore's plugin guide discusses the return path when configuring bounce notifications."
+        },
+        {
+            "q": "Which DNS name should I check for authentication?",
+            "a": "Start with the sending subdomain enrolled in Netcore, then follow the signing domain and selector on a delivered message."
+        }
+    ],
+    "sources": [
+        "https://emailbrazilianportuguesedocs.netcorecloud.com/docs/how-to-do-pepipost-dns-settings-with-godaddy",
+        "https://www.netcorecloud.com/tutorials/setup-pepipost-mailer-in-wp-mail-smtp/",
+        "https://community.netcorecloud.com/email/email-api/"
+    ]
+}

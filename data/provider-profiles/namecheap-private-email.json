@@ -1,0 +1,56 @@
+{
+    "slug": "namecheap-private-email",
+    "summary": [
+        "Namecheap Private Email provides hosted inboxes for a custom domain. A domain using another DNS operator can still receive mail here. Namecheap publishes the records for external DNS and provides a separate verification check for the subscription.",
+        "The service has changed its DKIM naming convention. Two domains with identical MX answers can require different TXT owners depending on when their subscriptions were purchased. This is particularly easy to miss when duplicating a zone for a new project."
+    ],
+    "facts": [
+        {
+            "label": "Mailbox hosts",
+            "value": "Two equal-priority exchanges"
+        },
+        {
+            "label": "DNS verification",
+            "value": "Private Email dashboard"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx1.privateemail.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx2.privateemail.com"
+            }
+        ],
+        "context": "Observed at `privateemail.com` on 2026-12-19. The same pair appears in Namecheap's customer guide. Preference 10 on both entries lets senders choose either exchange."
+    },
+    "spf": "Namecheap's customer example is `v=spf1 include:spf.privateemail.com ~all`. The provider's own domain also authorizes Jellyfish through a different policy.",
+    "dkim": "Subscriptions purchased before June 2, 2026 use default._domainkey. The newer guide specifies privateemail._domainkey. Copy the key from the subscription.",
+    "setupDocs": "https://www.namecheap.com/support/knowledgebase/article.aspx/1340/2176/namecheap-private-email-records-for-domains-with-thirdparty-dns/",
+    "notes": [
+        "Make changes where the authoritative zone lives. Use Namecheap's verification report to identify which record type still differs after publication."
+    ],
+    "faq": [
+        {
+            "q": "Should I leave eforward hosts in place?",
+            "a": "Those are for the free forwarding service. The Private Email guide specifies the mailbox pair for a domain moving to hosted inboxes."
+        },
+        {
+            "q": "Why does an old setup guide say default?",
+            "a": "The selector changed for newer purchases. Confirm the subscription date and check the current dashboard before renaming anything."
+        },
+        {
+            "q": "Does working inbound mail prove SPF is correct?",
+            "a": "An incoming message exercises the MX pair. Test a message sent from the new mailbox to evaluate the sending policy."
+        }
+    ],
+    "sources": [
+        "https://www.namecheap.com/support/knowledgebase/article.aspx/1340/2176/namecheap-private-email-records-for-domains-with-thirdparty-dns/",
+        "https://www.namecheap.com/support/knowledgebase/article.aspx/1262/2176/what-does-namecheap-private-email-dns-verification-imply/",
+        "https://www.namecheap.com/support/knowledgebase/article.aspx/1339/2176/namecheap-private-email-dns-records-for-domains-on-namecheap-hosting-nameservers/",
+        "https://www.namecheap.com/hosting/email/"
+    ]
+}

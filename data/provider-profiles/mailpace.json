@@ -1,0 +1,51 @@
+{
+    "slug": "mailpace",
+    "summary": [
+        "MailPace turns messages sent to a receiving subdomain into JSON requests. An application can give every customer a different address under that subdomain without opening individual mailboxes or maintaining a list of aliases on the mail server.",
+        "Consider a receipt processor using receipts.example.com. The exchange handles all local parts at that name. The application reads the recipient to associate each receipt with an account and decides what to do with unexpected addresses."
+    ],
+    "facts": [
+        {
+            "label": "Recipient matching",
+            "value": "Catch-all"
+        },
+        {
+            "label": "Application delivery",
+            "value": "HTTP POST"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": null,
+                "host": "inbound.mailpace.com"
+            }
+        ],
+        "context": "MailPace documents a single inbound target. Enter it on the receiving subdomain. A lookup of mailpace.com itself returns the company's own mail system at work-mx.app.hey.com. Host addresses checked on 2026-12-19."
+    },
+    "spf": "MailPace's company domain includes _spf.hey.com. That record is unrelated to enabling inbound webhooks on a customer domain.",
+    "dkim": null,
+    "setupDocs": "https://docs.mailpace.com/guide/inbound/",
+    "notes": [
+        "Check attachment handling with a real sample. The inbound schema describes the content type and file data separately from the body of the message."
+    ],
+    "faq": [
+        {
+            "q": "Do I need to provision each receipt address?",
+            "a": "The catch-all covers any local part under the configured name. Keep the account mapping in the application."
+        },
+        {
+            "q": "Will this replace my help desk inbox?",
+            "a": "Only addresses using the name whose MX you change move to MailPace. A separate receiving subdomain leaves the parent route intact."
+        },
+        {
+            "q": "Where should I look if DNS is correct but no receipt appears?",
+            "a": "Confirm the complete recipient suffix and inspect requests to the configured webhook. A successful MX lookup cannot confirm that your handler accepted the POST."
+        }
+    ],
+    "sources": [
+        "https://docs.mailpace.com/guide/inbound/",
+        "https://mailpace.com/features/inbound-email",
+        "https://docs.mailpace.com/guide/lifecycle"
+    ]
+}

@@ -1,0 +1,59 @@
+{
+    "slug": "siteground",
+    "summary": [
+        "SiteGround includes mailbox management and email authentication in Site Tools. The DNS zone can be hosted elsewhere, so the panel showing a mailbox and the service publishing its public records need not be operated by the same company.",
+        "For a site migration, make an inventory of three pieces independently. Check where incoming mail goes, which systems send as the domain and where recipients find the signing keys. A WordPress contact form can depend on a different sender from an employee's mailbox."
+    ],
+    "facts": [
+        {
+            "label": "Management",
+            "value": "Site Tools"
+        },
+        {
+            "label": "Authentication controls",
+            "value": "SPF and DKIM"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx10.antispam.mailspamprotection.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx20.antispam.mailspamprotection.com"
+            },
+            {
+                "priority": 30,
+                "host": "mx30.antispam.mailspamprotection.com"
+            }
+        ],
+        "context": "Observed at `siteground.com` on 2026-12-19. SiteGround publishes this trio for customers pointing mail to its service. All three exchanges use the MailSpamProtection namespace. Older siteground.biz identifiers alone will miss this configuration."
+    },
+    "spf": "Siteground.com authorizes several services including _spf.siteground.com. Use the domain-specific settings under Email Authentication for a customer site.",
+    "dkim": "Site Tools provides a DKIM tab under Email, Authentication. A TXT key was visible at default._domainkey.siteground.com during the check.",
+    "setupDocs": "https://www.siteground.com/kb/configure-spf-dkim-dmarc-records",
+    "notes": [
+        "If the nameservers stay with a registrar, compare its public TXT answers with the values from Site Tools after enabling authentication."
+    ],
+    "faq": [
+        {
+            "q": "Where do I configure signing for hosted mail?",
+            "a": "Choose the relevant site in Site Tools and open Email, Authentication, DKIM. Check the resulting record at the authoritative DNS service."
+        },
+        {
+            "q": "Can a website hosted elsewhere keep SiteGround email?",
+            "a": "Yes. SiteGround documents the MX set to publish at an outside DNS provider. Keep the existing mailboxes active."
+        },
+        {
+            "q": "Why does webmail work while contact form messages fail authentication?",
+            "a": "Compare the form's actual sending server and envelope domain with the SiteGround mailbox path. They can have different authorization requirements."
+        }
+    ],
+    "sources": [
+        "https://www.siteground.com/kb/configure-spf-dkim-dmarc-records",
+        "https://www.siteground.com/tutorials/email/authentication",
+        "https://www.siteground.com/kb/point-mail-service"
+    ]
+}

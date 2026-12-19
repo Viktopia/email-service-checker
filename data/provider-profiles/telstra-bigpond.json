@@ -1,0 +1,52 @@
+{
+    "slug": "telstra-bigpond",
+    "summary": [
+        "Telstra supports BigPond addresses in its Telstra Mail setup instructions alongside telstra.com addresses. Users can start automatic configuration with their full email address and password. The BigPond spelling still matters when selecting an account or diagnosing delivery.",
+        "Check the entire suffix before comparing exchanges. Bigpond.com returned extmail.bigpond.com, whereas bigpond.net.au used extmail.bpbb.bigpond.com at preference zero. Both fit the Telstra service family despite the extra label and different preferences."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Telstra"
+        },
+        {
+            "label": "Account management",
+            "value": "My Telstra"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "extmail.bigpond.com"
+            }
+        ],
+        "context": "Observed at `bigpond.com` on 2026-12-19. This table covers the .com address only. The zero in the separate Australian zone has no effect on the order of delivery to bigpond.com."
+    },
+    "spf": "The `bigpond.com` policy starts with `v=spf1 ip4:203.42.22.0/25 ip4:203.42.40.128/25` and ends in `~all`. The full TXT answer contains several networks. Check the exact envelope domain before evaluating an Australian address.",
+    "dkim": null,
+    "setupDocs": "https://www.telstra.com.au/support/email/email-phone-tablet",
+    "notes": [
+        "Telstra warns that folders held locally in a POP setup can disappear from view during a switch to IMAP. Save messages and recreate folders in webmail before replacing the account."
+    ],
+    "faq": [
+        {
+            "q": "How can I confirm my BigPond username?",
+            "a": "Open Manage mailboxes in My Telstra. The listed mailbox address is the username to use during setup."
+        },
+        {
+            "q": "Can I reopen an old mailbox?",
+            "a": "My Telstra includes a View closed mailboxes option. Check there for the address and any available reopening action."
+        },
+        {
+            "q": "Why is extmail missing from my phone's settings?",
+            "a": "It receives Internet deliveries. Telstra publishes separate IMAP, POP and SMTP instructions for devices that need manual configuration."
+        }
+    ],
+    "sources": [
+        "https://www.telstra.com.au/support/email/email-phone-tablet",
+        "https://www.telstra.com.au/support/email/forgot-password",
+        "https://www.telstra.com.au/support/email/imap-pop-smtp-mail-server-settings",
+        "https://www.telstra.com.au/support/email"
+    ]
+}

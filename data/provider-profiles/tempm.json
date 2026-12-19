@@ -1,0 +1,51 @@
+{
+    "slug": "tempm",
+    "summary": [
+        "TempM offers disposable mailboxes without a login. Its own instructions warn that anyone can read a public inbox. The service suggests using it for tests, where a temporary address can keep sample notifications separate from a personal mailbox.",
+        "TempM also describes attaching a domain you own. The operator points its MX at tempm.com and opens a path containing that domain on the TempM site. Owning the DNS name does not give the resulting inboxes an access password."
+    ],
+    "facts": [
+        {
+            "label": "Mailbox access",
+            "value": "Public"
+        },
+        {
+            "label": "Message direction",
+            "value": "Receive only"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 1,
+                "host": "mx.add5000.com"
+            }
+        ],
+        "context": "Observed at `tempm.com` on 2026-12-19. The service's own domain points one level further to mx.add5000.com. The customer guide instead names tempm.com, which also resolved to an IPv4 address during the check."
+    },
+    "spf": "`tempm.com` publishes `v=spf1 mx ip4:178.136.235.146 ip4:91.196.52.205 ~all`. This record belongs to the website domain. TempM describes its public inbox feature as receive only.",
+    "dkim": "A key exists at default._domainkey.tempm.com. A published key alone cannot establish that visitors can send from a disposable address.",
+    "setupDocs": "https://tempm.com/box9/",
+    "notes": [
+        "Use synthetic messages without private links or personal data. A signup that later sends recovery codes to the public inbox can expose the account."
+    ],
+    "faq": [
+        {
+            "q": "How long will the address work?",
+            "a": "TempM ties mailbox availability to the domain remaining active. Its instructions give no fixed lifetime for every suffix."
+        },
+        {
+            "q": "Do I need to keep the browser open?",
+            "a": "The service says mailboxes remain active offline. The inbox page loads received messages when you view it."
+        },
+        {
+            "q": "Can I make the inbox private by bringing my own domain?",
+            "a": "The instructions describe a custom address and URL. They still describe public mailboxes without authentication."
+        }
+    ],
+    "sources": [
+        "https://tempm.com/box9/",
+        "https://tempm.com/temp_mail_2/",
+        "https://tempm.com/"
+    ]
+}

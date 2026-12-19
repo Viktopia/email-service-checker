@@ -607,6 +607,26 @@ const CONFUSABLE: Record<string, { slug: string; text: string }> = {
         slug: 'gmail',
         text: 'Checking a plain @gmail.com address instead? That is consumer Gmail, and it publishes different MX hosts from a Google Workspace domain.',
     },
+    'microsoft-365': {
+        slug: 'microsoft-365-us-gov',
+        text: 'Seeing mail.protection.office365.us instead? That is a GCC High or DoD tenant in the US Government cloud, which has its own MX and SPF records.',
+    },
+    'microsoft-365-us-gov': {
+        slug: 'microsoft-365',
+        text: 'A domain whose MX ends in mail.protection.outlook.com is on commercial Microsoft 365, not the GCC High or DoD sovereign cloud.',
+    },
+    'microsoft-365-germany': {
+        slug: 'microsoft-365',
+        text: 'Tenants moved out of Microsoft Cloud Deutschland now publish the global Microsoft 365 records.',
+    },
+    'yahoo-mail': {
+        slug: 'aol-mail',
+        text: 'An MX of mx-aol.mail.gm0.yahoodns.net sits inside Yahoo’s network but serves AOL Mail, which runs on Yahoo’s infrastructure.',
+    },
+    'aol-mail': {
+        slug: 'yahoo-mail',
+        text: 'AOL Mail runs on Yahoo’s mail network, so other hosts under yahoodns.net are Yahoo Mail itself.',
+    },
 };
 
 function confusableNote(slug: string): string {
@@ -619,6 +639,32 @@ function confusableNote(slug: string): string {
                     PROVIDERS.find((q) => providerSlug(q) === other.slug)?.name ?? other.slug,
                 )} MX records</a>.</p>
             </div>`;
+}
+
+// The category paragraph is identical on every page in a category, up to 60 of
+// them. Where a profile says what the service actually is, that paragraph is
+// only shared boilerplate, so the page links to the one place that explains
+// the category instead. Pages without a profile still get it inline.
+function categoryExplainer(p: Provider, hasProfile: boolean): string {
+    const question = `What is ${categoryArticle(p.category)} ${escapeHtml(CATEGORY_LABEL[p.category].toLowerCase())}?`;
+    if (hasProfile)
+        return `<p class="text-sm"><a href="/provider/#${escapeHtml(p.category)}">${question} →</a></p>`;
+    return `
+            <div class="flex flex-col gap-2">
+                <p class="eyebrow">${question}</p>
+                <p class="text-ink-muted text-[0.95rem]">${escapeHtml(CATEGORY_DESCRIPTION[p.category])}</p>
+            </div>`;
+}
+
+// Point the SPF and DKIM rows at the guides that explain them in depth.
+const AUTH_GUIDE: Record<'spf' | 'dkim', { slug: string; label: string }> = {
+    spf: { slug: 'how-to-create-an-spf-record', label: 'How to create an SPF record' },
+    dkim: { slug: 'what-is-dkim', label: 'What is DKIM?' },
+};
+
+function guideLink(kind: 'spf' | 'dkim'): string {
+    const g = AUTH_GUIDE[kind];
+    return ` <a class="whitespace-nowrap" href="${guideUrl(g.slug)}">${escapeHtml(g.label)} →</a>`;
 }
 
 function profileBody(p: Provider, profile: ProviderProfile): string {
@@ -661,9 +707,9 @@ function profileBody(p: Provider, profile: ProviderProfile): string {
         const rows: string[] = [];
         if (profile.spf)
             rows.push(
-                `<dt>SPF</dt><dd>${/\s/.test(plain(profile.spf)) ? inline(profile.spf) : `<code class="break-all">${escapeHtml(plain(profile.spf))}</code>`}</dd>`,
+                `<dt>SPF</dt><dd>${/\s/.test(plain(profile.spf)) ? inline(profile.spf) : `<code class="break-all">${escapeHtml(plain(profile.spf))}</code>`}${guideLink('spf')}</dd>`,
             );
-        if (profile.dkim) rows.push(`<dt>DKIM</dt><dd>${inline(profile.dkim)}</dd>`);
+        if (profile.dkim) rows.push(`<dt>DKIM</dt><dd>${inline(profile.dkim)}${guideLink('dkim')}</dd>`);
         parts.push(block('Sending authentication', `<dl class="profile-facts">${rows.join('')}</dl>`));
     }
     if (profile.notes.length)
@@ -739,10 +785,7 @@ function profileSection(p: Provider): string {
             <p class="text-ink-muted" itemprop="description">${escapeHtml(describeProvider(p))}</p>
 ${profile ? profileBody(p, profile) : ''}
 
-            <div class="flex flex-col gap-2">
-                <p class="eyebrow">What is ${categoryArticle(p.category)} ${escapeHtml(CATEGORY_LABEL[p.category].toLowerCase())}?</p>
-                <p class="text-ink-muted text-[0.95rem]">${escapeHtml(CATEGORY_DESCRIPTION[p.category])}</p>
-            </div>
+            ${categoryExplainer(p, Boolean(profile?.summary.length))}
 
             <div class="flex flex-col gap-2">
                 <p class="eyebrow">MX hostname patterns</p>
@@ -1356,11 +1399,16 @@ for (const g of GUIDES) {
 // template, so their content changes when one of those is committed. The
 // homepage additionally carries the FAQ, which lives in this script.
 const PROVIDERS_MODIFIED = gitLastModified('src/providers.ts', 'index.html', 'src/styles.css');
-// A provider page also changes when its profile does.
+// A provider page's own lastmod follows its content only: the provider table
+// and its profile. Folding in index.html and styles.css, as the index above
+// does, stamped all 160-odd provider pages with the same date whenever the
+// shared shell or a colour changed, so the sitemap could not tell Google which
+// pages had actually been rewritten.
+const PROVIDER_TABLE_MODIFIED = gitLastModified('src/providers.ts');
 const providerModified = (slug: string): string =>
     PROFILES.has(slug)
-        ? [PROVIDERS_MODIFIED, gitLastModified(`data/provider-profiles/${slug}.json`)].sort().at(-1)!
-        : PROVIDERS_MODIFIED;
+        ? [PROVIDER_TABLE_MODIFIED, gitLastModified(`data/provider-profiles/${slug}.json`)].sort().at(-1)!
+        : PROVIDER_TABLE_MODIFIED;
 const HOMEPAGE_MODIFIED = gitLastModified(
     'src/providers.ts',
     'index.html',

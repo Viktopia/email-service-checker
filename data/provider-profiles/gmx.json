@@ -1,0 +1,67 @@
+{
+    "slug": "gmx",
+    "summary": [
+        "GMX started in 1997 as a free email service run from a flat in Munich; the name stood for Global Message eXchange. The GMX GmbH was set up in April 1998, the same year 1&1, the forerunner of United Internet, bought half of it, and by 2002 it had passed 10 million accounts. In 2003 it moved into its own data centre in Karlsruhe, After United Internet bought WEB.DE in 2005, the two services were brought together under 1&1 Mail & Media. GMX sells a free ad-funded tier and the paid ProMail and TopMail plans, and runs localised sites such as `gmx.com`, `gmx.co.uk` and `gmx.fr`.",
+        "GMX splits its MX setup by market. The German-speaking domains `gmx.net`, `gmx.de`, `gmx.at` and `gmx.ch` point to `mx00.emig.gmx.net` and `mx01.emig.gmx.net`, both at priority 10. The international domains (`gmx.com`, `gmx.co.uk`, `gmx.fr`, `gmx.es`) use `mx00.gmx.net` and `mx01.gmx.net` instead. `gmx.net`, `gmx.de`, `gmx.com`, `gmx.at` and `gmx.ch` all hand SPF to one shared record, `_spf.gmx.net`, with `redirect=`. That record names GMX's `mout` relays and two `1and1.com` hosts that WEB.DE's record lists too. For mail clients, GMX's help pages give `imap.gmx.net` for incoming mail and `mail.gmx.net` for outgoing."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "1&1 Mail & Media GmbH (United Internet)"
+        },
+        {
+            "label": "Launched",
+            "value": "1997, in Munich"
+        },
+        {
+            "label": "Office",
+            "value": "Brauerstraße 48, Karlsruhe (head office Montabaur)"
+        },
+        {
+            "label": "Plans",
+            "value": "FreeMail (ad-funded), ProMail and TopMail (paid)"
+        }
+    ],
+    "mx": {
+        "context": "What gmx.net publishes (checked 2026-12-19); gmx.de, gmx.at and gmx.ch publish the same pair. gmx.com, gmx.co.uk, gmx.fr and gmx.es publish `mx00.gmx.net` and `mx01.gmx.net` at priority 10 instead.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx00.emig.gmx.net"
+            },
+            {
+                "priority": 10,
+                "host": "mx01.emig.gmx.net"
+            }
+        ]
+    },
+    "spf": "gmx.net, gmx.de, gmx.com, gmx.at and gmx.ch publish `v=spf1 redirect=_spf.gmx.net`. That record authorises `a:mout.gmx.net`, `a:mout-xforward.gmx.net`, `a:mout-bounce.gmx.net`, `a:mout-csbulk.1and1.com` and `a:mout-cscorp.1and1.com`, ending in `~all` (checked 2026-12-19).",
+    "dkim": null,
+    "setupDocs": "https://hilfe.gmx.net/pop-imap/imap/imap-serverdaten.html",
+    "notes": [
+        "Client settings: IMAP `imap.gmx.net` port 993 (SSL), or 143 with STARTTLS; SMTP `mail.gmx.net` port 587 (STARTTLS) or 465 (SSL). POP3/IMAP access has to be switched on in the GMX settings first.",
+        "GMX's addresses publish DMARC `p=quarantine`, with reports going to `dmarcreport@gmx.net` (checked 2026-12-19).",
+        "In August 2025 the BSI gave GMX 'Gold' status in its email security campaign for implementing SPF, DKIM and DMARC in full."
+    ],
+    "faq": [
+        {
+            "q": "What are the GMX MX records?",
+            "a": "It depends on the domain. `gmx.net`, `gmx.de`, `gmx.at` and `gmx.ch` publish `mx00.emig.gmx.net` and `mx01.emig.gmx.net`, both at priority 10. `gmx.com`, `gmx.co.uk`, `gmx.fr` and `gmx.es` publish `mx00.gmx.net` and `mx01.gmx.net` at priority 10. Both pairs belong to 1&1 Mail & Media."
+        },
+        {
+            "q": "What SPF record does GMX use?",
+            "a": "GMX domains publish `v=spf1 redirect=_spf.gmx.net`, so the policy is whatever `_spf.gmx.net` says. That record allows GMX's `mout` relays (`mout.gmx.net`, `mout-xforward.gmx.net`, `mout-bounce.gmx.net`) plus two 1&1 hosts, and ends in `~all`."
+        },
+        {
+            "q": "What are the GMX IMAP and SMTP server settings?",
+            "a": "GMX's help pages list `imap.gmx.net` on port 993 with SSL for IMAP, with port 143 and STARTTLS as a fallback. For outgoing mail use `mail.gmx.net` on port 587 with STARTTLS, or port 465 with SSL. POP3/IMAP must be enabled in the GMX account settings, and TLS only works with versions 1.2 and 1.3."
+        }
+    ],
+    "sources": [
+        "https://de.wikipedia.org/wiki/GMX",
+        "https://en.wikipedia.org/wiki/GMX_Mail",
+        "https://en.wikipedia.org/wiki/United_Internet",
+        "https://www.gmx.net/impressum/",
+        "https://hilfe.gmx.net/pop-imap/imap/imap-serverdaten.html"
+    ]
+}

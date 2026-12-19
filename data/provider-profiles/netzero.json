@@ -1,0 +1,59 @@
+{
+    "slug": "netzero",
+    "summary": [
+        "NetZero's Message Center supports access through the browser and through third-party email software. A user with a netzero.net address will encounter two other suffixes during setup. The provider documents client servers at netzero.com while public mail delivery goes to untd.com.",
+        "A comparison of netzero.com and netzero.net returned the same pair of exchanges. This helps distinguish a shared delivery system from a typo in an account setting, but it cannot establish whether either address is an alias for the other."
+    ],
+    "facts": [
+        {
+            "label": "Web inbox",
+            "value": "Message Center"
+        },
+        {
+            "label": "POP",
+            "value": "pop.netzero.com"
+        },
+        {
+            "label": "SMTP",
+            "value": "smtp.netzero.com"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.dca.untd.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx.vgs.untd.com"
+            }
+        ],
+        "context": "Observed at `netzero.net` on 2026-12-19. Both dca and vgs have preference 10. The choice can vary between sending systems even when every server is reachable."
+    },
+    "spf": "The `netzero.net` policy starts with `v=spf1 ip4:64.136.0.0/20 ip4:64.136.16.0/21` and ends in `?all`. Check the entire list of networks before interpreting a delivery report. The POP server is unrelated to the policy.",
+    "dkim": null,
+    "setupDocs": "https://help.netzero.net/support/webmail/wm-email-setup.html",
+    "notes": [
+        "NetZero's setup pages include separate instructions for different mail applications. Match the protocol to the client guide before changing an existing account."
+    ],
+    "faq": [
+        {
+            "q": "Where should I look for missing mail first?",
+            "a": "Compare the Message Center inbox with the local POP client. A message visible on the web has already reached the service."
+        },
+        {
+            "q": "Why is my outgoing host a .com address?",
+            "a": "NetZero explicitly lists smtp.netzero.com for submission. Keep the actual account suffix in the email address field."
+        },
+        {
+            "q": "Would switching to mx.vgs.untd.com fix a POP login?",
+            "a": "That host accepts incoming deliveries for the domain. NetZero directs mail readers to pop.netzero.com instead."
+        }
+    ],
+    "sources": [
+        "https://help.netzero.net/support/webmail/wm-email-setup.html",
+        "https://help.netzero.net/nzhelp/support-home-page/service-help/email/pop-settings/",
+        "https://help.netzero.net/support/webmail/u-wm-setup.html"
+    ]
+}

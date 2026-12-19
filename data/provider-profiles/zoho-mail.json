@@ -1,0 +1,76 @@
+{
+    "slug": "zoho-mail",
+    "summary": [
+        "Zoho Mail is the email service of Zoho Corporation, a software company headquartered in Chennai, India. Sridhar Vembu, Tony Thomas, Sreenivas Kanumuru, Kumar Vembu and Shailesh Kumar Davey founded it in 1996 as AdventNet, a network-management company, and it renamed itself Zoho in 2010 after launching its cloud productivity suite. Davey became chief executive in January 2025, and Vembu is now chief scientist. Zoho Mail hosts business mail on customers' own domains and offers personal addresses at `zohomail.com`. Each account is placed in a regional data centre based on the country chosen at sign-up, with sites in the US, the Netherlands and Ireland, India, Australia, Japan, Canada, Saudi Arabia, the UAE and China, among others.",
+        "Zoho's generic MX set is `mx.zoho.com`, `mx2.zoho.com` and `mx3.zoho.com` at priorities 10, 20 and 50, but Zoho says the TLD changes with the data centre an organisation is hosted in, and the Admin Console's Tools & Configurations page gives the exact values. The regional sets follow the same pattern, for example `mx.zoho.eu`, `mx.zoho.in`, `mx.zoho.com.au`, `mx.zoho.jp`, `mx.zoho.sa` and `mx.zohocloud.ca`. MX records that point at the wrong data centre leave the domain unable to receive mail. SPF is `include:zohomail.com`, or `include:one.zoho.com` when several Zoho services send. DKIM is a TXT record under a selector the admin names, such as `zoho._domainkey`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Zoho Corporation"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Chennai, India"
+        },
+        {
+            "label": "Company founded",
+            "value": "1996, as AdventNet (renamed Zoho in 2010)"
+        },
+        {
+            "label": "Data residency",
+            "value": "Regional data centres, chosen from the country given at sign-up"
+        },
+        {
+            "label": "Personal addresses",
+            "value": "zohomail.com"
+        }
+    ],
+    "mx": {
+        "context": "Zoho's generic values from its email delivery guide, for an organisation in the US data centre. Other data centres swap the zone: zoho.eu, zohomail.com.au, zoho.jp, zohocloud.ca and zoho.sa publish `mx`, `mx2` and `mx3` on their own zones at 10, 20 and 50, and `mx.zoho.in` resolves for India (checked 2026-12-19). Zoho's own zoho.com and zohomail.com use `smtpin`, `smtpin2` and `smtpin3.zoho.com` instead.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.zoho.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.zoho.com"
+            },
+            {
+                "priority": 50,
+                "host": "mx3.zoho.com"
+            }
+        ]
+    },
+    "spf": "Zoho's SPF guide gives `v=spf1 include:zohomail.com -all` (or `~all`), and `v=spf1 include:one.zoho.com -all` for organisations using several Zoho services. Regional zones have their own records: zohomail.eu publishes `include:spf.zohomail.eu`, and `one.zoho.eu` and `one.zoho.in` include `spf.zoho.eu` and `spf.zoho.in`.",
+    "dkim": "A TXT record at `<selector>._domainkey.<domain>`. The admin picks the selector name (Zoho's example is `zoho`) and a 1024- or 2048-bit key under Domains → Email Configuration → DKIM, publishes the generated value, then verifies it and makes it the default selector.",
+    "setupDocs": "https://www.zoho.com/mail/help/adminconsole/configure-email-delivery.html",
+    "notes": [
+        "Zoho warns that any other MX record with a lower priority number, such as 0 or 5, stops mail reaching Zoho Mail, so the previous provider's records must be deleted.",
+        "A domain whose MX points at another Zoho data centre, such as an organisation hosted in the US with MX records on the EU zone, is not enabled to receive mail. The correct values are under Domains → Email Configuration in the Admin Console.",
+        "Outgoing mail for paid domain accounts uses `smtppro.zoho.com` on 465 (SSL) or 587 (TLS); personal `zohomail.com` and free organisation accounts use `smtp.zoho.com`."
+    ],
+    "faq": [
+        {
+            "q": "What are the Zoho Mail MX records?",
+            "a": "For an organisation in the US data centre: `mx.zoho.com` at 10, `mx2.zoho.com` at 20 and `mx3.zoho.com` at 50. Organisations in other regions use the same names on their data centre's zone, for example `mx.zoho.eu`, `mx.zoho.in` or `mx.zoho.com.au`. Check Tools & Configurations in the Admin Console for the exact values."
+        },
+        {
+            "q": "Should I use mx.zoho.com or mx.zoho.eu?",
+            "a": "Use the zone of the data centre your Zoho organisation is hosted in. Zoho says MX records mapped to a different data centre leave the domain unable to receive mail, so an EU-hosted organisation needs `mx.zoho.eu`, `mx2.zoho.eu` and `mx3.zoho.eu`, not the `.com` hosts."
+        },
+        {
+            "q": "What SPF and DKIM records does Zoho Mail need?",
+            "a": "SPF: one TXT record such as `v=spf1 include:zohomail.com -all`, or `include:one.zoho.com` if you send through several Zoho apps. DKIM: create a selector in the Admin Console, publish the TXT value it generates at `<selector>._domainkey`, then verify and enable it."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Zoho_Corporation",
+        "https://www.zoho.com/mail/help/adminconsole/configure-email-delivery.html",
+        "https://www.zoho.com/mail/help/adminconsole/spf-configuration.html",
+        "https://www.zoho.com/mail/help/adminconsole/dkim-configuration.html",
+        "https://www.zoho.com/mail/help/zoho-smtp.html",
+        "https://www.zoho.com/know-your-datacenter.html"
+    ]
+}

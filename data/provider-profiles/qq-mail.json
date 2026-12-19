@@ -1,0 +1,69 @@
+{
+    "slug": "qq-mail",
+    "summary": [
+        "QQ Mail (QQ邮箱) is the free email service Tencent launched in 2002 for holders of a QQ messenger account, who sign in with their QQ number at `mail.qq.com`. In March 2005 Tencent bought the Foxmail client, and its developer Zhang Xiaolong (张小龙) and a team of about 20 joined Tencent soon after; Tencent's Guangzhou research centre, set up in April 2005, took over mail development. Mail can also be read inside the QQ and WeChat apps. In 2021 Citizen Lab researchers at the University of Toronto published a study of QQ Mail's automated censorship.",
+        "`qq.com` publishes three MX hosts with distinct priorities: `mx3.qq.com` at 10, `mx2.qq.com` at 20 and `mx1.qq.com` at 30, so the lowest-numbered host is tried first. `foxmail.com` and `vip.qq.com` publish the same three. The SPF record includes `spf.mail.qq.com`, which itself splits into seven includes covering consumer (`qq-a`, `qq-b`, `qq-c`) and business (`biz-a` to `biz-d`) senders, ending in `-all`. Outgoing mail carries a DKIM signature under the `s201512` selector. Tencent Exmail, the corporate service at `exmail.qq.com`, receives custom-domain mail on separate hosts, `mxbiz1.qq.com` and `mxbiz2.qq.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Tencent (腾讯控股有限公司)"
+        },
+        {
+            "label": "Launched",
+            "value": "2002"
+        },
+        {
+            "label": "Related domains",
+            "value": "foxmail.com, vip.qq.com"
+        },
+        {
+            "label": "Business service",
+            "value": "Tencent Exmail (exmail.qq.com)"
+        }
+    ],
+    "mx": {
+        "context": "The consumer MX set qq.com publishes (checked 2026-12-19); foxmail.com and vip.qq.com list the same hosts and priorities.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx3.qq.com"
+            },
+            {
+                "priority": 20,
+                "host": "mx2.qq.com"
+            },
+            {
+                "priority": 30,
+                "host": "mx1.qq.com"
+            }
+        ]
+    },
+    "spf": "Consumer service; qq.com publishes `v=spf1 include:spf.mail.qq.com ~all`, and `spf.mail.qq.com` includes `qq-a`/`qq-b`/`qq-c.mail.qq.com` and `biz-a` to `biz-d.mail.qq.com` with `-all` (checked 2026-12-19). Tencent Exmail customers publish `v=spf1 include:spf.mail.qq.com ~all` on their own domain.",
+    "dkim": "qq.com and foxmail.com publish a 1024-bit RSA key at `s201512._domainkey`. DMARC is `p=quarantine` on qq.com and `p=none` on foxmail.com.",
+    "setupDocs": null,
+    "notes": [
+        "Third-party clients need IMAP/SMTP switched on in QQ Mail's settings and a 16-character authorisation code (授权码) in place of the QQ password, per Honor's setup guide. BlueMail lists `imap.qq.com` port 993 and `smtp.qq.com` port 465, both SSL/TLS.",
+        "Per Huawei Cloud's DNS guide, Tencent Exmail domains use `mxbiz1.qq.com` at priority 5 and `mxbiz2.qq.com` at 10, with a `mail` CNAME to `exmail.qq.com`. Both hosts are under `qq.com`, so an MX lookup identifies them as Tencent mail."
+    ],
+    "faq": [
+        {
+            "q": "What are the QQ Mail MX records?",
+            "a": "`qq.com` lists `mx3.qq.com` (priority 10), `mx2.qq.com` (20) and `mx1.qq.com` (30). The numbering is the reverse of what you might expect: `mx3` is preferred. `foxmail.com` and `vip.qq.com` publish the same set."
+        },
+        {
+            "q": "What MX records does Tencent Exmail use?",
+            "a": "Tencent's business mail service for custom domains uses `mxbiz1.qq.com` at priority 5 and `mxbiz2.qq.com` at priority 10, with the SPF record `v=spf1 include:spf.mail.qq.com ~all`. These are different hosts from the consumer `mx1` to `mx3.qq.com`."
+        },
+        {
+            "q": "What DKIM selector does QQ Mail use?",
+            "a": "Mail from `@qq.com` and `@foxmail.com` is signed with the selector `s201512`, so the public key is at `s201512._domainkey.qq.com`."
+        }
+    ],
+    "sources": [
+        "https://zh.wikipedia.org/wiki/QQ%E9%82%AE%E7%AE%B1",
+        "https://support.huaweicloud.com/dns_faq/dns_faq_044.html",
+        "https://www.honor.com/cn/support/content/zh-cn15836963/",
+        "https://bluemail.me/setup/qq-com-email-account-settings/"
+    ]
+}

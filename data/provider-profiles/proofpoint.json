@@ -1,0 +1,64 @@
+{
+    "slug": "proofpoint",
+    "summary": [
+        "Proofpoint is an email security and compliance company based in Sunnyvale, California. Eric Hahn, a former CTO of Netscape, founded it in July 2002, and it launched in July 2003. It was listed on Nasdaq until 31 August 2021, when Thoma Bravo completed its purchase for about $12.3 billion in cash, or $176 a share. In May 2025 Proofpoint announced the acquisition of Hornetsecurity, together with Hornetsecurity's French subsidiary Vade. Its hosted filtering appears in DNS under two domains: `pphosted.com` for Proofpoint's enterprise service and `ppe-hosted.com` for Proofpoint Essentials. In both cases, mail is filtered by Proofpoint and then relayed to a mailbox hosted somewhere else.",
+        "The two products name their hosts differently. Proofpoint Essentials runs on numbered stacks, and its US2 getting-started guide lists MX `mx1-us2.ppe-hosted.com` and `mx2-us2.ppe-hosted.com`, smart host `outbound-us2.ppe-hosted.com` and SPF `a:dispatch-us.ppe-hosted.com`. The same names resolve for `us1` and `eu1`. Enterprise hostnames contain a customer number instead. proofpoint.com itself publishes `mxa-00148501.gslb.pphosted.com` and `mxb-00148501.gslb.pphosted.com` at priority 10, with `mx0a-00148501.pphosted.com` and `mx0b-00148501.pphosted.com` at 15. Its SPF record includes a macro host under `spf.has.pphosted.com`. For Essentials, Proofpoint also publishes `_spf-us.ppe-hosted.com` and `_spf-eu.ppe-hosted.com`, which wrap the US and EU `dispatch` hosts."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Thoma Bravo (acquisition completed 31 August 2021, about $12.3 billion)"
+        },
+        {
+            "label": "Founded",
+            "value": "July 2002, by Eric Hahn"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Sunnyvale, California, USA"
+        },
+        {
+            "label": "MX domains",
+            "value": "pphosted.com (Enterprise), ppe-hosted.com (Essentials)"
+        }
+    ],
+    "mx": {
+        "context": "What a domain on the Proofpoint Essentials US2 stack publishes, per Proofpoint's US2 getting-started guide, which gives no priorities. `mx1-us1`/`mx2-us1` and `mx1-eu1`/`mx2-eu1.ppe-hosted.com` also resolve (checked 2026-12-19). Proofpoint Enterprise uses per-customer hosts instead; proofpoint.com publishes `mxa-` and `mxb-00148501.gslb.pphosted.com` (10) and `mx0a-` and `mx0b-00148501.pphosted.com` (15) (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": null,
+                "host": "mx1-us2.ppe-hosted.com"
+            },
+            {
+                "priority": null,
+                "host": "mx2-us2.ppe-hosted.com"
+            }
+        ]
+    },
+    "spf": "Proofpoint Essentials (US): `a:dispatch-us.ppe-hosted.com`, per the US2 guide. `_spf-us.ppe-hosted.com` publishes `v=spf1 a:dispatch-us.ppe-hosted.com ~all` and `_spf-eu.ppe-hosted.com` publishes the `dispatch-eu` equivalent (checked 2026-12-19). Proofpoint Enterprise: proofpoint.com's own record uses `include:%{ir}.%{v}.%{d}.spf.has.pphosted.com`.",
+    "dkim": null,
+    "setupDocs": "https://www.proofpoint.com/sites/default/files/essentials-getting_started_guide_us2-cm.pdf",
+    "notes": [
+        "An MX under `gslb.pphosted.com` or `pphosted.com` with a number such as `00148501` in the hostname points to Proofpoint's enterprise service. `ppe-hosted.com` with a stack name such as `us1`, `us2` or `eu1` points to Proofpoint Essentials.",
+        "Proofpoint's detailed stack documentation is behind the customer sign-in at help.proofpoint.com. The stack details here come from the public US2 guide and from live DNS, and no DKIM selector is listed because neither source gives one."
+    ],
+    "faq": [
+        {
+            "q": "What are the Proofpoint Essentials MX records?",
+            "a": "Two hosts named after your stack, `mx1-<stack>.ppe-hosted.com` and `mx2-<stack>.ppe-hosted.com`. On US2 that is `mx1-us2.ppe-hosted.com` and `mx2-us2.ppe-hosted.com`. The stack is the one in your Essentials login URL, such as `us2.proofpointessentials.com`."
+        },
+        {
+            "q": "What SPF record does Proofpoint Essentials use?",
+            "a": "The US2 guide gives `v=spf1 a:dispatch-us.ppe-hosted.com ~all`. Proofpoint also publishes `_spf-us.ppe-hosted.com` and `_spf-eu.ppe-hosted.com`, which wrap the US and EU `dispatch` hosts, so `include:_spf-us.ppe-hosted.com` works for US stacks."
+        },
+        {
+            "q": "What does pphosted.com in an MX record mean?",
+            "a": "The domain's inbound mail is filtered by Proofpoint's enterprise service before it is relayed to the organisation's real mail server. Hostnames such as `mx0a-00148501.pphosted.com` contain a customer-specific number, and the MX record does not reveal which mailbox provider sits behind Proofpoint."
+        }
+    ],
+    "sources": [
+        "https://www.proofpoint.com/sites/default/files/essentials-getting_started_guide_us2-cm.pdf",
+        "https://www.proofpoint.com/us/newsroom/press-releases/thoma-bravo-completes-acquisition-proofpoint",
+        "https://en.wikipedia.org/wiki/Proofpoint,_Inc."
+    ]
+}

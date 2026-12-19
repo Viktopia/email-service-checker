@@ -196,8 +196,17 @@ these files; they never reach the browser bundle.
   Confirm MX hosts and SPF includes against live DNS before committing.
 - The summary must be specific to the provider. A test fails if two
   profiles share a summary paragraph.
-- `{ "slug": "<slug>", "noindex": true }` marks a page `noindex` and keeps it
-  out of the sitemap. Use it for services with too little to say.
+- `{ "slug": "<slug>", "noindex": true }` marks a page `noindex, follow` and
+  keeps it out of the sitemap. Use it for services with too little to say, or
+  that nobody has researched yet. The page still renders and still links, so
+  lookups that land on it work; replacing the marker with a full profile puts
+  it back in the index.
+- Every provider needs one or the other. `bun run verify` fails on a provider
+  with neither, because the bare template is exactly what Search Console
+  reported as "Crawled – currently not indexed" in December 2026.
+- A profiled page links to the category explainer on `/provider/` instead of
+  repeating the category paragraph that every other page in the category
+  carries.
 - `bun run verify` fails if any provider page has fewer than two internal
   links pointing at it.
 
@@ -208,7 +217,9 @@ builds, verifies the output, and uploads `dist/` to GitHub Pages.
 
 It checks out with `fetch-depth: 0` because the sitemap's `<lastmod>` comes
 from each page's last commit date. A shallow clone falls back to the build
-date, which is the meaningless signal this replaced.
+date, which is the meaningless signal this replaced. A provider page's date
+comes from `src/providers.ts` and its own profile only, not from the shared
+template or stylesheet, so rewriting one profile moves one date.
 
 ## Project layout
 

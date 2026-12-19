@@ -1,0 +1,62 @@
+{
+    "slug": "vade-secure",
+    "summary": [
+        "Vade Cloud's migration guide describes a four-host filtering service with equal MX preferences. Administrators configure the destination for accepted mail before directing outside senders to Vade. The destination must remain reachable by the filter after the change.",
+        "The vendor recommends shortening the existing DNS cache lifetime ahead of the move. Its example changes a full day to five minutes. Lowering the value at the moment of cutover cannot recall copies already cached for the longer interval."
+    ],
+    "facts": [
+        {
+            "label": "Service",
+            "value": "Vade Cloud"
+        },
+        {
+            "label": "Migration TTL",
+            "value": "300 seconds"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx01.cloud.vadesecure.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx02.cloud.vadesecure.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx03.cloud.vadesecure.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx04.cloud.vadesecure.com"
+            }
+        ],
+        "context": "All four published customer targets have preference 10. The vendor's own vadesecure.com address instead used a Microsoft protection.outlook.com exchange. Host addresses checked on 2026-12-19."
+    },
+    "spf": "Vade asks customers using outbound filtering to account for the service in SPF. The company domain includes _spf.vadesecure.com among several sources.",
+    "dkim": "The k1 selector on vadesecure.com points to dkim.mcsv.net. It describes a sender used by the vendor and supplies no customer signing key.",
+    "setupDocs": "https://cloud.vadesecure.com/help/EN/reseller/dns-mx-howto.html",
+    "notes": [
+        "Vade recommends restricting the destination's incoming SMTP access to its filtering service. Confirm all legitimate delivery paths before applying that restriction."
+    ],
+    "faq": [
+        {
+            "q": "Should I keep a direct fallback to my mail server?",
+            "a": "Vade warns that any published direct exchange lets senders bypass its filters, even with a high preference number."
+        },
+        {
+            "q": "Which server takes priority among mx01 through mx04?",
+            "a": "They are peers. The final digits distinguish names without creating an order of preference."
+        },
+        {
+            "q": "Why can some senders still reach the old service?",
+            "a": "They may hold records cached before the TTL reduction. Compare timing with the original lifetime as well as the current public answer."
+        }
+    ],
+    "sources": [
+        "https://cloud.vadesecure.com/help/EN/reseller/dns-mx-howto.html",
+        "https://cloud.vadesecure.com/help/EN/reseller/EN/qs/arch.html"
+    ]
+}

@@ -1,0 +1,55 @@
+{
+    "slug": "mailcore",
+    "summary": [
+        "Mailcore advertises business email under a customer's own domain with a choice of Google and Microsoft platforms. The plans bundle different applications. Its Gmail offerings list Drive, Meet and Calendar, while the Microsoft options feature Outlook and Exchange.",
+        "There are two distinct namespaces to consider in a lookup. Mailcore.io itself uses Microsoft's protection.outlook.com infrastructure. The similarly named mailcore.email domain publishes the pair below. The names alone do not establish a business relationship between the two domains."
+    ],
+    "facts": [
+        {
+            "label": "Business service",
+            "value": "Custom domain email"
+        },
+        {
+            "label": "Platform choices",
+            "value": "Google and Microsoft"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail1.mailcore.email"
+            },
+            {
+                "priority": 20,
+                "host": "mail2.mailcore.email"
+            }
+        ],
+        "context": "Observed at `mailcore.email` on 2026-12-19. This is a direct observation of the .email zone only. Mailcore's plan descriptions do not prescribe these exchanges for Google or Microsoft customers."
+    },
+    "spf": "The .email zone published `v=spf1 ip4:146.0.73.42 ip4:151.243.3.53 -all`. The .io zone instead included spf.protection.outlook.com.",
+    "dkim": null,
+    "setupDocs": "https://www.mailcore.io/pricing",
+    "notes": [
+        "Keep account supplier and delivery operator separate in an inventory. Use the contracted plan for licensing questions and the customer domain's actual MX for mail routing."
+    ],
+    "faq": [
+        {
+            "q": "Why might a Mailcore customer see Google?",
+            "a": "Mailcore offers Gmail plans. A customer using one can have Google handle the mailbox while Mailcore provides setup assistance."
+        },
+        {
+            "q": "Should I copy mail1 and mail2 into a new domain?",
+            "a": "Obtain the values assigned during platform setup. These two observations describe mailcore.email and cannot identify the tenant for your subscription."
+        },
+        {
+            "q": "Can DNS distinguish Starter from Standard?",
+            "a": "The plans differ in storage and applications. Public routing records have no field for the purchased edition."
+        }
+    ],
+    "sources": [
+        "https://www.mailcore.io/pricing",
+        "https://www.mailcore.io/about",
+        "https://www.mailcore.io/"
+    ]
+}
