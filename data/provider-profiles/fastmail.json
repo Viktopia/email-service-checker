@@ -1,0 +1,68 @@
+{
+    "slug": "fastmail",
+    "summary": [
+        "Fastmail is a paid email host run by Fastmail Pty Ltd in Melbourne, Australia. Rob Mueller, Bruce Davey and Jeremy Howard founded it in 1999 to provide email for customers of the Optimal Decisions Group. Opera Software owned it from 2010 until a staff buyout made it independent again in 2013. The company also runs Topicbox, a mailing-list service, and Pobox, which it bought in 2015, and it developed the JMAP protocol. Since August 2026 customers can keep their primary data on Fastmail-owned servers in Amsterdam instead of in the US. Existing customers with a European billing address were moved to the EU region automatically.",
+        "Fastmail's mail runs under the infrastructure domain `messagingengine.com`. A custom domain's standard MX pair is `in1-smtp.messagingengine.com` at 10 and `in2-smtp.messagingengine.com` at 20, which `fastmail.com` also publishes; the regional pairs `eu1`/`eu2-smtp` and `us1`/`us2-smtp.messagingengine.com` are optional. Subdomain mail uses a wildcard MX to the same hosts. SPF is `include:spf.messagingengine.com`. DKIM is three CNAMEs, `fm1`, `fm2` and `fm3._domainkey`, pointing to `fmN.<domain>.dkim.fmhosted.com`, and domains added before 2018 may still use `mesmtp._domainkey`. When Fastmail runs a domain's nameservers it publishes all of these records itself."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Fastmail Pty Ltd"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Melbourne, Australia"
+        },
+        {
+            "label": "Founded",
+            "value": "1999"
+        },
+        {
+            "label": "Ownership history",
+            "value": "Opera Software 2010–2013, then independent after a staff buyout"
+        },
+        {
+            "label": "Infrastructure domain",
+            "value": "messagingengine.com"
+        }
+    ],
+    "mx": {
+        "context": "What Fastmail's manual DNS page lists for a custom domain, and what fastmail.com and fastmail.fm publish (checked 2026-12-19). Regional alternatives are `eu1-smtp`/`eu2-smtp.messagingengine.com` and `us1-smtp`/`us2-smtp.messagingengine.com`, also at 10 and 20.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "in1-smtp.messagingengine.com"
+            },
+            {
+                "priority": 20,
+                "host": "in2-smtp.messagingengine.com"
+            }
+        ]
+    },
+    "spf": "include:spf.messagingengine.com. Fastmail's manual DNS page gives `v=spf1 include:spf.messagingengine.com ?all`; fastmail.com itself publishes the same include with `~all`. `spf.messagingengine.com` lists three IPv4 /27 ranges and ends in `-all`.",
+    "dkim": "Three CNAME records: `fm1._domainkey` → `fm1.<domain>.dkim.fmhosted.com`, and the same pattern for `fm2` and `fm3`. Fastmail asks for all three. Domains hosted at Fastmail before 2018 may instead use `mesmtp._domainkey` → `mesmtp.<domain>.dkim.fmhosted.com`, which is deprecated.",
+    "setupDocs": "https://www.fastmail.com/help/articles/360060591153/",
+    "notes": [
+        "If Fastmail hosts a domain's nameservers, its MX records follow the account's data region automatically. With DNS hosted elsewhere nothing has to change, but Fastmail says a domain that switches to regional MX hosts should list only those two records.",
+        "Fastmail's suggested DMARC record is `v=DMARC1; p=none;`. Its SRV records point clients at `imap.fastmail.com` on 993 and `smtp.fastmail.com` on 465, and regional `eu-` and `us-` client hostnames also exist."
+    ],
+    "faq": [
+        {
+            "q": "What are the Fastmail MX records?",
+            "a": "`in1-smtp.messagingengine.com` at priority 10 and `in2-smtp.messagingengine.com` at priority 20. For mail at subdomains, add the same pair on `*.<domain>`. Fastmail also offers `eu1`/`eu2-smtp` and `us1`/`us2-smtp.messagingengine.com` for customers who want mail to arrive in their data region."
+        },
+        {
+            "q": "What is messagingengine.com?",
+            "a": "It is the domain Fastmail uses for its mail servers. Fastmail's MX hosts and its SPF record, `spf.messagingengine.com`, sit under it, so seeing it in an MX lookup or a Received header means the mail is handled by Fastmail."
+        },
+        {
+            "q": "How do I set up DKIM for Fastmail?",
+            "a": "Publish three CNAMEs: `fm1._domainkey`, `fm2._domainkey` and `fm3._domainkey`, pointing to `fm1.<domain>.dkim.fmhosted.com`, `fm2.<domain>.dkim.fmhosted.com` and `fm3.<domain>.dkim.fmhosted.com`. Fastmail hosts the keys behind them, which lets it rotate keys without DNS changes on your side."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Fastmail",
+        "https://www.fastmail.com/help/articles/360060591153/",
+        "https://www.fastmail.com/help/articles/16796454162063/choosing-your-data-residency/"
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "slug": "apple-icloud-mail",
+    "summary": [
+        "iCloud Mail is Apple's email service, part of the iCloud account behind iPhones and Macs. Apple announced iCloud on 31 May 2011, Steve Jobs presented it at WWDC on 6 June 2011 as the replacement for MobileMe, and it launched on 12 October 2011. MobileMe closed on 30 June 2012, and its users kept their `@me.com` and `@mac.com` addresses as aliases of the new `@icloud.com` one. Since June 2021 the paid iCloud+ tier has added Hide My Email, which forwards random `@icloud.com` addresses to the user's inbox, and Custom Email Domain for domains a subscriber already owns.",
+        "`icloud.com`, `me.com` and `mac.com` all publish the same pair of MX records, `mx01.mail.icloud.com` and `mx02.mail.icloud.com` at priority 10. A custom domain on iCloud+ points to the same two hosts. Apple has it publish `v=spf1 include:icloud.com ~all`, a DKIM CNAME at `sig1._domainkey` pointing into `icloudmailadmin.com`, and a personal verification TXT record. Each domain can carry up to 10 addresses and can be shared with up to five other people. Family Sharing members are added by default. Apple's own corporate domain, `apple.com`, uses separate `mx-in` hosts, not this service."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Apple"
+        },
+        {
+            "label": "Launched",
+            "value": "12 October 2011, replacing MobileMe"
+        },
+        {
+            "label": "Domains",
+            "value": "icloud.com, me.com, mac.com"
+        },
+        {
+            "label": "Custom domains",
+            "value": "iCloud+ only, since June 2021"
+        }
+    ],
+    "mx": {
+        "context": "What icloud.com publishes (checked 2026-12-19); me.com and mac.com publish the same two hosts, and Apple's custom-domain guide gives the same records for iCloud+ domains.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx01.mail.icloud.com"
+            },
+            {
+                "priority": 10,
+                "host": "mx02.mail.icloud.com"
+            }
+        ]
+    },
+    "spf": "Custom domains publish `v=spf1 include:icloud.com ~all`, or add `include:icloud.com` to an existing record. icloud.com, me.com and mac.com publish `v=spf1 redirect=_spf.icloud.com`, which includes `_nets0` to `_nets2.icloud.com` (Apple's `17.x.x.x` ranges) and ends in `~all`.",
+    "dkim": "Custom domains publish a CNAME at `sig1._domainkey` pointing to `sig1.dkim.<domain>.at.icloudmailadmin.com`. icloud.com's own mail is signed with the selector `1a1hai`, published at `1a1hai._domainkey.icloud.com` (checked 2026-12-19).",
+    "setupDocs": "https://support.apple.com/en-gb/102374",
+    "notes": [
+        "IMAP is `imap.mail.me.com` on port 993 and SMTP is `smtp.mail.me.com` on port 587, both with SSL or TLS and an app-specific password. iCloud Mail does not offer POP.",
+        "Custom Email Domain is set up at icloud.com/icloudplus. Apple's guide says a domain cannot be added while the registrar has a lock on it, and existing addresses should be entered before the MX records are changed.",
+        "icloud.com, me.com and mac.com publish DMARC with `p=quarantine`, with reports sent to Agari (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What are the iCloud Mail MX records?",
+            "a": "Two records at priority 10: `mx01.mail.icloud.com` and `mx02.mail.icloud.com`. icloud.com, me.com and mac.com all publish them, and they are also the records Apple gives for a custom domain on iCloud+."
+        },
+        {
+            "q": "What DNS records does an iCloud+ custom email domain need?",
+            "a": "Two MX records (`mx01` and `mx02.mail.icloud.com`, priority 10), an SPF TXT record `v=spf1 include:icloud.com ~all`, and a DKIM CNAME at `sig1._domainkey` pointing to `sig1.dkim.<domain>.at.icloudmailadmin.com`. Add the personal verification TXT record shown during setup as well. Apple suggests a TTL of 3600 seconds where the registrar asks for one."
+        },
+        {
+            "q": "Why does my me.com or mac.com address use icloud.com mail servers?",
+            "a": "Both domains date from before iCloud. MobileMe users kept them as aliases when iCloud replaced the service in 2011, and they now publish the same `mx01` and `mx02.mail.icloud.com` MX records and SPF redirect as icloud.com."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/ICloud",
+        "https://support.apple.com/en-gb/102374",
+        "https://support.apple.com/en-gb/guide/icloud/mma473945269/icloud",
+        "https://support.apple.com/en-us/102525"
+    ]
+}

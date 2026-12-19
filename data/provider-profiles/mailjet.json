@@ -1,0 +1,65 @@
+{
+    "slug": "mailjet",
+    "summary": [
+        "Mailjet is a French email platform for marketing campaigns and transactional mail, founded in 2010 in Nantes by Wilfried Durand and Julien Tartarin through the startup studio eFounders. It opened offices in New York, London and Berlin in 2014 and had more than 32,000 customers by 2015. Mailgun, backed by Thoma Bravo, bought Mailjet in October 2019. In September 2021 Sinch agreed to buy Pathwire, the company behind both Mailgun and Mailjet, for US$925 million in cash plus 51 million new Sinch shares, and Mailjet announced it had joined Sinch that December. Its developer documentation now describes it as part of Sinch.",
+        "Mailjet is mainly a sending service. The one MX setup its docs describe belongs to the Parse API, which turns incoming messages into JSON and posts them to a webhook. Each API key gets one ready-made address under `parse-in1.mailjet.com`. To receive at your own address instead, you set it as the `Email` of a parseroute and point the domain or subdomain's MX at `parse.mailjet.com`; the domain must already be verified with Mailjet. For sending, Mailjet's DNS API returns `v=spf1 include:spf.mailjet.com ?all` as the SPF value and a DKIM TXT key at `mailjet._domainkey`."
+    ],
+    "facts": [
+        {
+            "label": "Founded",
+            "value": "2010, Nantes, France"
+        },
+        {
+            "label": "Parent company",
+            "value": "Sinch (bought Pathwire, Mailjet's parent, in 2021)"
+        },
+        {
+            "label": "Previous owner",
+            "value": "Mailgun (from October 2019)"
+        },
+        {
+            "label": "Inbound product",
+            "value": "Parse API (webhook delivery)"
+        }
+    ],
+    "mx": {
+        "context": "This is an inbound record for the Parse API, not a mailbox. A domain or subdomain publishes it, and registers an address on a parseroute, so Mailjet posts its incoming mail as JSON to a webhook, per Mailjet's 'Use your own domain' guide. Mailjet's guide gives no priority value. Mailjet's own `parse-in1.mailjet.com` publishes `10 parse.mailjet.com`, and `mailjet.com`'s own mail goes to Microsoft 365 (`mailjet-com.mail.protection.outlook.com`) (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": null,
+                "host": "parse.mailjet.com"
+            }
+        ]
+    },
+    "spf": "include:spf.mailjet.com. Mailjet's DNS API returns the default `v=spf1 include:spf.mailjet.com ?all`, and Mailjet says merging it into an existing SPF record is up to you. `spf.mailjet.com` publishes five `ip4` ranges ending in `~all` (checked 2026-12-19).",
+    "dkim": "A TXT record at `mailjet._domainkey.<domain>` (selector `mailjet`) holding a key Mailjet generates, `k=rsa; p=...`, shown in account settings or returned by `GET /v3/REST/dns/{domain}`.",
+    "setupDocs": "https://dev.mailjet.com/docs/email-api/parse-api/use-own-domain",
+    "notes": [
+        "Mailjet issues one `parse-in1.mailjet.com` address per API key. As a less intrusive option than changing a domain's MX, its docs suggest forwarding an existing mailbox to that address.",
+        "A parseroute address can be a full address, `@domain` for every address on a domain, or `.domain` for all of its subdomains. To catch everything with the `@domain` wildcard, that domain's MX has to point at `parse.mailjet.com`."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does the Mailjet Parse API use?",
+            "a": "Point the domain or subdomain's MX at `parse.mailjet.com` and set your address on a parseroute with the `Email` property. The domain has to be verified with Mailjet first. You only need this MX to receive mail through Mailjet; sending doesn't use one."
+        },
+        {
+            "q": "What SPF record does Mailjet need?",
+            "a": "Add `include:spf.mailjet.com` to the domain's SPF record. Mailjet's default value is `v=spf1 include:spf.mailjet.com ?all`, and if the domain already has an SPF record you merge the include into it rather than publishing a second record."
+        },
+        {
+            "q": "What is mailjet._domainkey?",
+            "a": "It is Mailjet's DKIM record. The selector is `mailjet`, and the TXT value is a public key Mailjet generates for your domain, which it uses to sign every message you send through it."
+        }
+    ],
+    "sources": [
+        "https://dev.mailjet.com/docs/email-api/parse-api/use-own-domain",
+        "https://dev.mailjet.com/email/guides/parse-api/",
+        "https://dev.mailjet.com/docs/email-api/parse-api/delivered-to-webhook",
+        "https://dev.mailjet.com/docs/email-api/senders-domains/spf-dkim-validation",
+        "https://dev.mailjet.com/docs/email-api/getting-started/verify-your-domain",
+        "https://dev.mailjet.com/llms.txt",
+        "https://en.wikipedia.org/wiki/Mailjet",
+        "https://en.wikipedia.org/wiki/Sinch_AB"
+    ]
+}

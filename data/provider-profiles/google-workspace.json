@@ -1,0 +1,62 @@
+{
+    "slug": "google-workspace",
+    "summary": [
+        "Google Workspace is Google's paid suite of business mail, calendar and documents, sold per user for organisations that bring their own domain. It began in February 2006 as Gmail for Your Domain, became Google Apps for Your Domain on 28 August 2006, was renamed G Suite on 29 September 2016 and Google Workspace on 6 October 2020. Google reported 9 million paying businesses in October 2021. A free edition offered from 2007 until 2012 survives as legacy accounts: Google told their owners in January 2022 to upgrade, then in May 2022 let non-business users keep them free.",
+        "A Workspace domain hands its mail to Google with MX records it publishes itself, unlike consumer Gmail. Google's current setup guide gives a single record, `smtp.google.com` at priority 1, and says any account can use it. Domains set up before 2023 usually still publish the legacy set that starts with `aspmx`, and Google says those values remain supported. SPF is `v=spf1 include:_spf.google.com ~all`, and Google recommends `~all` over a hard fail. DKIM is a TXT record generated in the Admin console under the default selector `google`, with a 2048-bit or 1024-bit key."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Google"
+        },
+        {
+            "label": "Launched",
+            "value": "February 2006 as Gmail for Your Domain"
+        },
+        {
+            "label": "Former names",
+            "value": "Google Apps for Your Domain (2006), G Suite (2016)"
+        },
+        {
+            "label": "Renamed Google Workspace",
+            "value": "6 October 2020"
+        }
+    ],
+    "mx": {
+        "context": "What Google's setup guide tells a Workspace domain to publish. google.com itself publishes `smtp.google.com` at priority 10 (checked 2026-12-19). Older domains may instead publish the legacy `aspmx.l.google.com` set; see the notes.",
+        "records": [
+            {
+                "priority": 1,
+                "host": "smtp.google.com"
+            }
+        ]
+    },
+    "spf": "v=spf1 include:_spf.google.com ~all. Google recommends `~all` and notes that an SPF record can have at most 10 `include:` tags. `_spf.google.com` now lists Google's ranges as plain `ip4:` and `ip6:` entries (checked 2026-12-19).",
+    "dkim": "A TXT record at `google._domainkey.<domain>`. `google` is the default selector. The value is generated in the Admin console under Apps > Google Workspace > Gmail > Authenticate email, with a 2048-bit key, or 1024-bit where the DNS host cannot take a 2048-bit record.",
+    "setupDocs": "https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace",
+    "notes": [
+        "The legacy five-record set is `aspmx.l.google.com` at priority 1, `alt1.aspmx.l.google.com` and `alt2.aspmx.l.google.com` at 5, and `alt3.aspmx.l.google.com` and `alt4.aspmx.l.google.com` at 10. shopify.com and airbnb.com still publish exactly this set (checked 2026-12-19). Some older domains also list `aspmx2.googlemail.com` and `aspmx3.googlemail.com`, which still resolve.",
+        "Google's guide says to remove other MX records when switching to Workspace and that a change can take up to 72 hours to be recognised. If mail is working on the legacy records, no change is needed.",
+        "Google's DKIM page says domains sending to personal Gmail accounts must set up email authentication. Without DKIM set up, mail from the domain is not signed with the domain's own key."
+    ],
+    "faq": [
+        {
+            "q": "What is the Google Workspace MX record?",
+            "a": "Google's setup guide gives one MX record: `smtp.google.com` at priority 1, on the root (`@`) or on a subdomain added to the account. Any Workspace account can use it, including ones that started on the older records."
+        },
+        {
+            "q": "Do I still need the five ASPMX.L.GOOGLE.COM records?",
+            "a": "No. Domains set up before 2023 usually publish the legacy set, with `aspmx.l.google.com` at priority 1 and four `alt` hosts behind it. Google says those values are still supported and need no change if mail works, but a new setup only needs `smtp.google.com`. Don't mix in MX records from a previous provider."
+        },
+        {
+            "q": "What SPF and DKIM records does Google Workspace use?",
+            "a": "SPF is `v=spf1 include:_spf.google.com ~all`, merged into a single SPF record if other services also send for the domain. DKIM is a TXT record at `google._domainkey`, whose value you generate in the Admin console under Apps > Google Workspace > Gmail > Authenticate email."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Google_Workspace",
+        "https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace",
+        "https://knowledge.workspace.google.com/admin/security/set-up-spf",
+        "https://knowledge.workspace.google.com/admin/security/set-up-dkim"
+    ]
+}

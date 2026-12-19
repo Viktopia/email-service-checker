@@ -1,0 +1,78 @@
+{
+    "slug": "gmail",
+    "summary": [
+        "Gmail is Google's free consumer email service, the one behind `@gmail.com` and `@googlemail.com` addresses. Google announced it on 1 April 2004 as an invitation-only beta with 1 GB of storage, and it left beta on 7 July 2009; free accounts now get 15 GB shared with Google Drive and Google Photos. Trademark disputes made Google rebrand it Google Mail in Germany (July 2005) and the UK (October 2005), where new users got `googlemail.com` addresses. Google began phasing that domain out in the UK in May 2010 and won the Gmail trademark in Germany in April 2012.",
+        "`gmail.com` and `googlemail.com` publish the same five MX records, `gmail-smtp-in.l.google.com` at priority 5 and `alt1` to `alt4` behind it at 10 to 40. These hosts only receive mail for Google's own consumer domains. A business domain on Google's mail service points at Google Workspace hosts instead. The SPF record is a bare `redirect=_spf.google.com`, and `gmail.com` publishes DMARC with `p=none` and `sp=quarantine`. Since 1 February 2024 Google's sender guidelines have set authentication, TLS and spam-rate rules for anyone delivering to these addresses, with extra DMARC and one-click unsubscribe rules above 5,000 messages a day."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Google"
+        },
+        {
+            "label": "Announced",
+            "value": "1 April 2004 (beta until 7 July 2009)"
+        },
+        {
+            "label": "Domains",
+            "value": "gmail.com, googlemail.com"
+        },
+        {
+            "label": "Free storage",
+            "value": "15 GB, shared with Google Drive and Google Photos"
+        }
+    ],
+    "mx": {
+        "context": "What gmail.com itself publishes (checked 2026-12-19). googlemail.com publishes the same five records. A custom domain never uses these hosts; see Google Workspace for those records.",
+        "records": [
+            {
+                "priority": 5,
+                "host": "gmail-smtp-in.l.google.com"
+            },
+            {
+                "priority": 10,
+                "host": "alt1.gmail-smtp-in.l.google.com"
+            },
+            {
+                "priority": 20,
+                "host": "alt2.gmail-smtp-in.l.google.com"
+            },
+            {
+                "priority": 30,
+                "host": "alt3.gmail-smtp-in.l.google.com"
+            },
+            {
+                "priority": 40,
+                "host": "alt4.gmail-smtp-in.l.google.com"
+            }
+        ]
+    },
+    "spf": "gmail.com and googlemail.com publish `v=spf1 redirect=_spf.google.com`. `_spf.google.com` now lists Google's sending ranges directly as `ip4:` and `ip6:` entries (for example `74.125.0.0/16` and `209.85.128.0/17`) and ends in `~all`. A Gmail address cannot be added to your own domain's SPF.",
+    "dkim": "gmail.com uses date-named selectors. A key is currently published at `20251104._domainkey.gmail.com`, while older selectors such as `20230601` and `20210112` now carry an empty `p=` value, which revokes them (checked 2026-12-19).",
+    "setupDocs": "https://support.google.com/mail/answer/81126",
+    "notes": [
+        "Google treats any account ending in `@gmail.com` or `@googlemail.com` as a personal Gmail account. The two domains are interchangeable, and mail sent to either form of an address reaches the same inbox.",
+        "Google's sender guidelines ask every sender to Gmail to set up SPF or DKIM, use TLS, keep valid forward and reverse DNS, and keep the Postmaster Tools spam rate below 0.3%. Senders of more than 5,000 messages a day also need SPF, DKIM and DMARC, an aligned From: domain and one-click unsubscribe."
+    ],
+    "faq": [
+        {
+            "q": "What are the Gmail MX records?",
+            "a": "gmail.com publishes five: `gmail-smtp-in.l.google.com` at priority 5, then `alt1.gmail-smtp-in.l.google.com` (10), `alt2` (20), `alt3` (30) and `alt4` (40). googlemail.com publishes the same set. These are not the records to use for your own domain."
+        },
+        {
+            "q": "Which MX records do I need to use Gmail with my own domain?",
+            "a": "Gmail on a custom domain is Google Workspace, and Workspace uses different hosts. Google's setup guide gives a single MX record, `smtp.google.com` at priority 1, and older Workspace domains may still use the legacy `aspmx.l.google.com` set. Pointing a domain at `gmail-smtp-in.l.google.com` does not create a Gmail mailbox for it."
+        },
+        {
+            "q": "What SPF and DMARC records does gmail.com publish?",
+            "a": "Its SPF is `v=spf1 redirect=_spf.google.com`, so Gmail is authorised by the ranges in Google's `_spf.google.com` record. Its DMARC record is `v=DMARC1; p=none; sp=quarantine` with reports sent to `mailauth-reports@google.com` (checked 2026-12-19)."
+        }
+    ],
+    "sources": [
+        "https://en.wikipedia.org/wiki/Gmail",
+        "https://en.wikipedia.org/wiki/History_of_Gmail",
+        "https://support.google.com/mail/answer/81126",
+        "https://support.google.com/mail/answer/7126229",
+        "https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace"
+    ]
+}

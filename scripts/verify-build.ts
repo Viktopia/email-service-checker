@@ -12,6 +12,7 @@
  *   - an unsubstituted {{PLACEHOLDER}} reaching production
  *   - a sitemap URL with no corresponding generated page
  *   - a provider page that no other page links to
+ *   - an indexable provider page with no profile behind it
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -308,6 +309,14 @@ for (const p of PROVIDERS) {
         check(`${p.name} is indexable`, robots.startsWith('index'), robots);
     }
     const profile = PROFILES.get(slug);
+    // Without a profile the page is the ~90-word template Google declined to
+    // index en masse in December 2026. A new provider has to ship with either
+    // a researched profile or an explicit noindex marker.
+    check(
+        `${p.name} has a profile or a noindex marker`,
+        profile !== undefined,
+        `add data/provider-profiles/${slug}.json`,
+    );
     if (profile && !profile.noindex) {
         check(
             `${p.name} renders its profile`,

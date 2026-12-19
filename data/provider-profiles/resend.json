@@ -1,0 +1,71 @@
+{
+    "slug": "resend",
+    "summary": [
+        "Resend is a developer email API founded by Zeno Rocha, Bu Kinoshita and Jonni Lundy. It grew out of an open-source project for building email templates in 2022, launched a full sending platform in 2023 and joined Y Combinator's Winter 2023 batch. Rocha, the chief executive, is from Brazil and based in San Francisco. Domains send from one of four regions, `us-east-1`, `eu-west-1`, `sa-east-1` or `ap-northeast-1`, but Resend stores account data, logs and email metadata in the United States whichever region is chosen. Resend also receives mail, at a Resend-managed `<id>.resend.app` subdomain or at a verified domain of your own.",
+        "To receive on your own domain, you turn on receiving for a verified domain and add the MX value Resend shows. Its docs name `receive.forge.rmta.net`, regional forms such as `receive-euw1.forge.rmta.net`, and `inbound-smtp.<region>.amazonaws.com`. Resend parses each message and its attachments and POSTs an `email.received` event to your webhook. Sending records point at Amazon SES hostnames: the Return-Path subdomain, `send` by default, gets MX `10 feedback-smtp.<region>.amazonses.com` and `v=spf1 include:amazonses.com ~all`, and DKIM is a TXT key at `resend._domainkey`. Domains added after August 2026 may be given CNAMEs for sending instead."
+    ],
+    "facts": [
+        {
+            "label": "Founded",
+            "value": "2023 (Y Combinator Winter 2023)"
+        },
+        {
+            "label": "Founders",
+            "value": "Zeno Rocha, Bu Kinoshita, Jonni Lundy"
+        },
+        {
+            "label": "Sending regions",
+            "value": "us-east-1, eu-west-1, sa-east-1, ap-northeast-1"
+        },
+        {
+            "label": "Receiving hosts",
+            "value": "forge.rmta.net; Amazon SES inbound endpoints"
+        }
+    ],
+    "mx": {
+        "context": "These are inbound records, not a mailbox. A domain publishes Resend's receiving MX so Resend accepts its mail, shows it in the dashboard and sends it to a webhook, per Resend's custom receiving domains guide. For your own domain, copy the exact value from the domain's page in Resend; the docs give `receive.forge.rmta.net`, `receive-euw1.forge.rmta.net` or `inbound-smtp.<region>.amazonaws.com` as examples. The records shown are what Resend's own `<id>.resend.app` subdomains publish (checked 2026-12-19). `resend.com` itself receives mail on Google Workspace.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "receive.forge.rmta.net"
+            },
+            {
+                "priority": 20,
+                "host": "inbound-smtp.us-east-1.amazonaws.com"
+            }
+        ]
+    },
+    "spf": "On the Return-Path subdomain (`send.<domain>` by default), not the root: `v=spf1 include:amazonses.com ~all`, alongside MX `10 feedback-smtp.<region>.amazonses.com` for bounces and complaints. Domains created after August 2026 may get CNAME records for sending instead, on the Return-Path subdomain and an `r`-prefixed sibling (for a Return-Path of `outbound`, `outbound` and `routbound`). A domain used only for receiving can drop the SPF records.",
+    "dkim": "A TXT record at `resend._domainkey.<domain>` (selector `resend`) holding a public key (`p=...`) that Resend generates. It must stay published even on a domain used only for receiving.",
+    "setupDocs": "https://resend.com/docs/dashboard/receiving/custom-domains",
+    "notes": [
+        "Resend's receiving MX must have the lowest priority value on the domain, or Resend gets no mail. If the root domain already has a mailbox provider, Resend recommends a subdomain. Forwarding straight to the `rmta.net` host doesn't work, because Resend drops mail for domains whose receiving MX isn't verified.",
+        "The sending region controls where mail is sent from, not where data is kept. To move a domain to another region you delete it and add it again, and the Return-Path subdomain can't be changed after the domain is created either."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does Resend use for receiving email?",
+            "a": "The value shown on your domain's page in Resend after you turn on receiving. Resend's docs give `receive.forge.rmta.net`, a regional variant such as `receive-euw1.forge.rmta.net`, or `inbound-smtp.<region>.amazonaws.com`. It has to be the lowest-priority-value MX on that domain or subdomain."
+        },
+        {
+            "q": "Why does my send subdomain have an amazonses.com MX record?",
+            "a": "That record, `10 feedback-smtp.<region>.amazonses.com` on `send.<domain>`, is Resend's Return-Path for bounce and complaint reports. It sits on the subdomain only, so it doesn't change where mail for your root domain is delivered."
+        },
+        {
+            "q": "Can I receive with Resend on a domain that already uses Google Workspace or Microsoft 365?",
+            "a": "Resend recommends putting its MX on a subdomain such as `inbound.example.com`, so the root domain's mailbox keeps working. Adding it to the root with a lower priority value sends all of the domain's mail to Resend, and an equal priority splits delivery unpredictably. You can also forward from your mailbox to an address on a domain where Resend receiving is verified."
+        }
+    ],
+    "sources": [
+        "https://resend.com/docs/dashboard/receiving/introduction",
+        "https://resend.com/docs/dashboard/receiving/custom-domains",
+        "https://resend.com/docs/knowledge-base/how-do-i-avoid-conflicting-with-my-mx-records",
+        "https://resend.com/docs/add-a-domain",
+        "https://resend.com/docs/api-reference/domains/create-domain",
+        "https://resend.com/docs/dashboard/domains/introduction",
+        "https://resend.com/docs/dashboard/domains/regions",
+        "https://resend.com/docs/dashboard/domains/custom-return-path",
+        "https://resend.com/about",
+        "https://www.ycombinator.com/companies/resend"
+    ]
+}

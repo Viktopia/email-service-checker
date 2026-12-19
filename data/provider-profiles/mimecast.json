@@ -1,0 +1,67 @@
+{
+    "slug": "mimecast",
+    "summary": [
+        "Mimecast is an email security company founded in London in 2003 by Peter Bauer and Neil Murray. London is still its global headquarters, and its US headquarters is in Lexington, Massachusetts. It listed on Nasdaq as `MIME` in November 2015 and went private in May 2022, when funds advised by Permira completed a purchase valued at about $5.8 billion, or $80 a share. Its gateway sits in front of an organisation's existing mail system: MX records point at Mimecast, which scans inbound mail and relays it to the real mailbox server, and outbound mail is routed back through Mimecast for delivery. Later purchases include DMARC Analyzer (2019) and Code42 (2024).",
+        "Every Mimecast account belongs to one data centre region, and its MX records name that region. Mimecast's gateway configuration article lists two inbound hosts per region, `<region>-smtp-inbound-1` and `-2`: `eu`, `de`, `us`, `usb`, `ca` and `au` under `mimecast.com`, `za` under `mimecast.co.za`, and the offshore region as `je-smtp-inbound-1.mimecast-offshore.com`. Both hosts should carry the same preference, 10 by default, so mail is shared between them. Outbound SPF uses a regional include such as `include:eu._netblocks.mimecast.com`, and DKIM keys are generated in Mimecast's DNS Authentication definition, with a TXT record at a selector such as `mimecastYYYYMMDD._domainkey`."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "Permira (acquisition completed May 2022, about $5.8 billion)"
+        },
+        {
+            "label": "Founded",
+            "value": "2003, by Peter Bauer and Neil Murray"
+        },
+        {
+            "label": "Headquarters",
+            "value": "London, UK; US headquarters in Lexington, Massachusetts"
+        },
+        {
+            "label": "Regions",
+            "value": "Europe, Germany, US, US (B), Canada, South Africa, Australia, Offshore"
+        }
+    ],
+    "mx": {
+        "context": "Mimecast's documented inbound hosts for a US-region account, both at the recommended preference of 10. Other regions swap the prefix: `eu`, `de`, `usb`, `ca` and `au` on `mimecast.com`, `za` on `mimecast.co.za`, and `je` on `mimecast-offshore.com`; all of them resolved on 2026-12-19. mimecast.com itself publishes `service-alpha-inbound-a.mimecast.com` and `service-alpha-inbound-b.mimecast.com`, both at 10 (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "us-smtp-inbound-1.mimecast.com"
+            },
+            {
+                "priority": 10,
+                "host": "us-smtp-inbound-2.mimecast.com"
+            }
+        ]
+    },
+    "spf": "A regional include: `include:eu._netblocks.mimecast.com` (Europe excluding Germany), `de`, `us`, `usb`, `ca`, `za`, `au` or `sg` in place of `eu`, or `include:_netblocks.mimecast.com` for all regions except US (B). USPCOM accounts use `include:uspcom._netblocks.mimecast-pscom-us.com`.",
+    "dkim": "Mimecast generates the key pair in a DNS Authentication definition. The public key goes in a TXT record at `<selector>._domainkey.<domain>`, with a selector such as `mimecastYYYYMMDD`, and the console's Check DNS button looks it up.",
+    "setupDocs": "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000417366675-Account-Settings-Mimecast-Gateway-Configuration",
+    "notes": [
+        "Outbound mail uses separate regional hosts, such as `us-smtp-outbound-1.mimecast.com`, and Microsoft 365 accounts get dedicated ones, such as `us-smtp-o365-outbound-1.mimecast.com`.",
+        "The global `_netblocks.mimecast.com` include does not cover US (B) addresses, so US (B) accounts need `usb._netblocks.mimecast.com`.",
+        "mimecast.com's own SPF record is a `redirect=` to a host under `mim.ec`, not one of the `_netblocks` includes it documents for customers (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What are the Mimecast MX records?",
+            "a": "Two hosts for your account's region, both at preference 10: for example `us-smtp-inbound-1.mimecast.com` and `us-smtp-inbound-2.mimecast.com` in the US, or `eu-smtp-inbound-1` and `-2.mimecast.com` in Europe. South Africa uses `mimecast.co.za` and the offshore region uses `mimecast-offshore.com`. Mimecast asks for both entries to have the same preference."
+        },
+        {
+            "q": "What SPF include does Mimecast use?",
+            "a": "The include for your region, such as `include:us._netblocks.mimecast.com` or `include:eu._netblocks.mimecast.com`. `include:_netblocks.mimecast.com` covers every region except US (B), which needs `include:usb._netblocks.mimecast.com`."
+        },
+        {
+            "q": "Why does a domain's MX record point to Mimecast?",
+            "a": "The organisation filters its mail through Mimecast's gateway. Mail is delivered to Mimecast first, scanned, and then relayed to the organisation's real mail server, so the MX record hides which mailbox provider sits behind it."
+        }
+    ],
+    "sources": [
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000417366675-Account-Settings-Mimecast-Gateway-Configuration",
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000792642963-Connect-Application-Implementing-SPF-for-Outbound-Email",
+        "https://mimecastsupport.zendesk.com/hc/en-us/articles/34000340541587-Policies-Configuring-DNS-Authentication-Definition",
+        "https://www.permira.com/news-and-insights/news/permira-completes-acquisition-of-mimecast",
+        "https://en.wikipedia.org/wiki/Mimecast"
+    ]
+}

@@ -1,0 +1,69 @@
+{
+    "slug": "barracuda-email-protection",
+    "summary": [
+        "Barracuda Networks was founded in 2003 by Dean Drako, Michael Perone and Zach Levow, and it launched the Barracuda Spam and Virus Firewall the same year. Thoma Bravo took the company private in a $1.6 billion buyout in February 2018. KKR's funds completed their purchase of Barracuda from Thoma Bravo on 16 August 2022, without disclosing terms; the price was reported at about $4 billion. Its cloud filtering service, Email Gateway Defense, is part of the Barracuda Email Protection portfolio and filters both inbound and outbound mail. Barracuda's documentation also covers moving from the older Barracuda Email Security Gateway to it.",
+        "Email Gateway Defense still has `ess` in its hostnames. The MX hosts are specific to each account and are shown on the domain's verify page; Barracuda's guide writes them as `xxxxxxx.ess.barracudanetworks.com`. For example, barracuda.com publishes `d160221a.ess.barracudanetworks.com` at priority 10 and `d160221b` at 20. Tenants sit in one of six regions: the US, the UK, Germany, Canada, Australia or India. The region shows in the portal address, such as `uk.ess.barracudanetworks.com`, and in the SPF include, such as `spf.ess.uk.barracudanetworks.com`. The US has no region label: `spf.ess.barracudanetworks.com`."
+    ],
+    "facts": [
+        {
+            "label": "Owner",
+            "value": "KKR (acquisition from Thoma Bravo completed 16 August 2022)"
+        },
+        {
+            "label": "Founded",
+            "value": "2003, by Dean Drako, Michael Perone and Zach Levow"
+        },
+        {
+            "label": "Product",
+            "value": "Email Gateway Defense, part of Barracuda Email Protection"
+        },
+        {
+            "label": "Regions",
+            "value": "US, UK, Germany, Canada, Australia, India"
+        }
+    ],
+    "mx": {
+        "context": "What barracuda.com publishes (checked 2026-12-19). Customer domains get their own `<id>a` and `<id>b` hosts under `ess.barracudanetworks.com`, copied from the Email Gateway Defense console; barracudanetworks.com, for instance, publishes `d160223a` and `d160223b`.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "d160221a.ess.barracudanetworks.com"
+            },
+            {
+                "priority": 20,
+                "host": "d160221b.ess.barracudanetworks.com"
+            }
+        ]
+    },
+    "spf": "The include for the tenant's region: `include:spf.ess.barracudanetworks.com` (US), or `spf.ess.uk`, `spf.ess.de`, `spf.ess.ca`, `spf.ess.au` or `spf.ess.in.barracudanetworks.com`. Each one publishes only that region's outbound IP ranges, for example `209.222.82.0/24` for the US (checked 2026-12-19).",
+    "dkim": null,
+    "setupDocs": "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/2851259/How+to+Set+Up+MX+Records+for+Domain+Verification",
+    "notes": [
+        "To test the service before cutting over, Barracuda suggests adding its MX records at a low priority such as 99, then removing the old MX records once the domain is verified, because spammers often deliver to every MX listed.",
+        "For outbound DNS routing, Barracuda lists one MX-only DNS server per region, such as `dout.ess.barracudanetworks.com` (US) and `dout.ess.uk.barracudanetworks.com`. They return the region's inbound hostname for every MX query.",
+        "Barracuda's documentation shows the inbound MX only as a per-account placeholder (`xxxxxxx.ess.barracudanetworks.com`), so this page doesn't list regional MX names."
+    ],
+    "faq": [
+        {
+            "q": "What are the Barracuda Email Gateway Defense MX records?",
+            "a": "Two account-specific hosts under `ess.barracudanetworks.com`, such as `d160221a.ess.barracudanetworks.com` (10) and `d160221b.ess.barracudanetworks.com` (20) on barracuda.com. Copy your own values from the domain's verify page or the Domains page in Email Gateway Defense."
+        },
+        {
+            "q": "What SPF include does Barracuda Email Gateway Defense use?",
+            "a": "`include:spf.ess.barracudanetworks.com` for US tenants. Other regions add their code: `spf.ess.uk`, `spf.ess.de`, `spf.ess.ca`, `spf.ess.au` or `spf.ess.in.barracudanetworks.com`."
+        },
+        {
+            "q": "Why does a domain's MX point to barracudanetworks.com?",
+            "a": "The domain's inbound mail is filtered by Barracuda Email Gateway Defense, which then delivers it to the organisation's own mail server. The MX record therefore shows Barracuda, not the mailbox provider behind it."
+        }
+    ],
+    "sources": [
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/2851259/How+to+Set+Up+MX+Records+for+Domain+Verification",
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/450494480/How+to+Configure+SPF+Policies+in+Email+Gateway+Defense",
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/2851719",
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/316801079",
+        "https://documentation.campus.barracuda.com/wiki/spaces/EGD/pages/2850994/How+to+Configure+DNS+Routing+for+Improved+Performance",
+        "https://www.thomabravo.com/press-releases/kkr-completes-acquisition-of-barracuda-from-thoma-bravo",
+        "https://en.wikipedia.org/wiki/Barracuda_Networks"
+    ]
+}

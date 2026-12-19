@@ -1,0 +1,73 @@
+{
+    "slug": "t-online",
+    "summary": [
+        "T-Online mail, which Telekom's help pages now call Telekom E-Mail, is the mailbox Deutsche Telekom provides under `@t-online.de` and the newer `@magenta.de`. The name dates from 1995, when Telekom renamed its BTX videotex service T-Online; the business floated as T-Online International AG in April 2000 and was bought back by Deutsche Telekom at the end of 2006. Ownership is now split. In November 2015 Telekom sold the `t-online.de` domain name and portal to the advertising group Ströer for about €300 million, paid in Ströer shares (an 11.6% stake), while the email service stayed with Telekom and remained reachable through the portal.",
+        "`t-online.de` publishes four MX hosts, `mx00` to `mx03.t-online.de`, all at priority 10, which resolve to just two addresses, `194.25.134.8` and `194.25.134.72`, in Telekom's `194.25.134.0` block; the client servers sit in the same range. `magenta.de` publishes a parallel set, `mx00` to `mx03.magenta.de`, that resolves to the same addresses. Both domains carry the same short SPF record, two `/28` ranges with `~all`, and a monitoring-only DMARC policy (`p=none`) that reports to `rx.t-online.de`. Clients connect to `secureimap.t-online.de` and `securesmtp.t-online.de` with a separate password for email programs."
+    ],
+    "facts": [
+        {
+            "label": "Mail operator",
+            "value": "Deutsche Telekom (Telekom E-Mail)"
+        },
+        {
+            "label": "Portal owner",
+            "value": "Ströer (t-online.de domain and portal bought November 2015)"
+        },
+        {
+            "label": "T-Online name since",
+            "value": "1995 (renamed from BTX)"
+        },
+        {
+            "label": "Address domains",
+            "value": "t-online.de, magenta.de"
+        }
+    ],
+    "mx": {
+        "context": "The t-online.de MX set (checked 2026-12-19). magenta.de publishes `mx00` to `mx03.magenta.de` at priority 10, which resolve to the same Telekom addresses.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx00.t-online.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx01.t-online.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx02.t-online.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx03.t-online.de"
+            }
+        ]
+    },
+    "spf": "Consumer service; t-online.de and magenta.de both publish `v=spf1 ip4:194.25.134.16/28 ip4:194.25.134.80/28 ~all` (checked 2026-12-19).",
+    "dkim": null,
+    "setupDocs": "https://www.telekom.de/hilfe/apps-dienste/e-mail/einstellungen/posteingang-postausgang-server",
+    "notes": [
+        "Per Telekom's help page, mail programs need a dedicated \"Passwort für E-Mail-Programme\", and from abroad mail can only be sent and received through the Telekom Mail app or the E-Mail Center.",
+        "Despite the domain name, the t-online.de news site is run by Ströer; mailbox support comes from Telekom.",
+        "DMARC for both domains is `p=none` with aggregate reports to `dmarc-rua@rx.t-online.de`, so it monitors rather than blocks spoofed mail."
+    ],
+    "faq": [
+        {
+            "q": "What are the t-online.de MX records?",
+            "a": "`t-online.de` lists four equal-priority hosts, `mx00.t-online.de`, `mx01.t-online.de`, `mx02.t-online.de` and `mx03.t-online.de`, each at priority 10. `@magenta.de` addresses use `mx00` to `mx03.magenta.de`, which point to the same Telekom servers."
+        },
+        {
+            "q": "What are the T-Online IMAP and SMTP servers?",
+            "a": "Telekom gives `secureimap.t-online.de` on port 993 (SSL), `securepop.t-online.de` on port 995, and `securesmtp.t-online.de` on port 465 or 587 for sending. These apply to both `@t-online.de` and `@magenta.de` addresses and need the separate password for email programs."
+        },
+        {
+            "q": "Does Ströer or Deutsche Telekom run T-Online mail?",
+            "a": "Deutsche Telekom. Ströer bought the `t-online.de` domain and news portal in 2015, but the email service stayed with Telekom, which now calls it Telekom E-Mail."
+        }
+    ],
+    "sources": [
+        "https://www.telekom.de/hilfe/apps-dienste/e-mail/einstellungen/posteingang-postausgang-server",
+        "https://de.wikipedia.org/wiki/T-Online",
+        "https://en.wikipedia.org/wiki/T-Online"
+    ]
+}

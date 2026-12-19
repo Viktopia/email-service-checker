@@ -1,0 +1,60 @@
+{
+    "slug": "sendgrid",
+    "summary": [
+        "SendGrid is an email delivery API and marketing email service founded in 2009 by Isaac Saldana, Jose Lopez and Tim Jenkins, and incubated through the Techstars accelerator. It opened an office in Denver in 2012, and Denver is now its headquarters. Twilio, which had partnered with SendGrid in 2012, announced a $2 billion deal to buy it in October 2018 and completed the purchase on 1 February 2019. Its documentation now sits under `twilio.com/docs/sendgrid`. In May 2025 Twilio retired SendGrid's free Email API and Marketing Campaigns plans, and in February 2026 it announced that the `sendgrid.com` site would be merged into `twilio.com`.",
+        "SendGrid's receiving feature is Inbound Parse. A dedicated hostname, such as `parse.example.com`, gets an MX with priority 10 pointing to `mx.sendgrid.net`; SendGrid then POSTs each message to a webhook URL as `multipart/form-data`, either split into fields with SPF and DKIM results and an optional SpamAssassin report, or as the raw MIME message. Sending is authenticated through domain authentication, which by default uses automated security: a CNAME from `em<digits>` to `u<digits>.wl<digits>.sendgrid.net` handles the return path and SPF, and two more CNAMEs, `s1._domainkey` and `s2._domainkey`, point to SendGrid-managed DKIM keys."
+    ],
+    "facts": [
+        {
+            "label": "Founded",
+            "value": "2009, by Isaac Saldana, Jose Lopez and Tim Jenkins"
+        },
+        {
+            "label": "Parent company",
+            "value": "Twilio (acquisition completed 1 February 2019)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Denver, Colorado, USA"
+        },
+        {
+            "label": "Infrastructure domain",
+            "value": "sendgrid.net"
+        }
+    ],
+    "mx": {
+        "context": "This is an inbound record, not a mailbox. A hostname publishes this MX so SendGrid's Inbound Parse webhook receives its mail and POSTs it to your URL, per Twilio's Inbound Parse setup guide. Twilio recommends a hostname used for nothing else and warns that changing the MX later stops it receiving. `mx.sendgrid.net` resolves to A records, `sendgrid.net` publishes MX `10 mx.sendgrid.net` and `20 mx2.sendgrid.net`, and `sendgrid.com`'s own mail goes to Google (`smtp.google.com`) (checked 2026-12-19).",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx.sendgrid.net"
+            }
+        ]
+    },
+    "spf": "With automated security (the default), no SPF include on your domain: the `em<digits>` CNAME points into `sendgrid.net`, where SendGrid maintains the SPF. With automated security turned off, SendGrid gives `v=spf1 include:sendgrid.net ~all` for the `em<digits>` subdomain, plus an MX on it to `mx.sendgrid.net`. `sendgrid.net` publishes `ip4` ranges and `include:ab.sendgrid.net`, ending in `~all` (checked 2026-12-19).",
+    "dkim": "With automated security: CNAMEs `s1._domainkey.<domain>` → `s1.domainkey.u<digits>.wl<digits>.sendgrid.net` and `s2._domainkey.<domain>` → `s2.domainkey.u<digits>.wl<digits>.sendgrid.net`, so SendGrid manages the keys. With automated security off, a TXT key at `m1._domainkey.<domain>` that you update yourself.",
+    "setupDocs": "https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook",
+    "notes": [
+        "If the Inbound Parse receiving domain is also an authenticated sending domain, Twilio says to turn off automated security on it. Otherwise messages bounce in a loop between the CNAME and the MX records.",
+        "Inbound Parse can't take mail for `abuse`, `postmaster` or `unsubscribe` at the receiving domain, and its optional spam check only runs on messages of 2.5 MB or less."
+    ],
+    "faq": [
+        {
+            "q": "What MX record does SendGrid Inbound Parse use?",
+            "a": "One MX record with priority 10 pointing to `mx.sendgrid.net`, set on a dedicated hostname such as `parse.example.com`. You then add that hostname and a destination URL under Settings > Inbound Parse in the SendGrid console."
+        },
+        {
+            "q": "What are s1._domainkey and s2._domainkey CNAME records?",
+            "a": "They are SendGrid's DKIM records when domain authentication uses automated security. Each points to a key SendGrid hosts under `u<digits>.wl<digits>.sendgrid.net`, so SendGrid can sign mail and manage the keys without you editing DNS again."
+        },
+        {
+            "q": "Do I need include:sendgrid.net in my SPF record?",
+            "a": "Not with automated security, which is on by default. SPF is then checked on the `em<digits>` return-path subdomain, which is a CNAME into `sendgrid.net`. Only with automated security turned off does SendGrid ask for `v=spf1 include:sendgrid.net ~all`, and it goes on that `em<digits>` subdomain."
+        }
+    ],
+    "sources": [
+        "https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook",
+        "https://www.twilio.com/docs/sendgrid/ui/account-and-settings/how-to-set-up-domain-authentication",
+        "https://en.wikipedia.org/wiki/SendGrid"
+    ]
+}

@@ -1,0 +1,75 @@
+{
+    "slug": "ionos-1-1",
+    "summary": [
+        "IONOS is the web hosting, domain and cloud business of the United Internet group, run by Ionos SE from Montabaur in Rhineland-Palatinate. It traces back to 1&1, founded in Germany in 1988, which took a stake in Schlund+Partner in 1998 and began selling hosting in the UK in 2000 and the US three years later. In 2018 1&1 merged with ProfitBricks and rebranded as 1&1 IONOS; within the group the 1&1 brand now stands for internet access and mobile products. IONOS shares have traded in Frankfurt since February 2023.",
+        "Mailboxes on IONOS domains receive through a country-specific pair of MX hosts. Since 14 September 2020 German customers must use `mx00.ionos.de` and `mx01.ionos.de`, UK customers `mx00.ionos.co.uk` and `mx01.ionos.co.uk`, and US customers `mx00.ionos.com` and `mx01.ionos.com`. The older `kundenserver.de` and `1and1` names are still accepted as alternatives. The German, UK, Spanish, French and Italian pairs resolve to the same two `212.227.15.x` addresses, while the US pair sits on `74.208.114.x`. SPF is `include:_spf-eu.ionos.com` on European help pages and `include:_spf-us.ionos.com` on the US site. On IONOS nameservers, DKIM is set up automatically through three CNAMEs to `dkim.ionos.com`."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Ionos SE (United Internet group)"
+        },
+        {
+            "label": "Headquarters",
+            "value": "Montabaur, Germany"
+        },
+        {
+            "label": "Origin",
+            "value": "1&1, founded 1988; renamed 1&1 IONOS in 2018"
+        },
+        {
+            "label": "Listed",
+            "value": "Frankfurt Stock Exchange, since February 2023"
+        },
+        {
+            "label": "Legacy mail domains",
+            "value": "kundenserver.de, 1and1.com, 1and1.co.uk"
+        }
+    ],
+    "mx": {
+        "context": "The pair IONOS Germany's help page requires. nauti.de and cats-soft.de, both on IONOS nameservers, publish exactly these at priority 10 (checked 2026-12-19). Other countries use their own suffix (`ionos.co.uk`, `ionos.com`), and `mx00/mx01.kundenserver.de` resolve to the same addresses as the `.de` pair.",
+        "records": [
+            {
+                "priority": 10,
+                "host": "mx00.ionos.de"
+            },
+            {
+                "priority": 10,
+                "host": "mx01.ionos.de"
+            }
+        ]
+    },
+    "spf": "include:_spf-eu.ionos.com (European contracts) or include:_spf-us.ionos.com (US contracts). IONOS's help pages give `v=spf1 include:_spf-eu.ionos.com ~all` for domains whose DNS is hosted elsewhere. `_spf-eu.ionos.com` lists `212.227.x.x`, `82.165.159.0/26` and other IONOS ranges and ends in `?all`.",
+    "dkim": "Three CNAME records, set automatically when the domain uses IONOS nameservers: `s1-ionos._domainkey` → `s1.dkim.ionos.com`, `s2-ionos._domainkey` → `s2.dkim.ionos.com` and `s42582890._domainkey` → `s42582890.dkim.ionos.com`, with a TTL of one hour. With external DNS they must be added by hand. For a subdomain, the subdomain name follows `_domainkey`.",
+    "setupDocs": "https://www.ionos.de/hilfe/e-mail/problemloesungen-mail-basicmail-business/mx-eintraege-fuer-e-mail-empfang-ueber-ionos-mailserver-anpassen/",
+    "notes": [
+        "IONOS's own domains (ionos.de, ionos.com, ionos.co.uk) and kundenserver.de take their mail through `mxint01.1and1.com` and `mxint02.1and1.com`, not the customer hosts (checked 2026-12-19).",
+        "A domain on IONOS nameservers has NS records under `ui-dns` (`.com`, `.de`, `.biz`, `.org`), which is how IONOS's help page tells customers to check whether they can change the MX in their IONOS account.",
+        "ionos.de publishes DMARC `p=reject` (checked 2026-12-19)."
+    ],
+    "faq": [
+        {
+            "q": "What are the IONOS MX records?",
+            "a": "It depends on the country of your contract. IONOS Germany uses `mx00.ionos.de` and `mx01.ionos.de`, IONOS UK uses `mx00.ionos.co.uk` and `mx01.ionos.co.uk`, and IONOS.com uses `mx00.ionos.com` and `mx01.ionos.com`. Customer domains checked for this page publish both hosts at the same priority, 10. IONOS says that since 14 September 2020 mail is only received with the correct country-specific pair."
+        },
+        {
+            "q": "Is mx00.kundenserver.de still valid?",
+            "a": "Yes. IONOS Germany lists `mx00.kundenserver.de` and `mx01.kundenserver.de` as alternatives to `mx00/mx01.ionos.de`, and they resolve to the same servers. The UK and US equivalents are `mx00/mx01.1and1.co.uk` and `mx00/mx01.1and1.com`."
+        },
+        {
+            "q": "What SPF and DKIM records does IONOS use?",
+            "a": "For SPF, IONOS's UK help page gives `v=spf1 include:_spf-eu.ionos.com ~all`, while its US page gives `include:_spf-us.ionos.com`. For DKIM, IONOS uses three CNAMEs: `s1-ionos._domainkey`, `s2-ionos._domainkey` and `s42582890._domainkey`, each pointing to the matching name under `dkim.ionos.com`. On IONOS nameservers both are added for you; with another DNS provider you add them yourself."
+        }
+    ],
+    "sources": [
+        "https://www.ionos.de/hilfe/e-mail/problemloesungen-mail-basicmail-business/mx-eintraege-fuer-e-mail-empfang-ueber-ionos-mailserver-anpassen/",
+        "https://www.ionos.co.uk/help/index.php?id=4786",
+        "https://www.ionos.com/help/email/troubleshooting-mail-basic-mail-business/adjusting-mx-records-for-receiving-email-via-ionos-mail-servers/",
+        "https://www.ionos.ca/help/domains/general-information-about-dns-settings/default-dns-settings-for-11-ionos-domains/",
+        "https://www.ionos.co.uk/help/domains/configuring-mail-servers-and-other-related-records/using-ionos-spf-to-improve-email-delivery/",
+        "https://www.ionos.com/help/domains/configuring-mail-servers-and-other-related-records/using-ionos-spf-to-improve-email-delivery/",
+        "https://www.ionos.de/hilfe/domains/mailserver-und-verwandte-records-konfigurieren/e-mail-authentifizierung-mit-dkim/",
+        "https://en.wikipedia.org/wiki/IONOS",
+        "https://en.wikipedia.org/wiki/United_Internet"
+    ]
+}
