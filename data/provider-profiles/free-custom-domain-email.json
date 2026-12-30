@@ -1,0 +1,52 @@
+{
+    "slug": "free-custom-domain-email",
+    "summary": [
+        "Free Custom Domain Email is a hosted mailbox service for domains customers already control, operated by Auralion Labs. Each mailbox has its own sign-in and can use webmail or an IMAP and SMTP client. The public beta provides up to ten mailboxes on one domain, with 500 MB of storage shared by the organization.",
+        "The provider publishes `mail.freecustomdomain.email` as the mail exchange for its own domain. Customer domains that point their MX records to that exchange can be identified as using Free Custom Domain Email for incoming mail."
+    ],
+    "facts": [
+        {
+            "label": "Operator",
+            "value": "Auralion Labs"
+        },
+        {
+            "label": "MX exchange",
+            "value": "mail.freecustomdomain.email"
+        },
+        {
+            "label": "Public beta",
+            "value": "One domain, up to ten mailboxes and 500 MB shared"
+        }
+    ],
+    "mx": {
+        "records": [
+            {
+                "priority": 10,
+                "host": "mail.freecustomdomain.email"
+            }
+        ],
+        "context": "Observed at `freecustomdomain.email` and `mail.freecustomdomain.email` on 2026-12-30. Use the DNS settings shown during setup for the domain you are connecting."
+    },
+    "spf": null,
+    "dkim": null,
+    "setupDocs": "https://freecustomdomain.email/#setup",
+    "notes": [
+        "You need access to the domain’s DNS records to set up mail. The current plan endpoint reports whether the beta is accepting new accounts."
+    ],
+    "faq": [
+        {
+            "q": "Which MX host identifies Free Custom Domain Email?",
+            "a": "Look for `mail.freecustomdomain.email` in the domain’s public MX records. The provider’s own domain publishes it with priority 10."
+        },
+        {
+            "q": "Do addresses on the same domain have separate inboxes?",
+            "a": "The beta supports up to ten separate mailboxes on one domain. Each mailbox has its own sign-in, and the mailboxes share the organization’s 500 MB storage limit."
+        }
+    ],
+    "sources": [
+        "https://freecustomdomain.email/#setup",
+        "https://freecustomdomain.email/api/portal/plans/",
+        "https://dns.google/resolve?name=freecustomdomain.email&type=MX",
+        "https://dns.google/resolve?name=mail.freecustomdomain.email&type=MX"
+    ]
+}
