@@ -3,7 +3,7 @@
 //
 // The PROVIDERS table below is hand-aligned into columns so that name,
 // category, url and matchers each read down the page — which is how you
-// actually scan 163 entries looking for a duplicate or a missing matcher. The
+// actually scan 164 entries looking for a duplicate or a missing matcher. The
 // formatter reflows it by 774 lines and destroys that. Exempting this one file
 // is what makes it possible to enforce `bun run check` across everything else.
 //
@@ -42,6 +42,7 @@ export const PROVIDERS: readonly Provider[] = [
     { name: 'HEY',                  category: 'mailbox', url: 'https://hey.com',               matchers: ['hey.com'] },
     { name: 'Migadu',               category: 'mailbox', url: 'https://www.migadu.com',        matchers: ['migadu.com'] },
     { name: 'Purelymail',           category: 'mailbox', url: 'https://purelymail.com',        matchers: ['purelymail.com'] },
+    { name: 'Free Custom Domain Email', category: 'mailbox', url: 'https://freecustomdomain.email/', matchers: ['mail.freecustomdomain.email'] },
     { name: 'Mailbox.org',          category: 'mailbox', url: 'https://mailbox.org',           matchers: ['mailbox.org'] },
     { name: 'Posteo',               category: 'mailbox', url: 'https://posteo.de',             matchers: ['posteo.de'] },
     { name: 'Mailfence',            category: 'mailbox', url: 'https://mailfence.com',         matchers: ['mailfence.com'] },
